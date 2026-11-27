@@ -45,6 +45,7 @@ nav a[aria-current]{border-bottom-color:var(--volt)}
 .band{position:relative;margin-top:-84px;padding-top:84px;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 55% 120% at 100% 0,rgba(36,99,255,.5),rgba(36,99,255,0) 70%),var(--night)}
 .band .wrap{padding-top:40px;padding-bottom:52px}
 .band h1{font-size:clamp(2.4rem,6.6vw,5rem);max-width:17ch;margin-bottom:18px}
+h1,h2,h3{overflow-wrap:break-word}
 .band .lede{font-size:1.15rem;max-width:60ch;margin:0;color:var(--soft)}
 .crumbs{font-size:.9rem;margin:0 0 24px;color:var(--mute)}
 .crumbs a{color:var(--soft);text-decoration-thickness:1px;text-decoration-color:var(--mute)}
