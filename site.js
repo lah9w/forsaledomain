@@ -27,9 +27,9 @@ function notice(){
   var old=document.querySelector('.cookie');if(old)old.remove();
   var off=get()==='no';
   var b=document.createElement('div');b.className='cookie';b.setAttribute('role','status');
-  b.innerHTML='<p>'+(off?'Analytics is off for you on this site.':'We use analytics cookies to count visits.')+' <a href="/about.html#cookies">Details</a></p>'+
-    '<div class="cookie-btns">'+(off?'<button type="button" data-c="on">Turn on</button>':'<button type="button" data-c="no">Opt out</button>')+
-    '<button type="button" data-c="close" aria-label="Close">OK</button></div>';
+  b.innerHTML='<p>'+(off?'Analytics is off for you on this site.':'We use a cookie to see which pages people find useful. Is that OK?')+' <a href="/about.html#cookies">More about cookies</a></p>'+
+    '<div class="cookie-btns">'+(off?'<button type="button" data-c="on">Turn on</button>':'<button type="button" data-c="no">No thanks</button>')+
+    '<button type="button" data-c="close">'+(off?'Close':'That\'s fine')+'</button></div>';
   b.addEventListener('click',function(e){
     var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(!v)return;
     if(v==='no'){set('no');stop()}
