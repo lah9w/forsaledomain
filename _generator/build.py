@@ -557,6 +557,62 @@ GUIDES = [
 """},
 ]
 
+# Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
+POSTS = [
+    {
+        "slug": "indoor-padel-south-yorkshire-winter", "date": "2026-11-28",
+        "title": "Where to play indoor padel in South Yorkshire this winter",
+        "desc": "The indoor and covered padel courts in and around Sheffield, Doncaster and Barnsley, and what the difference means in winter.",
+        "body": """
+<p>Padel in January is a different game outdoors. The ball slows down, the glass gets wet and a cold evening session can feel long. If you want to keep playing through the winter, it helps to know which local courts have a roof.</p>
+<h2>Indoor or covered?</h2>
+<p>Venues use the two words differently, so it is worth checking before you book.</p>
+<ul>
+<li><strong>Indoor</strong> courts are inside a building. They are dry, out of the wind and usually warmer.</li>
+<li><strong>Covered</strong> courts have a roof or canopy but open sides. They keep the rain off, but you will still feel the cold and the wind.</li>
+<li><strong>Outdoor</strong> courts have neither. Most are floodlit, so you can play after dark, but rain can stop play.</li>
+</ul>
+<h2>Indoor courts</h2>
+<ul>
+<li><strong>Play Padel Meadowhall, Sheffield:</strong> eight indoor courts on Vulcan Road, opened in autumn 2026.</li>
+<li><strong>Club de Padel Sheffield:</strong> five indoor courts in a converted warehouse in Neepsend.</li>
+<li><strong>Padel 18, Dronfield:</strong> four indoor doubles courts and one singles court, just over the Derbyshire border from south Sheffield.</li>
+</ul>
+<h2>Covered courts</h2>
+<ul>
+<li><strong>Play Padel Sheffield:</strong> three doubles courts and one singles court under cover at Abbeydale.</li>
+<li><strong>Courtside Hillsborough Park, Sheffield:</strong> two covered, floodlit courts in the park.</li>
+</ul>
+<h2>Outdoor courts</h2>
+<p>Barnsley Padel Club at Shaw Lane has four floodlit outdoor courts. They are open all year, but check the forecast before you book.</p>
+<h2>Getting a court in winter</h2>
+<ul>
+<li>Indoor weekday evenings fill up first once the clocks go back. Book as far ahead as the venue allows.</li>
+<li>Early mornings and weekday daytimes are easier to get and often cheaper.</li>
+<li>Wear layers for covered courts. You warm up quickly, but the first ten minutes are cold.</li>
+</ul>
+<p>Addresses, access details and booking links are on our <a href="/padel-courts/sheffield/">Sheffield</a>, <a href="/padel-courts/dronfield/">Dronfield</a>, <a href="/padel-courts/barnsley/">Barnsley</a> and <a href="/padel-courts/doncaster/">Doncaster</a> pages, or see every listing in <a href="/padel-courts/south-yorkshire/">South Yorkshire</a>.</p>
+"""},
+    {
+        "slug": "how-padel-took-off-in-sheffield", "date": "2026-11-28",
+        "title": "How padel took off in Sheffield in under three years",
+        "desc": "From one court at a tennis club in 2024 to indoor centres and a city league: a short timeline of padel in Sheffield.",
+        "body": """
+<p>At the start of 2024 there was nowhere to play padel in Sheffield. By the end of 2026 the city had indoor centres, park courts and its own league. Here is how it happened.</p>
+<h2>2024: the first court</h2>
+<p>The first padel court in the city opened in April 2024 at Ecclesall Lawn Tennis Club, according to <a href="https://www.thestar.co.uk/sport/sheffield-padel-boom-continues-as-50-teams-prepare-for-new-winter-league-9353167" rel="noopener">The Star</a>. Like many early UK courts, it was added to an existing tennis club.</p>
+<h2>2025: dedicated clubs arrive</h2>
+<p>In March 2025, Play Padel Sheffield opened at Abbeydale as the city's first dedicated padel venue, with courts under cover. Its founder told <a href="https://www.hellorayo.co.uk/greatest-hits/south-yorkshire/news/play-padel-demand-for-courts-south-yorkshire-north-derbyshire" rel="noopener">Hits Radio</a> a year later that more than 6,000 people had come through the doors.</p>
+<p>That September, Club de Padel opened five indoor courts in a converted warehouse in Neepsend, with bookings through Playtomic, as its developer <a href="https://www.capitalandcentric.com/journal/club-de-padel-sheffield" rel="noopener">announced</a> at the time.</p>
+<h2>2026: parks, a league and Meadowhall</h2>
+<p>Padel reached the city's parks with two covered, floodlit courts at the new activity hub in Hillsborough Park, a project <a href="https://www.lta.org.uk/what-we-do/lta-tennis-foundation/news/official-opening-of-hillsborough-park-activity-hub-marks-major-investment-in-sheffield-community-sport-and-recreation" rel="noopener">backed by the LTA</a>.</p>
+<p>In the autumn, Play Padel opened a second venue at Meadowhall with eight indoor courts, which <a href="https://www.thestar.co.uk/business/padel-venue-to-open-at-meadowhall-in-sheffield-as-craze-continues-to-grow-9140932" rel="noopener">The Star</a> reported would include a cafe, bar and warm-up gym.</p>
+<p>The clearest sign of how far things have come is the volunteer-run Sheffield and District Padel League. Its summer pilot had around 130 players at two venues. The winter season has 50 teams and almost 500 players across eight venues, The Star reported.</p>
+<h2>Where to play now</h2>
+<p>Our <a href="/padel-courts/sheffield/">Sheffield page</a> lists the city's venues with court details and booking links. New to the game? Start with <a href="/guides/what-is-padel/">what padel is</a> and the <a href="/guides/padel-rules/">rules and scoring</a>.</p>
+"""},
+]
+
 # ---------------------------------------------------------------- templates
 # Brand: floodlit indoor court at night. Dark base, electric court blue, ball-volt accent, Archivo italic caps.
 CSS = """
@@ -891,7 +947,7 @@ def page(path, title, desc, body, schema=None, top="", nav="", raw=False):
 <footer class="site"><div class="wrap">
 <p class="mega">go2padel</p>
 <div class="cols"><p>An independent guide to padel courts and clubs in the UK. Venue details were last checked in {CHECKED}. Always confirm prices and opening times with the venue.</p>
-<ul><li><a href="/padel-courts/">Padel courts</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="mailto:{CONTACT}">Suggest a venue</a></li><li><a href="/domain/">Domain enquiries</a></li><li><a href="/about.html#cookies" data-cookie-settings>Cookie settings</a></li></ul></div>
+<ul><li><a href="/padel-courts/">Padel courts</a></li><li><a href="/guides/">Guides</a></li><li><a href="/blog/">Blog</a></li><li><a href="/about/">About</a></li><li><a href="mailto:{CONTACT}">Suggest a venue</a></li><li><a href="/domain/">Domain enquiries</a></li><li><a href="/about.html#cookies" data-cookie-settings>Cookie settings</a></li></ul></div>
 </div></footer>
 </body>
 </html>
@@ -976,6 +1032,32 @@ def guide_page(g):
     return path, page(path, f"{g['title']} | {SITE}", g["desc"], f"<article>\n{body}\n</article>\n<h2>Find a court near you</h2>\n" + town_rows(sorted(TOWNS, key=lambda t: -len(t["venues"]))[:8]), schema,
                       band(items, g["title"], e(g["desc"])), "guides")
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+def nice_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+def post_rows(posts):
+    return '<ul class="rows guides">' + "".join(
+        f'<li><a href="/blog/{p["slug"]}/"><strong>{e(p["title"])}</strong><small>{nice_date(p["date"])}. {e(p["desc"])}</small></a></li>'
+        for p in posts) + "</ul>"
+
+def post_page(p):
+    path = f"/blog/{p['slug']}/"
+    items = [("Home", "/"), ("Blog", "/blog/"), (p["title"], path)]
+    body = p["body"].strip().replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    schema = {"@context": "https://schema.org", "@graph": [
+        crumb_schema(items),
+        {"@type": "Article", "headline": p["title"], "description": p["desc"],
+         "datePublished": p["date"], "dateModified": p["date"], "image": DOMAIN + "/og.png",
+         "mainEntityOfPage": DOMAIN + path, "publisher": {"@type": "Organization", "name": SITE}}]}
+    others = [o for o in POSTS if o is not p][:4]
+    more = ("\n<h2>More from the blog</h2>\n" + post_rows(others)) if others else ""
+    return path, page(path, f"{p['title']} | {SITE}", p["desc"],
+                      f'<article>\n<p class="checked" style="margin-top:0">Published {nice_date(p["date"])}</p>\n{body}\n</article>{more}', schema,
+                      band(items, p["title"], e(p["desc"])), "guides")
+
 def build(out):
     out = Path(out)
     by_slug = {t["slug"]: t for t in TOWNS}
@@ -993,7 +1075,9 @@ def build(out):
 </div>{COURT}</section>
 """
     body = ('<section class="sec" id="towns"><div class="wrap"><h2>Padel courts by town</h2>' + town_rows(towns_sorted) + '<p class="checked">Browse by county: ' + ", ".join(f'<a href="/padel-courts/{region_slug(r)}/">{e(r)}</a>' for r in sorted(county_towns())) + ".</p></div></section>"
-            '<section class="sec light"><div class="wrap"><h2>New to padel? Start here</h2>' + guide_rows() + "</div></section>")
+            '<section class="sec light"><div class="wrap"><h2>New to padel? Start here</h2>' + guide_rows() + "</div></section>"
+            '<section class="sec"><div class="wrap"><h2>Latest from the blog</h2>' + post_rows(sorted(POSTS, key=lambda p: p["date"], reverse=True)[:4]) +
+            '<p class="checked"><a href="/blog/">All blog posts</a></p></div></section>')
     pages["/"] = page("/", f"Padel Courts Near You: UK Court Finder and Guides | {SITE}",
                       "Find padel courts and clubs in Sheffield, Leeds, Manchester, Birmingham and across the North and the Midlands, with booking links and beginner guides.",
                       body, {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}, hero, "", True)
@@ -1026,7 +1110,8 @@ def build(out):
     items = [("Home", "/"), ("Guides", "/guides/")]
     pages["/guides/"] = page("/guides/", f"Padel Guides for Beginners | {SITE}",
         "Plain-English padel guides: what padel is, the rules and scoring, what to bring, choosing a racket and booking a court.",
-        guide_rows(), {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        guide_rows() + "<h2>Latest from the blog</h2>" + post_rows(sorted(POSTS, key=lambda p: p["date"], reverse=True)[:4]) + '<p class="checked"><a href="/blog/">All blog posts</a></p>',
+        {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
         band(items, "Padel guides", "Short, practical guides for people who are new to padel."), "guides")
 
     items = [("Home", "/"), ("About", "/about/")]
@@ -1082,6 +1167,15 @@ def build(out):
     for g in GUIDES:
         p, h = guide_page(g)
         pages[p] = h
+    posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
+    items = [("Home", "/"), ("Blog", "/blog/")]
+    pages["/blog/"] = page("/blog/", f"Padel Blog: News and Tips | {SITE}",
+        "Padel news, local round-ups and practical tips from go2padel.co.uk.",
+        post_rows(posts), {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        band(items, "Padel blog", "Local round-ups, news and practical tips for players."), "guides")
+    for p_ in posts:
+        pth, h = post_page(p_)
+        pages[pth] = h
     pages["/404.html"] = page("/404.html", f"Page not found | {SITE}", "Page not found.",
         '<article><p>That page does not exist. Try the <a href="/padel-courts/">court finder</a> or the <a href="/guides/">guides</a>.</p></article>',
         None, band([("Home", "/"), ("Not found", "/404.html")], "Page not found"))
