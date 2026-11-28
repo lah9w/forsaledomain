@@ -1,0 +1,1126 @@
+#!/usr/bin/env python3
+"""Static site generator for go2padel.co.uk.
+
+Usage:  python3 build.py ../site
+Edit TOWNS / GUIDES below (or append to them), re-run, upload the site folder.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+DOMAIN = "https://go2padel.co.uk"
+SITE = "go2padel.co.uk"
+TAGLINE = "The independent padel court finder"
+CHECKED = "November 2026"
+CHECKED_ISO = "2026-11-27"
+CONTACT = "hello@go2padel.co.uk"
+# Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
+FORMSPREE_ID = "xkgzkneg"
+
+# ---------------------------------------------------------------- data
+# venue: name, where, courts, access, url, link (label for the url), note (optional)
+TOWNS = [
+    {
+        "slug": "sheffield", "name": "Sheffield", "region": "South Yorkshire",
+        "intro": "Sheffield went from no padel courts to a full local scene in about two years. "
+                 "The city's first court opened in April 2024, and there is now a mix of large indoor "
+                 "clubs, covered park courts and tennis clubs with a padel court, plus a volunteer-run "
+                 "Sheffield & District Padel League.",
+        "near": ["rotherham", "dronfield", "chesterfield", "barnsley"],
+        "venues": [
+            {"name": "Play Padel Sheffield", "where": "Abbeydale Road South, S17 3LJ",
+             "courts": "3 doubles courts and 1 singles court, under cover", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/play-padel-sheffield/9e22e957-fffb-4509-a3cd-8ada63d8a10d", "link": "Book on Playtomic"},
+            {"name": "Play Padel Meadowhall", "where": "Vulcan Road, Meadowhall (opposite AirHop)",
+             "courts": "8 indoor courts, with a cafe, bar and warm-up gym", "access": "Pay and play",
+             "url": "https://www.thestar.co.uk/business/padel-venue-to-open-at-meadowhall-in-sheffield-as-craze-continues-to-grow-9140932", "link": "Read about the venue",
+             "note": "Opened in autumn 2026."},
+            {"name": "Club de Padel Sheffield", "where": "Boyland Street, Neepsend, S3 8AS",
+             "courts": "5 indoor courts in a converted warehouse", "access": "Pay and play, booked through Playtomic",
+             "url": "https://www.capitalandcentric.com/journal/club-de-padel-sheffield", "link": "Venue details"},
+            {"name": "UNO Padel Club Sheffield", "where": "324 Coleford Road, S9 5NF",
+             "courts": "3 courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/tenant/469310a3-7532-42d8-adf7-05074986ba4c", "link": "Book on Playtomic"},
+            {"name": "Courtside Hillsborough Park", "where": "Hillsborough Park, S6 2AA",
+             "courts": "2 covered, floodlit courts", "access": "Pay and play",
+             "url": "https://courtside.uk/about/build/projects/hillsborough", "link": "Venue details"},
+            {"name": "Ecclesall Lawn Tennis and Padel Club", "where": "Ecclesall, Sheffield",
+             "courts": "Home of the first padel court in Sheffield (April 2024)", "access": "Check with the club",
+             "url": "https://welcometosheffield.co.uk/content/articles/padel-and-pickleball-places-in-sheffield/", "link": "Welcome to Sheffield listing"},
+        ],
+    },
+    {
+        "slug": "rotherham", "name": "Rotherham", "region": "South Yorkshire",
+        "intro": "This page covers courts proposed at Rotherham sports clubs and the nearest venues we list. "
+                 "Players in the west of the borough are a short drive from the Sheffield venues at "
+                 "Meadowhall and Coleford Road, which are listed on our Sheffield page.",
+        "h1": "Padel courts near Rotherham",
+        "title": "Padel Courts Near Rotherham: Where to Play",
+        "desc": "Where to play padel in and around Rotherham, South Yorkshire: planned courts and the nearest venues, with links.",
+        "near": ["sheffield", "doncaster", "barnsley"],
+        "venues": [
+            {"name": "Upper Haugh Cricket Club (planned)", "open": False, "where": "Wentworth Road, S62 7SL",
+             "courts": "3 courts proposed in a 2026 planning application", "access": "Planned to be open to non-members",
+             "url": "https://moderngov.rotherham.gov.uk/documents/s158940/COMREP250626.pdf", "link": "Planning report",
+             "note": "Not confirmed as open. Check before travelling."},
+        ],
+    },
+    {
+        "slug": "doncaster", "name": "Doncaster", "region": "South Yorkshire",
+        "intro": "Doncaster has a dedicated pay-and-play club on York Road and courts at a members' lakeside "
+                 "resort. The council itself runs no padel courts, so everything here is privately operated.",
+        "near": ["rotherham", "barnsley", "wakefield"],
+        "venues": [
+            {"name": "Padel Master Doncaster", "where": "York Road, DN5 9TP",
+             "courts": "Singles and doubles courts, with coaching and regular socials", "access": "Pay and play",
+             "url": "https://playtomic.com/en/clubs/padel-master-doncaster", "link": "Book on Playtomic"},
+            {"name": "Lake Y", "where": "Doncaster",
+             "courts": "Roofed outdoor courts at a health and lifestyle resort", "access": "Members' resort, check guest options",
+             "url": "https://thepadelpaper.com/lake-y-doncaster-padel/", "link": "Read about the venue"},
+        ],
+    },
+    {
+        "slug": "barnsley", "name": "Barnsley", "region": "South Yorkshire",
+        "intro": "Barnsley's padel is centred on Shaw Lane Sports Club, where outdoor floodlit courts opened in 2024 "
+                 "and have since been expanded.",
+        "near": ["sheffield", "wakefield", "huddersfield", "rotherham"],
+        "venues": [
+            {"name": "Barnsley Padel Club", "where": "Shaw Lane Sports Club, Shaw Lane, S70 6HZ",
+             "courts": "4 floodlit outdoor courts", "access": "Open to members and non-members",
+             "url": "https://playtomic.com/clubs/barnsley-padel-club", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "dronfield", "name": "Dronfield", "region": "Derbyshire",
+        "intro": "Dronfield sits between Sheffield and Chesterfield and has its own indoor club, which makes it a "
+                 "handy option for players in south Sheffield and north Derbyshire.",
+        "near": ["sheffield", "chesterfield"],
+        "venues": [
+            {"name": "Padel 18", "where": "Units 5C and 5D, Callywhite Lane, S18 2NS",
+             "courts": "4 indoor doubles courts and 1 indoor singles court", "access": "Pay and play, booked through Playtomic",
+             "url": "https://www.whitehouse-clinic.co.uk/articles-and-advice/where-to-play-padel-in-sheffield-derbyshire-and-nottinghamshire", "link": "Venue write-up",
+             "note": "Listed as open 06:00 to 23:00 daily."},
+        ],
+    },
+    {
+        "slug": "chesterfield", "name": "Chesterfield", "region": "Derbyshire",
+        "intro": "Chesterfield was one of the largest UK towns without a padel club until 2026. It now has a club "
+                 "in Queen's Park and a second venue a few miles south at Clay Cross.",
+        "near": ["dronfield", "sheffield", "mansfield", "derby"],
+        "venues": [
+            {"name": "Atmos Padel Chesterfield", "where": "Queen's Park, Park Road / Boythorpe Avenue, S40 2JX",
+             "courts": "4 courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/atmos-padel-chesterfield", "link": "Book on Playtomic",
+             "note": "Opened in August 2026."},
+            {"name": "Cross Padel", "where": "Unit 1, Oak Leaf Close, Clay Cross, S45 9UZ",
+             "courts": "5 panoramic courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/cross-padel", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "leeds", "name": "Leeds", "region": "West Yorkshire",
+        "intro": "Leeds has the biggest choice of padel in Yorkshire, including one of the largest clubs in the "
+                 "country. Venues are split between large indoor centres and outdoor courts at sports clubs.",
+        "near": ["bradford", "wakefield", "harrogate", "york"],
+        "venues": [
+            {"name": "Slazenger Padel Club Leeds North", "where": "Plateworks, Coal Road, LS14",
+             "courts": "12 indoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/slazenger-padel-clubs-leeds", "link": "Book on Playtomic"},
+            {"name": "Optimum Padel", "where": "Unit 4, Cross Green Vale, LS9 0SJ",
+             "courts": "8 indoor courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/optimum-padel", "link": "Book on Playtomic"},
+            {"name": "Pukka Padel Leeds", "where": "Pontefract Lane, LS9 0RA",
+             "courts": "4 outdoor doubles courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/pukka-padel-leeds", "link": "Book on Playtomic"},
+            {"name": "Pure Padel North Leeds", "where": "Moor Allerton Golf Club, Coal Road, LS17 9NH",
+             "courts": "4 courts with a clubhouse", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/pure-padel-north-leeds", "link": "Book on Playtomic"},
+            {"name": "Rawdon Golf, Lawn Tennis and Padel Club", "where": "Buckstone Drive, Rawdon, LS19 6BB",
+             "courts": "2 outdoor courts", "access": "Check with the club",
+             "url": "https://lta.org.uk/play/book-a-tennis-court/courts/rawdon-golflawn-tennis--padel-club_bb8257cb-76e7-403b-bdd3-aa3fd2721278", "link": "LTA listing"},
+            {"name": "David Lloyd Leeds", "where": "Leeds",
+             "courts": "3 outdoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/leeds/club-facilities/padel/", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "wakefield", "name": "Wakefield", "region": "West Yorkshire",
+        "intro": "Wakefield has two outdoor clubs attached to existing sports grounds, and an indoor venue from a "
+                 "national operator was announced for late 2026.",
+        "near": ["leeds", "barnsley", "huddersfield", "doncaster"],
+        "venues": [
+            {"name": "Wakefield Sports and Padel Club", "where": "Eastmoor Road, WF1 3RR",
+             "courts": "4 outdoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/wakefield-sports-padel-club", "link": "Book on Playtomic"},
+            {"name": "Castle Padel Club", "where": "Sandal Rugby Club, Standbridge Lane, WF2 7DY",
+             "courts": "4 outdoor panoramic courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/castle-padel-club", "link": "Book on Playtomic"},
+            {"name": "Vida Del Padel Wakefield", "open": False, "where": "Unit 1, Navigation Yard",
+             "courts": "5 courts planned: 4 doubles and 1 singles", "access": "Pay and play",
+             "url": "https://www.wakefieldfirst.com/news/new-padel-and-reformer-pilates-club-coming-to-wakefield-this-november/", "link": "Opening announcement",
+             "note": "Announced to open in November 2026. Check it is open before travelling."},
+        ],
+    },
+    {
+        "slug": "huddersfield", "name": "Huddersfield", "region": "West Yorkshire",
+        "intro": "Huddersfield's courts are at the town's lawn tennis and squash club, run with a national padel "
+                 "operator and open to non-members all year.",
+        "near": ["bradford", "wakefield", "leeds", "manchester"],
+        "venues": [
+            {"name": "Game4Padel at Huddersfield LTSC", "where": "Cemetery Road, HD1 5NF",
+             "courts": "2 covered, floodlit courts", "access": "Open to all, with member discounts",
+             "url": "https://www.game4padel.com/england-venues/huddersfield-ltsc", "link": "Venue page"},
+        ],
+    },
+    {
+        "slug": "nottingham", "name": "Nottingham", "region": "Nottinghamshire",
+        "intro": "Nottingham has a large indoor club near the city centre, outdoor pay-and-play courts and covered "
+                 "courts at the city's tennis centre, with a further indoor venue listed as opening.",
+        "near": ["derby", "mansfield", "lincoln"],
+        "venues": [
+            {"name": "Pure Padel Nottingham", "where": "1 Iremonger Road, NG2",
+             "courts": "7 indoor courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/pure-padel-nottingham", "link": "Book on Playtomic"},
+            {"name": "Nottingham Padel Centre", "where": "Nottingham, NG2 3HJ",
+             "courts": "4 outdoor courts", "access": "Pay and play, no membership needed",
+             "url": "https://nottinghampadelcentre.com/en", "link": "Venue website"},
+            {"name": "Lexus Nottingham Tennis Centre", "where": "University Boulevard, NG7 2QH",
+             "courts": "3 covered outdoor courts", "access": "Pay and play",
+             "url": "https://www.nottinghamtenniscentre.co.uk/padel/", "link": "Venue website"},
+            {"name": "David Lloyd Nottingham West Bridgford", "where": "West Bridgford, NG2 7HX",
+             "courts": "Outdoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/nottingham-west-bridgford/padel/", "link": "Club page"},
+            {"name": "PadelPlex Nottingham", "open": False, "where": "Redfield Way, NG7 2UW",
+             "courts": "Indoor venue with a show court", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/padelplex-nottingham", "link": "Playtomic listing",
+             "note": "Listed as opening soon when we checked. Confirm before travelling."},
+        ],
+    },
+    {
+        "slug": "derby", "name": "Derby", "region": "Derbyshire",
+        "intro": "Derby was an early adopter, with a large indoor centre on Pride Park since 2022, and now has a "
+                 "second big indoor venue in the city centre.",
+        "near": ["nottingham", "chesterfield", "mansfield"],
+        "venues": [
+            {"name": "We Are Padel Derby", "where": "Derwent Parade, Pride Park, DE24 8BW",
+             "courts": "11 indoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
+            {"name": "S3 Padel Derby", "where": "Derbion, Derby city centre",
+             "courts": "10 indoor doubles courts", "access": "Pay and play",
+             "url": "https://clubspark.lta.org.uk/DerbyshireLTA/PlayTennis/Padel", "link": "Derbyshire LTA listing"},
+            {"name": "Derbyshire Tennis Centre", "where": "Derby, DE23 8BF",
+             "courts": "1 court", "access": "Members and non-members",
+             "url": "https://www.derbyshiretenniscentre.co.uk/", "link": "Venue website"},
+        ],
+    },
+    {
+        "slug": "mansfield", "name": "Mansfield", "region": "Nottinghamshire",
+        "intro": "Mansfield has covered courts in the town centre, which also serve players from north "
+                 "Nottinghamshire and the Derbyshire border.",
+        "near": ["chesterfield", "nottingham", "derby"],
+        "venues": [
+            {"name": "World Padel Academy Mansfield", "where": "Cromwell House, 68 West Gate, NG18 1RR",
+             "courts": "4 covered outdoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
+        ],
+    },
+    {
+        "slug": "lincoln", "name": "Lincoln", "region": "Lincolnshire",
+        "intro": "Lincoln has an indoor club on a trade park close to the city centre.",
+        "near": ["nottingham", "hull", "doncaster"],
+        "venues": [
+            {"name": "Vida Del Padel Lincoln", "where": "Bishops Trade Park, Bishops Road, Lincoln",
+             "courts": "3 indoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
+        ],
+    },
+    {
+        "slug": "york", "name": "York", "region": "North Yorkshire",
+        "intro": "York has a mostly covered club at Clifton Moor, university courts open to the public, and "
+                 "courts for members at David Lloyd.",
+        "near": ["harrogate", "leeds", "hull"],
+        "venues": [
+            {"name": "Pure Padel York", "where": "Clifton Moor Retail Park, Stirling Road, YO30 4XY",
+             "courts": "4 covered courts and 1 outdoor court", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/pure-padel-york", "link": "Book on Playtomic"},
+            {"name": "York St John University Sports Park", "where": "York St John University Sports Park",
+             "courts": "3 courts, with racket hire", "access": "Open to the public, booked through Playtomic",
+             "url": "https://www.yorksj.ac.uk/news/2025/padel-sports-park/", "link": "University announcement"},
+            {"name": "David Lloyd York", "where": "York, YO10 3LG",
+             "courts": "2 outdoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/york/padel/", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "hull", "name": "Hull", "region": "East Yorkshire",
+        "intro": "Hull's two main clubs are both off National Avenue, and there are several smaller venues across "
+                 "East Yorkshire within a short drive.",
+        "near": ["york", "lincoln", "doncaster"],
+        "venues": [
+            {"name": "Court De Padel Hull", "where": "Unit 3, National Avenue, HU5 4HF",
+             "courts": "6 doubles courts and 2 singles courts, plus 2 pickleball courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/court-de-padel-hull", "link": "Book on Playtomic"},
+            {"name": "East Coast Padel Hull", "where": "Active+, Harpings Road, National Avenue, HU5 4JF",
+             "courts": "3 courts (2 doubles, 1 singles), covered and outdoor", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/east-coast-padel", "link": "Book on Playtomic",
+             "note": "Listed as open 06:00 to 23:00."},
+        ],
+    },
+    {
+        "slug": "manchester", "name": "Manchester", "region": "Greater Manchester",
+        "intro": "Greater Manchester has one of the biggest padel scenes outside London, from an 11-court indoor "
+                 "centre at Trafford to city-centre outdoor courts. It was also the first UK city to agree a local "
+                 "padel plan with the LTA.",
+        "near": ["liverpool", "huddersfield", "leeds"],
+        "venues": [
+            {"name": "Trafford City Padel", "where": "15 Trafford Way, M41 7JA",
+             "courts": "11 indoor courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-manchester", "link": "LTA Padel listing"},
+            {"name": "Pure Padel Manchester", "where": "24 Dutton Street, Cheetham Hill, M3 1LE",
+             "courts": "6 indoor courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-manchester", "link": "LTA Padel listing"},
+            {"name": "Powerleague Manchester Nicholls", "where": "Nicholls Community Football Centre, Dalberg Street, M12 6BN",
+             "courts": "6 covered courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://www.powerleague.com/padel/north-west", "link": "Venue page"},
+            {"name": "Manchester Padel Club", "where": "South Manchester Sports Club, St Ann's Road North, Heald Green, SK8",
+             "courts": "4 covered courts and 3 outdoor courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/811ddf98-330d-4902-939d-b5a6f2e8ff38", "link": "Book on Playtomic"},
+            {"name": "Soul Padel Stockport", "where": "George's Road, Stockport, SK4",
+             "courts": "6 covered outdoor courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-manchester", "link": "LTA Padel listing"},
+            {"name": "Club de Padel Manchester", "where": "Owen Street, M15 4TQ",
+             "courts": "4 outdoor courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-manchester", "link": "LTA Padel listing"},
+            {"name": "The Northern", "where": "Palatine Road, West Didsbury, M20 3YA",
+             "courts": "2 outdoor courts", "access": "Check with the club",
+             "url": "https://thenorthern.co.uk/padel/", "link": "Club page"},
+            {"name": "David Lloyd Manchester Trafford City", "where": "Trafford City, Manchester",
+             "courts": "3 outdoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/manchester-trafford-city/padel", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "liverpool", "name": "Liverpool", "region": "Merseyside",
+        "intro": "Liverpool has grown quickly from a single set of courts at the cricket club to indoor and outdoor "
+                 "clubs across the city, including courts floating on Princes Dock.",
+        "near": ["manchester"],
+        "venues": [
+            {"name": "Ignite Padel Speke", "where": "14 Stirling Road, Speke, L24 1AG",
+             "courts": "10 indoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-liverpool/", "link": "LTA Padel listing",
+             "note": "Opened as the city's first indoor padel centre."},
+            {"name": "Ignite Padel Queens Drive", "where": "433 Queens Drive (Vagabonds Lawn Tennis), L13 0AG",
+             "courts": "6 floodlit outdoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-liverpool/", "link": "LTA Padel listing"},
+            {"name": "Game4Padel at Liverpool Cricket Club", "where": "Aigburth Road, Aigburth",
+             "courts": "3 outdoor courts", "access": "Open to all, with member benefits",
+             "url": "https://www.liverpoolcricketclub.co.uk/sports/padel/", "link": "Club page"},
+            {"name": "West Derby Padel", "where": "Yew Tree Lane, West Derby, L12",
+             "courts": "3 outdoor courts", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-liverpool/", "link": "LTA Padel listing"},
+            {"name": "Vibora Liverpool Waters", "where": "Princes Dock, Liverpool Waters, L3 1QW",
+             "courts": "2 outdoor courts on a floating platform", "access": "Pay and play",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-liverpool/", "link": "LTA Padel listing"},
+        ],
+    },
+    {
+        "slug": "newcastle", "name": "Newcastle", "region": "Tyne and Wear",
+        "intro": "Tyneside's padel started with an indoor club in Benton and now includes covered courts across the "
+                 "river in Gateshead, with more venues announced.",
+        "near": ["york", "harrogate"],
+        "venues": [
+            {"name": "Project Padel Newcastle", "where": "Unit 40, 33 Bellingham Drive, Benton, NE12 9SZ",
+             "courts": "3 indoor courts, with a cafe and changing rooms", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/project-padel-newcastle", "link": "Book on Playtomic"},
+            {"name": "Powerleague Gateshead", "where": "Powerleague Gateshead",
+             "courts": "5 covered courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/powerleague-gateshead", "link": "Book on Playtomic"},
+            {"name": "Padel Court Club Newcastle", "where": "Quorum Business Park, NE12 8BU",
+             "courts": "Courts listed on Playtomic", "access": "Pay and play, memberships available", "open": False,
+             "url": "https://playtomic.com/clubs/padel-court-club-newcastle", "link": "Playtomic listing",
+             "note": "Listed as opening soon when we checked. Confirm before travelling."},
+        ],
+    },
+    {
+        "slug": "birmingham", "name": "Birmingham", "region": "West Midlands",
+        "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
+                 "Moseley, a venue in Digbeth and courts at long-established tennis clubs.",
+        "near": ["derby", "nottingham"],
+        "venues": [
+            {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
+             "courts": "6 indoor courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
+            {"name": "Connect Padel Birmingham", "where": "Birmingham Moseley Rugby Club, Yardley Wood Road, B13 0HN",
+             "courts": "4 covered courts", "access": "Pay and play",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
+            {"name": "Neighbourhood Padel", "where": "102 Floodgate Street, Digbeth, B5 5SR",
+             "courts": "4 courts, with a cafe bar and racket hire", "access": "Pay and play",
+             "url": "https://playtomic.com/en/clubs/neighbourhood-padel", "link": "Book on Playtomic"},
+            {"name": "Powerleague Birmingham", "where": "Salford Stadium, Lichfield Road, Aston, B6 7TG",
+             "courts": "3 covered courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://www.powerleague.com/padel-birmingham", "link": "Venue page"},
+            {"name": "The Padel Loft Aston", "where": "Aston University campus, Aston Triangle",
+             "courts": "City-centre venue, about 10 minutes' walk from New Street station", "access": "Pay and play, booked in the Nettla app",
+             "url": "https://www.whatsonlive.co.uk/birmingham/news/the-padel-loft-opens-in-birmingham/65814", "link": "Read about the venue"},
+            {"name": "Four Oaks Tennis Club", "where": "28 Hartopp Road, Four Oaks, Sutton Coldfield, B74 2QR",
+             "courts": "2 outdoor courts", "access": "Check with the club",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
+            {"name": "Edgbaston Priory Club", "where": "Sir Harrys Road, Edgbaston, B15 2UZ",
+             "courts": "3 outdoor courts", "access": "Members' club",
+             "url": "https://edgbastonpriory.com/padel/", "link": "Club page"},
+            {"name": "David Lloyd Birmingham", "where": "Birmingham",
+             "courts": "2 indoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/birmingham/padel/", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "bradford", "name": "Bradford", "region": "West Yorkshire",
+        "intro": "Bradford has two indoor clubs: one on a business park to the west of the centre and one inside a "
+                 "city-centre leisure complex.",
+        "near": ["leeds", "huddersfield", "harrogate"],
+        "venues": [
+            {"name": "Strike Padel", "where": "Unit 9, Beckside Business Park, Beckside Road, BD7 2BR",
+             "courts": "5 indoor panoramic courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/strike-padel", "link": "Book on Playtomic"},
+            {"name": "Salus Padel at Bene Bradford", "where": "Wardley House, BD5 0AG",
+             "courts": "4 indoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/salus-padel", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "harrogate", "name": "Harrogate", "region": "North Yorkshire",
+        "intro": "Harrogate took up padel early and has more courts than most towns its size, led by a six-court "
+                 "indoor centre at Hornbeam Park.",
+        "near": ["leeds", "york", "bradford"],
+        "venues": [
+            {"name": "Surge Padel Harrogate", "where": "Hornbeam Park, HG2 8QT",
+             "courts": "6 indoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/surge-padel-harrogate", "link": "Book on Playtomic"},
+            {"name": "Harrogate Spa Tennis Centre", "where": "Claro Road, HG1 4BB",
+             "courts": "2 covered courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/harrogate-spa-tennis-centre", "link": "Book on Playtomic"},
+            {"name": "Harrogate Sports and Fitness Club", "where": "Hookstone Wood Road, Harrogate",
+             "courts": "2 outdoor courts, with more planned", "access": "Check with the club",
+             "url": "https://thestrayferret.co.uk/news/latest/harrogate-set-to-get-new-padel-courts", "link": "Read about the venue"},
+            {"name": "David Lloyd Harrogate", "where": "Oakdale Place, Harrogate",
+             "courts": "2 outdoor courts", "access": "David Lloyd members, booked in the club app",
+             "url": "https://www.davidlloyd.co.uk/clubs/harrogate/", "link": "Club page"},
+        ],
+    },
+]
+
+GUIDES = [
+    {
+        "slug": "what-is-padel", "title": "What is padel? A beginner's guide",
+        "desc": "What padel is, how it differs from other racket sports and why it is so easy to pick up.",
+        "body": """
+<p>Padel is a racket sport played in doubles on an enclosed court about a third of the size of a tennis court. The court is 20 metres long and 10 metres wide, with glass walls at the back and metal mesh along the sides. The walls are part of the game: after the ball bounces on your side, you can let it rebound off the glass and then play it.</p>
+<h2>Why people take to it quickly</h2>
+<p>The racket is solid, with no strings, and has a short handle, so it is much easier to control than a tennis racket. The serve is underarm. The court is small, so rallies last longer and beginners spend more time hitting the ball and less time fetching it. Most people can play a proper game within their first hour.</p>
+<h2>Where it came from</h2>
+<p>Padel started in Mexico in 1969 and became hugely popular in Spain and Argentina before spreading across Europe. In Britain the number of courts has grown from a few dozen to well over a thousand in a handful of years.</p>
+<h2>What a session looks like</h2>
+<ul>
+<li>Four players, two on each side. Singles courts exist but are less common.</li>
+<li>Courts are usually booked for 60 or 90 minutes and the cost is split four ways.</li>
+<li>Most clubs hire rackets and sell balls, so you can turn up in sports kit and trainers.</li>
+<li>Many clubs run social sessions where you book a single place and get mixed in with other players.</li>
+</ul>
+<p>Ready to try it? <a href="/padel-courts/">Find a court near you</a>, or read the <a href="/guides/padel-rules/">rules and scoring guide</a> first.</p>
+"""},
+    {
+        "slug": "padel-rules", "title": "Padel rules and scoring explained",
+        "desc": "The rules of padel in plain English: serving, scoring, walls and the common faults.",
+        "body": """
+<p>If you can score a tennis match, you can score padel. The differences are the underarm serve and the walls.</p>
+<h2>Scoring</h2>
+<p>Points run 15, 30, 40, game. Six games win a set, with a tie-break at six games all, and matches are best of three sets. At deuce, many clubs and competitions play a "golden point": one deciding point, with the receiving pair choosing which side to receive on.</p>
+<h2>Serving</h2>
+<ul>
+<li>Stand behind the service line, bounce the ball and hit it underarm, at or below waist height.</li>
+<li>Serve diagonally into the opposite service box.</li>
+<li>You get two serves, as in tennis.</li>
+<li>If the serve bounces in the box and then hits the side wire fence, it is a fault. If it hits the glass after bouncing, it is in play.</li>
+</ul>
+<h2>During the rally</h2>
+<ul>
+<li>The ball may bounce once on your side. After that bounce it can hit any wall and still be played.</li>
+<li>You can volley, except when returning serve.</li>
+<li>Your shot must land on the opponents' ground before touching their walls. Hitting their wall or fence on the full loses the point.</li>
+<li>You may play the ball off your own glass wall to send it back over the net.</li>
+</ul>
+<h2>How you lose a point</h2>
+<ul>
+<li>The ball bounces twice on your side.</li>
+<li>You hit the ball into the net, or out on the full.</li>
+<li>You or your racket touch the net while the ball is in play.</li>
+<li>The ball hits you or your partner.</li>
+</ul>
+<p>That covers everything you need for a social game. Next: <a href="/guides/padel-vs-tennis/">how padel compares with tennis</a>.</p>
+"""},
+    {
+        "slug": "padel-vs-tennis", "title": "Padel vs tennis: the main differences",
+        "desc": "How padel differs from tennis in court size, equipment, serving and the way points are played.",
+        "body": """
+<p>Padel borrows its scoring from tennis and its walls from squash. Here is how the two compare.</p>
+<table>
+<thead><tr><th></th><th>Padel</th><th>Tennis</th></tr></thead>
+<tbody>
+<tr><th>Court</th><td>20 m by 10 m, enclosed by glass and mesh</td><td>About 23.8 m by 11 m for doubles, open</td></tr>
+<tr><th>Players</th><td>Almost always doubles</td><td>Singles or doubles</td></tr>
+<tr><th>Racket</th><td>Solid, perforated, no strings, short handle</td><td>Strung, longer handle</td></tr>
+<tr><th>Ball</th><td>Similar to a tennis ball with slightly less pressure</td><td>Standard tennis ball</td></tr>
+<tr><th>Serve</th><td>Underarm, after a bounce</td><td>Overarm</td></tr>
+<tr><th>Walls</th><td>In play after the ball bounces</td><td>None</td></tr>
+<tr><th>Scoring</th><td>Same as tennis, often with a golden point at deuce</td><td>15, 30, 40, game</td></tr>
+</tbody>
+</table>
+<h2>What that means when you play</h2>
+<p>Power matters less in padel. A hard smash often rebounds off the back glass and gives the other pair an easy ball, so placement, lobs and patience win more points than pace. The net is where points are won, and good pairs move forward and back together.</p>
+<h2>Is it easier than tennis?</h2>
+<p>It is easier to start. The underarm serve and the shorter racket remove the two things tennis beginners struggle with most. It is still hard to play well: reading the ball off the glass takes practice, and tennis players usually need a few sessions to stop swinging too big.</p>
+<p>Three padel courts fit in the space of one tennis court, which is one reason so many tennis and sports clubs are adding them. <a href="/padel-courts/">See where you can play</a>.</p>
+"""},
+    {
+        "slug": "first-padel-game-what-to-bring", "title": "Your first padel game: what to wear and bring",
+        "desc": "A short checklist for your first padel session, from shoes to rackets and balls.",
+        "body": """
+<p>You need very little for a first game. Most clubs hire rackets, and everything else is ordinary sports kit.</p>
+<h2>The checklist</h2>
+<ul>
+<li><strong>Shoes:</strong> trainers with good grip. Padel courts are artificial grass with sand, so tennis or padel shoes with a herringbone sole are ideal. Running shoes will do for a first go, but they give less sideways support.</li>
+<li><strong>Clothes:</strong> shorts or leggings and a T-shirt. Take a layer for outdoor or covered courts in winter.</li>
+<li><strong>Racket:</strong> hire one at the club for your first few sessions.</li>
+<li><strong>Balls:</strong> some clubs include them and some sell them at reception. Check when you book.</li>
+<li><strong>Water:</strong> a 90-minute session is more of a workout than it looks.</li>
+</ul>
+<h2>Before you go</h2>
+<ul>
+<li>Book the court in advance. Evening and weekend slots fill up quickly at most clubs.</li>
+<li>Many venues use the Playtomic app for booking and for splitting the cost between four players.</li>
+<li>Arrive ten minutes early to sort out racket hire and warm up.</li>
+<li>If you do not have four players, look for a beginner social or an introduction session.</li>
+</ul>
+<h2>On court</h2>
+<p>Always use the wrist strap on the racket. It is a rule, and it stops the racket flying across a small court. Start by keeping the ball in play instead of hitting hard, and let balls that are going long hit the back glass before you play them.</p>
+<p>Next: <a href="/guides/how-to-choose-a-padel-racket/">how to choose your first racket</a>.</p>
+"""},
+    {
+        "slug": "how-to-choose-a-padel-racket", "title": "How to choose a padel racket",
+        "desc": "Racket shapes, weights and materials explained, with what to look for as a beginner.",
+        "body": """
+<p>Padel rackets differ mainly in shape, weight and how hard the face is. For a first racket, shape matters most.</p>
+<h2>Shape</h2>
+<ul>
+<li><strong>Round:</strong> the sweet spot is large and sits in the middle of the face. The balance is low, towards the handle, so the racket is easy to control. This is the best choice for beginners.</li>
+<li><strong>Teardrop:</strong> a mix of control and power, with the balance in the middle. It suits improving players.</li>
+<li><strong>Diamond:</strong> the weight sits towards the top, which adds power on smashes but makes the racket less forgiving. It is aimed at advanced players.</li>
+</ul>
+<h2>Weight</h2>
+<p>Most adult rackets weigh between about 340 g and 380 g. A lighter racket is easier to manoeuvre and kinder to the elbow and shoulder. A heavier racket gives more power but is more tiring. If you are unsure, start towards the lighter end.</p>
+<h2>Core and face</h2>
+<p>The core is foam or rubber. A softer core gives more bounce off the face and is more comfortable, while a harder core rewards players who generate their own power. Faces are fibreglass, which is softer and cheaper, or carbon fibre, which is stiffer and more durable.</p>
+<h2>A sensible first purchase</h2>
+<ul>
+<li>Hire for your first few sessions to find out what you like.</li>
+<li>Choose a round, lighter racket with a soft core.</li>
+<li>Spend modestly. An entry-level racket is fine while you learn.</li>
+<li>Add an overgrip, and replace it when it gets slippery.</li>
+</ul>
+<p>New to the sport? Start with <a href="/guides/what-is-padel/">what padel is</a>.</p>
+"""},
+    {
+        "slug": "how-to-book-a-padel-court", "title": "How to book a padel court in the UK",
+        "desc": "How padel court booking works in the UK: apps, peak times, memberships and finding other players.",
+        "body": """
+<p>Booking padel is simple once you know how clubs are set up. Most courts in the UK fall into one of three types.</p>
+<h2>Types of venue</h2>
+<ul>
+<li><strong>Pay and play clubs:</strong> anyone can book. You pay per court, usually for 60 or 90 minutes, and split the cost between four.</li>
+<li><strong>Pay and play with membership:</strong> the same, with an optional membership that gives cheaper courts and a longer advance-booking window.</li>
+<li><strong>Members' clubs:</strong> health clubs and some tennis clubs keep their courts for members and their guests.</li>
+</ul>
+<h2>Where to book</h2>
+<p>Many UK padel clubs take bookings through the Playtomic app. Others use Matchi, the LTA's booking system or their own website. Each venue on our <a href="/padel-courts/">court pages</a> has a link to its booking or information page.</p>
+<h2>Getting a good slot</h2>
+<ul>
+<li>Weekday evenings and weekend mornings go first. Book as early as the club allows.</li>
+<li>Off-peak times, usually weekday daytimes, are cheaper and easier to get.</li>
+<li>Outdoor courts can be affected by rain. Covered and indoor courts play in all weather.</li>
+<li>Check the cancellation policy. Many clubs need 24 hours' notice.</li>
+</ul>
+<h2>If you do not have four players</h2>
+<p>Booking apps let you open a match for others to join at your level. Clubs also run socials, often called Americano or Mexicano sessions, where you book one place and rotate partners. They are the quickest way to meet people to play with.</p>
+<p>Prices and opening times change, so always confirm them with the venue before you travel.</p>
+"""},
+]
+
+# ---------------------------------------------------------------- templates
+# Brand: floodlit indoor court at night. Dark base, electric court blue, ball-volt accent, Archivo italic caps.
+CSS = """
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/archivo.woff2) format("woff2-variations")}
+@font-face{font-family:"Archivo";font-style:italic;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/archivo-italic.woff2) format("woff2-variations")}
+:root{--night:#0c1115;--panel:#161d23;--chalk:#f1f5f2;--soft:#cdd7dc;--mute:#9eabb4;--volt:#d2ff3c;--court:#2463ff;--ice:#dde9ee;--rule:rgba(255,255,255,.15)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--night)}
+body{margin:0;font:400 18px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--chalk);background:var(--night)}
+a{color:var(--chalk);text-decoration-color:var(--volt);text-underline-offset:4px;text-decoration-thickness:2px}
+a:hover{color:var(--volt)}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.brand,.mega{font-style:italic;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.015em;margin:0}
+
+header.site{position:relative;z-index:3}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:22px;padding-bottom:22px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--chalk);text-decoration:none;font-size:1.45rem}
+.brand:hover{color:var(--chalk)}
+.brand svg{width:26px;height:26px;flex:none}
+.brand small{font-size:.62em;font-weight:700;color:var(--mute);letter-spacing:.02em;margin-left:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px 30px}
+nav a{color:var(--chalk);text-decoration:none;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--volt)}
+nav a[aria-current]{border-bottom-color:var(--volt)}
+
+.btn{display:inline-block;background:var(--volt);color:var(--night);text-decoration:none;border:2px solid var(--volt);border-radius:12px;padding:14px 24px;font-weight:800;font-size:.95rem;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
+.btn:hover{background:var(--chalk);border-color:var(--chalk);color:var(--night)}
+.btn.ghost{background:transparent;color:var(--chalk);border-color:rgba(255,255,255,.45)}
+.btn.ghost:hover{background:var(--chalk);border-color:var(--chalk);color:var(--night)}
+
+/* hero: a floodlit court receding into the dark */
+.hero{position:relative;overflow:hidden;text-align:center;margin-top:-84px;padding-top:84px;background:radial-gradient(ellipse 75% 46% at 50% 100%,rgba(36,99,255,.62),rgba(36,99,255,0) 72%),var(--night)}
+.hero .wrap{position:relative;z-index:2;padding-top:48px}
+.hero h1{font-size:clamp(3.1rem,8.6vw,7rem);line-height:.88;max-width:15ch;margin:0 auto 26px;text-shadow:0 6px 40px rgba(12,17,21,.6)}
+.hero p{font-size:clamp(1.05rem,1.7vw,1.3rem);max-width:44ch;margin:0 auto 30px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stage{position:relative;height:clamp(190px,30vw,400px);perspective:900px;perspective-origin:50% 0;margin-top:34px;z-index:1}
+.stage svg{position:absolute;left:50%;bottom:0;width:clamp(330px,60vw,820px);margin-left:calc(clamp(330px,60vw,820px)/-2);transform:rotateX(68deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 46%);mask-image:linear-gradient(to bottom,transparent 0,#000 46%)}
+.stage .surf{fill:var(--court)}
+.stage .ln{fill:none;stroke:#fff;stroke-width:2.2}
+.stage .net{stroke:#fff;stroke-width:5}
+.ballwrap{position:absolute;left:57%;bottom:30%;width:clamp(14px,1.8vw,22px);aspect-ratio:1}
+.ballwrap i{position:absolute;inset:0;border-radius:50%;background:var(--volt);box-shadow:0 0 26px rgba(210,255,60,.75);animation:drop 1.5s cubic-bezier(.33,0,.67,1) .2s both}
+.ballwrap::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:34%;border-radius:50%;background:rgba(5,14,40,.6);filter:blur(2px)}
+@keyframes drop{0%{transform:translateY(-240px);opacity:0}12%{opacity:1}42%{transform:translateY(0)}64%{transform:translateY(-70px)}84%{transform:translateY(0)}92%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+
+.band{position:relative;margin-top:-84px;padding-top:84px;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 55% 120% at 100% 0,rgba(36,99,255,.5),rgba(36,99,255,0) 70%),var(--night)}
+.band .wrap{padding-top:40px;padding-bottom:52px}
+.band h1{font-size:clamp(2.4rem,6.6vw,5rem);max-width:17ch;margin-bottom:18px}
+h1,h2,h3{overflow-wrap:break-word}
+.band .lede{font-size:1.15rem;max-width:60ch;margin:0;color:var(--soft)}
+.crumbs{font-size:.9rem;margin:0 0 24px;color:var(--mute)}
+.crumbs a{color:var(--soft);text-decoration-thickness:1px;text-decoration-color:var(--mute)}
+
+main.inner{padding:60px 0 96px}
+.sec{padding:80px 0}
+.sec.light{background:var(--ice);color:var(--night)}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem);margin-bottom:28px}
+main.inner h2:not(:first-child){margin-top:76px}
+h3{font-size:1.5rem;line-height:1}
+
+.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:2px solid var(--chalk)}
+.rows a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;padding:18px 2px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--chalk)}
+.rows strong{font-style:italic;font-weight:900;text-transform:uppercase;font-size:1.5rem;line-height:1.1;letter-spacing:-.01em}
+.rows small{grid-column:1;color:var(--mute);font-size:.95rem}
+.rows .n{grid-column:2;grid-row:1/span 2;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--volt);color:var(--night);display:grid;place-items:center;font-weight:800;font-size:1.05rem}
+.rows a:hover strong{color:var(--volt)}
+.rows.guides strong{font-style:normal;text-transform:none;font-weight:700;font-size:1.2rem;line-height:1.25}
+.light .rows{border-top-color:var(--night)}
+.light .rows a{color:var(--night);border-bottom-color:rgba(12,17,21,.18)}
+.light .rows small{color:#44525c}
+.light .rows a:hover strong{color:var(--court)}
+
+.venue{background:var(--panel);border-radius:18px;padding:28px 30px 30px;margin:0 0 18px}
+.venue .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.venue dl{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:6px 30px;margin:0}
+.venue dl div{border-top:1px solid var(--rule);padding-top:12px}
+.venue dt{color:var(--mute);font-size:.88rem}
+.venue dd{margin:0;font-weight:500}
+.venue .note{font-size:.95rem;background:rgba(210,255,60,.09);border-left:3px solid var(--volt);border-radius:0 8px 8px 0;padding:9px 14px;margin:18px 0 0}
+.checked{font-size:.93rem;color:var(--mute);margin-top:32px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.faq div{background:var(--panel);border-radius:18px;padding:24px 26px}
+.faq h3{font-style:normal;text-transform:none;font-weight:700;font-size:1.15rem;line-height:1.25;letter-spacing:0;margin-bottom:10px}
+.faq p{margin:0;color:var(--soft)}
+td a,th a{font-weight:600}
+
+article{max-width:70ch;color:var(--soft)}
+article p,article li{font-size:1.08rem}
+article strong{color:var(--chalk)}
+article h2{font-size:1.75rem;margin-bottom:14px;color:var(--chalk)}
+article h2:not(:first-child){margin-top:48px}
+article li{margin:6px 0}
+.tablewrap{overflow-x:auto;background:var(--panel);border-radius:16px;margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{border-bottom:1px solid var(--rule);padding:13px 16px;text-align:left;vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{font-weight:800;color:var(--volt);text-transform:uppercase;font-style:italic}
+tbody th{font-weight:600;color:var(--mute)}
+
+.enquiry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.enquiry ul{padding-left:20px;margin:0;color:var(--soft)}
+.enquiry li{margin:8px 0;font-size:1.08rem}
+.card-form{background:var(--panel);border-radius:18px;padding:30px}
+.card-form label{display:block;font-weight:700;font-size:.97rem;margin:18px 0 7px}
+.card-form label:first-of-type{margin-top:0}
+.card-form label span{font-weight:400;color:var(--mute)}
+.card-form input[type=text],.card-form input[type=email],.card-form textarea{width:100%;font:inherit;font-size:16px;color:var(--chalk);background:var(--night);border:2px solid var(--rule);border-radius:10px;padding:12px 14px}
+.card-form textarea{resize:vertical;min-height:130px}
+.card-form ::placeholder{color:var(--mute)}
+.card-form input:focus,.card-form textarea:focus{outline:none;border-color:var(--volt)}
+.money{display:flex;align-items:center;background:var(--night);border:2px solid var(--rule);border-radius:10px}
+.money:focus-within{border-color:var(--volt)}
+.money span{padding:0 2px 0 14px;font-weight:700;color:var(--mute)}
+.money input[type=text]{border:0;background:transparent;padding-left:6px}
+.card-form button{width:100%;cursor:pointer;font-family:inherit;font-size:1rem;padding:16px;margin-top:26px}
+.card-form .small{font-size:.87rem;color:var(--mute);margin:14px 0 0;text-align:center}
+.hp{position:absolute;left:-9999px}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:50;max-width:calc(100% - 32px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:.9rem}
+.cookie p{margin:0;color:var(--soft)}
+.cookie a{color:var(--soft);text-decoration-thickness:1px}
+.cookie-btns{display:flex;gap:6px}
+.cookie button{cursor:pointer;font:inherit;font-weight:700;color:var(--chalk);background:transparent;border:1px solid var(--rule);border-radius:9px;padding:6px 12px}
+.cookie button:hover{border-color:var(--chalk)}
+.cookie button[data-c=close]{background:var(--volt);border-color:var(--volt);color:var(--night)}
+
+footer.site{background:var(--court);color:#fff;padding:64px 0 48px;overflow:hidden}
+.mega{font-size:clamp(3.2rem,14.5vw,11.5rem);line-height:.8;letter-spacing:-.04em;margin:0 0 48px -.04em;color:#fff}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:28px 56px}
+footer.site p{margin:0;max-width:52ch}
+footer.site p.mega{margin:0 0 clamp(26px,4vw,52px) -.04em;max-width:none}
+footer.site ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+footer.site li{margin:0 0 10px}
+footer.site a{color:#fff;text-decoration-color:rgba(255,255,255,.6);font-weight:600}
+footer.site a:hover{color:var(--volt)}
+
+@media(max-width:820px){
+.rows{grid-template-columns:1fr}
+.faq{grid-template-columns:1fr}
+.venue dl{grid-template-columns:1fr}
+.enquiry{grid-template-columns:1fr;gap:30px}
+footer.site .cols{grid-template-columns:1fr}
+.hero,.band{margin-top:-118px;padding-top:118px}
+.hero .wrap{padding-top:36px}
+.sec{padding:56px 0}
+main.inner{padding:44px 0 68px}
+.venue{padding:22px 20px 24px}
+}
+@media(max-width:480px){.wrap{padding:0 20px}.brand{font-size:1.25rem}nav{gap:2px 15px;flex-wrap:nowrap}nav a{font-size:.74rem;letter-spacing:.02em;white-space:nowrap}.venue .btn,.btns .btn{width:100%;text-align:center}.rows strong{font-size:1.3rem}}
+@media(max-width:350px){nav{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.ballwrap i{animation:none}html{scroll-behavior:auto}}
+"""
+
+BALL = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d2ff3c"/><path d="M5 6.5c5 4 5 15 0 19M27 6.5c-5 4-5 15 0 19" fill="none" stroke="#0c1115" stroke-width="2.2" stroke-linecap="round"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c1115"/><circle cx="16" cy="16" r="10.5" fill="#d2ff3c"/><path d="M8.6 9.2c3.6 3 3.6 10.6 0 13.6M23.4 9.2c-3.6 3-3.6 10.6 0 13.6" fill="none" stroke="#0c1115" stroke-width="1.8" stroke-linecap="round"/></svg>'
+# Padel court seen from behind the back wall, 10 m wide x 20 m long: service lines 6.95 m from the net.
+COURT = ('<div class="stage" aria-hidden="true"><svg viewBox="0 0 200 400"><rect class="surf" width="200" height="400"/>'
+         '<rect class="ln" x="2" y="2" width="196" height="396"/><line class="ln" x1="2" y1="61" x2="198" y2="61"/>'
+         '<line class="ln" x1="2" y1="339" x2="198" y2="339"/><line class="ln" x1="100" y1="61" x2="100" y2="339"/>'
+         '<line class="net" x1="0" y1="200" x2="200" y2="200"/></svg><span class="ballwrap"><i></i></span></div>')
+
+GA_ID = "G-BFH42K9SWF"
+# Analytics is on by default (statistics only, no ad features). Visitors can opt out; the choice is kept in localStorage.
+SITE_JS = """(function(){
+var ID='%s',K='g2p-consent';
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){
+  if(window.__g2pGa)return;window.__g2pGa=true;
+  window['ga-disable-'+ID]=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  var s=document.createElement('script');s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+}
+function stop(){
+  window['ga-disable-'+ID]=true;
+  document.cookie.split(';').forEach(function(c){
+    var n=c.split('=')[0].trim();
+    if(n.indexOf('_ga')===0){
+      var d=location.hostname.replace(/^www\\./,'');
+      document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+d;
+      document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+    }
+  });
+}
+function notice(){
+  var old=document.querySelector('.cookie');if(old)old.remove();
+  var off=get()==='no';
+  var b=document.createElement('div');b.className='cookie';b.setAttribute('role','status');
+  b.innerHTML='<p>'+(off?'Analytics is off for you on this site.':'We use a cookie to see which pages people find useful. Is that OK?')+' <a href="/about.html#cookies">More about cookies</a></p>'+
+    '<div class="cookie-btns">'+(off?'<button type="button" data-c="on">Turn on</button>':'<button type="button" data-c="no">No thanks</button>')+
+    '<button type="button" data-c="close">'+(off?'Close':'That\\'s fine')+'</button></div>';
+  b.addEventListener('click',function(e){
+    var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(!v)return;
+    if(v==='no'){set('no');stop()}
+    else if(v==='on'){set('ok');load()}
+    else if(get()!=='no'){set('ok')}
+    b.remove();
+  });
+  document.body.appendChild(b);
+}
+var c=get();
+if(c==='no'){window['ga-disable-'+ID]=true}else{load();if(c!=='ok'&&c!=='yes'){notice()}}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-cookie-settings]');
+  if(t){e.preventDefault();notice()}
+});
+})();
+""" % GA_ID
+
+def e(s):
+    return html.escape(s, quote=True)
+
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+def kind(v):
+    c = v["courts"].lower()
+    if "indoor" in c:
+        return "indoor"
+    if any(w in c for w in ("covered", "under cover", "roofed", "canop")):
+        return "covered"
+    if "outdoor" in c:
+        return "outdoor"
+    return "unknown"
+
+def members_only(v):
+    a = v["access"].lower()
+    return a.startswith("david lloyd members") or a.startswith("members")
+
+def is_open(v):
+    return v.get("open", True)
+
+def names(vs):
+    n = [v["name"] for v in vs]
+    return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " and " + n[-1]
+
+def region_slug(r):
+    return r.lower().replace(" ", "-")
+
+def faqs(t):
+    """Questions answered only from what the listings state."""
+    vs = [v for v in t["venues"] if is_open(v)]
+    if not vs:
+        return []
+    T = t["name"]
+    out = []
+    pending = [v for v in t["venues"] if not is_open(v)]
+    a = f"We list {plural(len(vs), 'venue')} in {T}: {names(vs)}."
+    if pending:
+        a += f" {names(pending)} {'was' if len(pending) == 1 else 'were'} not confirmed as open when we last checked."
+    out.append((f"Where can I play padel in {T}?", a))
+    indoor = [v for v in vs if kind(v) == "indoor"]
+    covered = [v for v in vs if kind(v) == "covered"]
+    if indoor:
+        a = f"Yes. {names(indoor)} {'has' if len(indoor) == 1 else 'have'} indoor courts."
+        if covered:
+            a += f" {names(covered)} {'has' if len(covered) == 1 else 'have'} covered courts, which also play in the rain."
+    elif covered:
+        a = (f"We could not confirm fully indoor courts in {T}, but {names(covered)} "
+             f"{'has' if len(covered) == 1 else 'have'} covered courts that play in most weather.")
+    elif all(kind(v) == "outdoor" for v in vs):
+        a = f"{names(vs)} {'has' if len(vs) == 1 else 'have'} outdoor courts, so check the forecast before you book."
+    else:
+        a = f"We could not confirm indoor courts at the venues we list in {T}. Check with the venue before you book."
+    out.append((f"Is there indoor padel in {T}?", a))
+    pay = [v for v in vs if not members_only(v) and not v["access"].lower().startswith("check")]
+    mem = [v for v in vs if members_only(v)]
+    if pay:
+        a = f"No. {names(pay)} {'takes' if len(pay) == 1 else 'take'} bookings from non-members."
+        if mem:
+            a += f" {names(mem)} {'is' if len(mem) == 1 else 'are'} for members."
+    elif mem:
+        a = f"The venues we list in {T} are members' clubs. Ask the club about guest or trial options."
+    else:
+        a = f"It depends on the venue. Check with the club before you travel."
+    out.append((f"Do I need a membership to play padel in {T}?", a))
+    pt = [v for v in vs if "playtomic" in (v["link"] + v["access"] + v["url"]).lower()]
+    a = "Each listing on this page links to the venue's booking or information page."
+    if pt:
+        a += f" {names(pt)} {'takes' if len(pt) == 1 else 'take'} bookings through Playtomic."
+    a += " Courts are usually booked for 60 or 90 minutes, and the cost is split between four players."
+    out.append((f"How do I book a padel court in {T}?", a))
+    return out
+
+def county_towns():
+    groups = {}
+    for t in TOWNS:
+        groups.setdefault(t["region"], []).append(t)
+    return {r: sorted(ts, key=lambda t: t["name"]) for r, ts in groups.items() if len(ts) >= 2}
+
+
+def page(path, title, desc, body, schema=None, top="", nav="", raw=False):
+    canonical = DOMAIN + path
+    ld = ""
+    if schema:
+        ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>\n"
+    main = f"<main>\n{body}\n</main>" if raw else f'<main class="inner"><div class="wrap">\n{body}\n</div></main>'
+    def cur(key):
+        return ' aria-current="page"' if nav == key else ""
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:image" content="{DOMAIN}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1115">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+{ld}</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">{BALL}<span>go2padel<small>.co.uk</small></span></a>
+<nav aria-label="Main"><a href="/padel-courts/"{cur("courts")}>Find a court</a><a href="/guides/"{cur("guides")}>Guides</a><a href="/about/"{cur("about")}>About</a><a href="/domain/"{cur("domain")}>Domain enquiry</a></nav>
+</div></header>
+{top}{main}
+<footer class="site"><div class="wrap">
+<p class="mega">go2padel</p>
+<div class="cols"><p>An independent guide to padel courts and clubs in the UK. Venue details were last checked in {CHECKED}. Always confirm prices and opening times with the venue.</p>
+<ul><li><a href="/padel-courts/">Padel courts</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="mailto:{CONTACT}">Suggest a venue</a></li><li><a href="/domain/">Domain enquiries</a></li><li><a href="/about.html#cookies" data-cookie-settings>Cookie settings</a></li></ul></div>
+</div></footer>
+</body>
+</html>
+"""
+
+def crumbs(items):
+    parts = [f'<a href="{href}">{e(name)}</a>' for name, href in items[:-1]]
+    parts.append(e(items[-1][0]))
+    return '<p class="crumbs">' + " / ".join(parts) + "</p>"
+
+def band(items, h1, lede=""):
+    l = f'<p class="lede">{lede}</p>' if lede else ""
+    return f'<section class="band"><div class="wrap">{crumbs(items)}<h1>{e(h1)}</h1>{l}</div></section>\n'
+
+def crumb_schema(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + h}
+        for i, (n, h) in enumerate(items)]}
+
+def town_rows(towns, region=True):
+    out = []
+    for t in towns:
+        n = len(t["venues"])
+        sub = f"{t['region']}, {plural(n, 'venue')}" if region else plural(n, "venue")
+        out.append(f'<li><a href="/padel-courts/{t["slug"]}/"><strong>{e(t["name"])}</strong><small>{e(sub)}</small>'
+                   f'<span class="n" aria-hidden="true">{n}</span></a></li>')
+    return '<ul class="rows">' + "".join(out) + "</ul>"
+
+def guide_rows():
+    return '<ul class="rows guides">' + "".join(
+        f'<li><a href="/guides/{g["slug"]}/"><strong>{e(g["title"])}</strong><small>{e(g["desc"])}</small></a></li>'
+        for g in GUIDES) + "</ul>"
+
+def town_page(t, by_slug):
+    path = f"/padel-courts/{t['slug']}/"
+    n = len(t["venues"])
+    title = (t.get("title") or f"Padel Courts in {t['name']}: {n} Place{'s' if n != 1 else ''} to Play") + f" | {SITE}"
+    desc = t.get("desc") or (f"Where to play padel in {t['name']}, {t['region']}: " +
+                             ", ".join(v["name"] for v in t["venues"][:4]) + ". Courts, access and booking links.")
+    items = [("Home", "/"), ("Padel courts", "/padel-courts/")]
+    if t["region"] in county_towns():
+        items.append((t["region"], f"/padel-courts/{region_slug(t['region'])}/"))
+    items.append((t["name"], path))
+    qa = faqs(t)
+    b = [f"<h2>Where to play padel in {e(t['name'])}</h2>"]
+    for v in t["venues"]:
+        note = f'<p class="note">{e(v["note"])}</p>' if v.get("note") else ""
+        b.append(f"""<section class="venue">
+<div class="top"><h3>{e(v['name'])}</h3><a class="btn" href="{e(v['url'])}" rel="noopener">{e(v['link'])}</a></div>
+<dl><div><dt>Where</dt><dd>{e(v['where'])}</dd></div><div><dt>Courts</dt><dd>{e(v['courts'])}</dd></div><div><dt>Access</dt><dd>{e(v['access'])}</dd></div></dl>
+{note}</section>""")
+    b.append(f'<p class="checked">Details last checked: {CHECKED}. Know a court we have missed? <a href="mailto:{CONTACT}">Tell us</a>.</p>')
+    if qa:
+        b.append(f"<h2>Questions about padel in {e(t['name'])}</h2>")
+        b.append('<div class="faq">' + "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in qa) + "</div>")
+    b.append(f"<h2>First time playing padel in {e(t['name'])}?</h2>")
+    b.append('<article><p>Most venues hire rackets, so you only need trainers and sports kit. Read <a href="/guides/first-padel-game-what-to-bring/">what to wear and bring</a>, the <a href="/guides/padel-rules/">rules and scoring</a>, and <a href="/guides/how-to-book-a-padel-court/">how court booking works</a>.</p></article>')
+    b.append("<h2>Padel courts nearby</h2>")
+    b.append(town_rows([by_slug[s] for s in t["near"]]))
+    schema = {"@context": "https://schema.org", "@graph": [
+        crumb_schema(items),
+        {"@type": "ItemList", "name": f"Padel courts in {t['name']}", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "SportsActivityLocation", "name": v["name"],
+                "address": v["where"], "sport": "Padel", "url": v["url"]}}
+            for i, v in enumerate(t["venues"])]}]}
+    if qa:
+        schema["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
+    top = band(items, t.get("h1") or "Padel courts in " + t["name"], e(t["intro"]))
+    return path, page(path, title, desc, "\n".join(b), schema, top, "courts")
+
+def guide_page(g):
+    path = f"/guides/{g['slug']}/"
+    items = [("Home", "/"), ("Guides", "/guides/"), (g["title"], path)]
+    body = g["body"].strip().replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    schema = {"@context": "https://schema.org", "@graph": [
+        crumb_schema(items),
+        {"@type": "Article", "headline": g["title"], "description": g["desc"],
+         "dateModified": CHECKED_ISO, "datePublished": CHECKED_ISO,
+         "mainEntityOfPage": DOMAIN + path, "publisher": {"@type": "Organization", "name": SITE}}]}
+    return path, page(path, f"{g['title']} | {SITE}", g["desc"], f"<article>\n{body}\n</article>\n<h2>Find a court near you</h2>\n" + town_rows(sorted(TOWNS, key=lambda t: -len(t["venues"]))[:8]), schema,
+                      band(items, g["title"], e(g["desc"])), "guides")
+
+def build(out):
+    out = Path(out)
+    by_slug = {t["slug"]: t for t in TOWNS}
+    for t in TOWNS:
+        for s in t["near"]:
+            assert s in by_slug, f"{t['slug']}: unknown nearby town {s}"
+    pages = {}
+    total = sum(len(t["venues"]) for t in TOWNS)
+    towns_sorted = sorted(TOWNS, key=lambda t: t["name"])
+
+    hero = f"""<section class="hero"><div class="wrap">
+<h1>Find a padel court near you</h1>
+<p>{total} venues in {len(TOWNS)} towns and cities across the North and the Midlands. Court details, who can play and where to book.</p>
+<div class="btns"><a class="btn" href="#towns">Choose your town</a><a class="btn ghost" href="/guides/what-is-padel/">New to padel?</a></div>
+</div>{COURT}</section>
+"""
+    body = ('<section class="sec" id="towns"><div class="wrap"><h2>Padel courts by town</h2>' + town_rows(towns_sorted) + '<p class="checked">Browse by county: ' + ", ".join(f'<a href="/padel-courts/{region_slug(r)}/">{e(r)}</a>' for r in sorted(county_towns())) + ".</p></div></section>"
+            '<section class="sec light"><div class="wrap"><h2>New to padel? Start here</h2>' + guide_rows() + "</div></section>")
+    pages["/"] = page("/", f"Padel Courts Near You: UK Court Finder and Guides | {SITE}",
+                      "Find padel courts and clubs in Sheffield, Leeds, Manchester, Birmingham and across the North and the Midlands, with booking links and beginner guides.",
+                      body, {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}, hero, "", True)
+
+    counties = county_towns()
+    county_list = '<ul class="rows">' + "".join(
+        f'<li><a href="/padel-courts/{region_slug(r)}/"><strong>{e(r)}</strong><small>{plural(len(ts), "town")}, {plural(sum(len(t["venues"]) for t in ts), "venue")}</small>'
+        f'<span class="n" aria-hidden="true">{sum(len(t["venues"]) for t in ts)}</span></a></li>' for r, ts in sorted(counties.items())) + "</ul>"
+    for r, ts in counties.items():
+        cpath = f"/padel-courts/{region_slug(r)}/"
+        citems = [("Home", "/"), ("Padel courts", "/padel-courts/"), (r, cpath)]
+        nv = sum(len(t["venues"]) for t in ts)
+        rows = "".join(f'<tr><th><a href="/padel-courts/{t["slug"]}/">{e(v["name"])}</a></th><td>{e(t["name"])}</td><td>{e(v["courts"])}</td></tr>'
+                       for t in ts for v in t["venues"])
+        cbody = (f"<h2>Towns in {e(r)}</h2>" + town_rows(ts, False) +
+                 f"<h2>All padel venues in {e(r)}</h2>"
+                 f'<div class="tablewrap"><table><thead><tr><th>Venue</th><th>Town</th><th>Courts</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                 f'<p class="checked">Details last checked: {CHECKED}. Open a town page for access details and booking links.</p>')
+        pages[cpath] = page(cpath, f"Padel Courts in {r}: {nv} Venues in {len(ts)} Towns | {SITE}",
+            f"Padel courts and clubs in {r}: {nv} venues across {names([{'name': t['name']} for t in ts])}, with court details and booking links.",
+            cbody, {"@context": "https://schema.org", "@graph": [crumb_schema(citems)]},
+            band(citems, f"Padel courts in {r}", f"{plural(nv, 'venue')} across {plural(len(ts), 'town')}: {names([{'name': t['name']} for t in ts])}."), "courts")
+
+    items = [("Home", "/"), ("Padel courts", "/padel-courts/")]
+    pages["/padel-courts/"] = page("/padel-courts/", f"Padel Courts by Town and County | {SITE}",
+        "Browse padel courts by town and county across the North and the Midlands. Each page lists venues, court numbers, access and booking links.",
+        town_rows(towns_sorted) + "<h2>Padel courts by county</h2>" + county_list, {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        band(items, "Padel courts by town", f"Pick a town to see where you can play. We list {total} venues across {len(TOWNS)} towns and cities, and add more every week."), "courts")
+
+    items = [("Home", "/"), ("Guides", "/guides/")]
+    pages["/guides/"] = page("/guides/", f"Padel Guides for Beginners | {SITE}",
+        "Plain-English padel guides: what padel is, the rules and scoring, what to bring, choosing a racket and booking a court.",
+        guide_rows(), {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        band(items, "Padel guides", "Short, practical guides for people who are new to padel."), "guides")
+
+    items = [("Home", "/"), ("About", "/about/")]
+    pages["/about/"] = page("/about/", f"About {SITE}",
+        f"{SITE} is an independent guide to padel courts and clubs in the UK.",
+        f"""<article>
+<p>We list places to play, town by town, and publish short guides for people who are new to the sport.</p>
+<p>We do not run any courts or take bookings. Every venue is operated by its own club or company, and each listing links to that venue's booking or information page.</p>
+<h2>How we check listings</h2>
+<p>Listings are compiled from venue websites, booking platforms, the LTA and local news. Each page shows when it was last checked. Padel is growing quickly, so courts open and details change. Please confirm prices and opening times with the venue.</p>
+<h2>Get in touch</h2>
+<p>To suggest a venue or correct a listing, email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+<h2 id="cookies">Cookies and analytics</h2>
+<p>We use Google Analytics to count visits, see which pages are read, how visitors found the site and roughly where they are, at country and city level. Google sets cookies in your browser to do this. We use the figures only as statistics to improve the site, and the advertising features are switched off.</p>
+<p>You can opt out at any time with the <a href="/about.html#cookies" data-cookie-settings>cookie settings</a>. If you opt out, the analytics cookies are removed and your visits are no longer counted. Your choice is remembered in your browser.</p>
+<p>The domain enquiry form is delivered by Formspree. The details you enter are emailed to us and used only to reply to you.</p></article>""",
+        {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        band(items, "About this guide", f"{SITE} is an independent guide to padel in the UK."), "about")
+
+    items = [("Home", "/"), ("Domain enquiries", "/domain/")]
+    pages["/domain/"] = page("/domain/", f"Domain Enquiries | {SITE}",
+        f"Enquire about acquiring the {SITE} domain name.",
+        f"""<div class="enquiry">
+<div>
+<h2>What you get</h2>
+<ul>
+<li>A short, memorable .co.uk domain name</li>
+<li>Transfer completed through an escrow service</li>
+<li>A reply usually within two working days</li>
+</ul>
+</div>
+<form class="card-form" action="https://formspree.io/f/{FORMSPREE_ID}" method="POST">
+<input type="hidden" name="_subject" value="Domain enquiry: {SITE}">
+<p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<label for="f-name">Your name</label>
+<input id="f-name" type="text" name="name" autocomplete="name" required>
+<label for="f-email">Email address</label>
+<input id="f-email" type="email" name="email" autocomplete="email" inputmode="email" required>
+<label for="f-offer">Your offer <span>(optional)</span></label>
+<div class="money"><span>£</span><input id="f-offer" type="text" name="offer" inputmode="numeric" placeholder="3,000"></div>
+<label for="f-msg">Message</label>
+<textarea id="f-msg" name="message" rows="5" required></textarea>
+<button type="submit" class="btn">Send enquiry</button>
+<p class="small">Your details are used only to reply to this enquiry.</p>
+</form>
+</div>""",
+        {"@context": "https://schema.org", "@graph": [crumb_schema(items)]},
+        band(items, "Domain enquiries", f"The owner of {SITE} is open to offers for the domain name."), "domain")
+
+    for t in TOWNS:
+        p, h = town_page(t, by_slug)
+        pages[p] = h
+    for g in GUIDES:
+        p, h = guide_page(g)
+        pages[p] = h
+    pages["/404.html"] = page("/404.html", f"Page not found | {SITE}", "Page not found.",
+        '<article><p>That page does not exist. Try the <a href="/padel-courts/">court finder</a> or the <a href="/guides/">guides</a>.</p></article>',
+        None, band([("Home", "/"), ("Not found", "/404.html")], "Page not found"))
+
+    def flat(path):
+        if path.endswith(".html"):
+            return path
+        parts = path.strip("/").split("/")
+        if parts == [""]:
+            return "/"
+        if parts[0] == "guides" and len(parts) == 2:
+            return f"/guide-{parts[1]}.html"
+        return "/" + "-".join(parts) + ".html"
+    pat = re.compile(r'(?<=")(?:https://go2padel\.co\.uk)?(/(?:[a-z0-9-]+/)+)(?=")')
+    def fix(m):
+        full = m.group(0)
+        return full[: len(full) - len(m.group(1))] + flat(m.group(1))
+    pages = {flat(p): pat.sub(fix, h) for p, h in pages.items()}
+    out.mkdir(parents=True, exist_ok=True)
+    for p, h in pages.items():
+        (out / ("index.html" if p == "/" else p.lstrip("/"))).write_text(h, encoding="utf-8")
+
+    here = Path(__file__).resolve().parent
+    for f in ("archivo.woff2", "archivo-italic.woff2"):
+        (out / f).write_bytes((here / f).read_bytes())
+    (out / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    if (here / "og.png").exists():
+        (out / "og.png").write_bytes((here / "og.png").read_bytes())
+    (out / "site.js").write_text(SITE_JS, encoding="utf-8")
+    (out / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+    (out / "CNAME").write_text("go2padel.co.uk\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p in sorted(pages):
+        if p != "/404.html":
+            sm.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{CHECKED_ISO}</lastmod></url>")
+    sm.append("</urlset>")
+    (out / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    print(f"Built {len(pages)} pages, {len(TOWNS)} towns, {total} venues -> {out}")
+
+if __name__ == "__main__":
+    build(sys.argv[1] if len(sys.argv) > 1 else "../site")
