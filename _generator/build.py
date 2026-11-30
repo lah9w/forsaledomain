@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "November 2026"
-CHECKED_ISO = "2026-11-27"
+CHECKED_ISO = "2026-11-30"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -305,7 +305,7 @@ TOWNS = [
         "slug": "liverpool", "name": "Liverpool", "region": "Merseyside",
         "intro": "Liverpool has grown quickly from a single set of courts at the cricket club to indoor and outdoor "
                  "clubs across the city, including courts floating on Princes Dock.",
-        "near": ["manchester"],
+        "near": ["manchester", "preston"],
         "venues": [
             {"name": "Ignite Padel Speke", "where": "14 Stirling Road, Speke, L24 1AG",
              "courts": "10 indoor courts", "access": "Pay and play",
@@ -346,17 +346,18 @@ TOWNS = [
     {
         "slug": "birmingham", "name": "Birmingham", "region": "West Midlands",
         "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
-                 "Moseley, a venue in Digbeth and courts at long-established tennis clubs.",
-        "near": ["derby", "nottingham"],
+                 "Moseley, a venue under the railway arches in Digbeth, outdoor courts in Kings Norton and courts at "
+                 "long-established tennis clubs.",
+        "near": ["stoke-on-trent", "derby", "nottingham"],
         "venues": [
             {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
-             "courts": "6 indoor courts", "access": "Pay and play",
-             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
+             "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/core-padel-tyseley", "link": "Book on Playtomic"},
             {"name": "Connect Padel Birmingham", "where": "Birmingham Moseley Rugby Club, Yardley Wood Road, B13 0HN",
-             "courts": "4 covered courts", "access": "Pay and play",
+             "courts": "4 covered outdoor courts", "access": "Pay and play",
              "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
             {"name": "Neighbourhood Padel", "where": "102 Floodgate Street, Digbeth, B5 5SR",
-             "courts": "4 courts, with a cafe bar and racket hire", "access": "Pay and play",
+             "courts": "4 courts under the railway arches, with a cafe bar and racket hire", "access": "Pay and play",
              "url": "https://playtomic.com/en/clubs/neighbourhood-padel", "link": "Book on Playtomic"},
             {"name": "Powerleague Birmingham", "where": "Salford Stadium, Lichfield Road, Aston, B6 7TG",
              "courts": "3 covered courts", "access": "Pay and play, booked through Playtomic",
@@ -364,6 +365,9 @@ TOWNS = [
             {"name": "The Padel Loft Aston", "where": "Aston University campus, Aston Triangle",
              "courts": "City-centre venue, about 10 minutes' walk from New Street station", "access": "Pay and play, booked in the Nettla app",
              "url": "https://www.whatsonlive.co.uk/birmingham/news/the-padel-loft-opens-in-birmingham/65814", "link": "Read about the venue"},
+            {"name": "CorteSport", "where": "The Hayes Playing Fields, 300 Redhill Road, Kings Norton, B38 9EL",
+             "courts": "3 outdoor courts", "access": "Check with the venue",
+             "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
             {"name": "Four Oaks Tennis Club", "where": "28 Hartopp Road, Four Oaks, Sutton Coldfield, B74 2QR",
              "courts": "2 outdoor courts", "access": "Check with the club",
              "url": "https://www.ltapadel.org.uk/play/padel-in-your-area/padel-in-birmingham", "link": "LTA Padel listing"},
@@ -407,6 +411,54 @@ TOWNS = [
             {"name": "David Lloyd Harrogate", "where": "Oakdale Place, Harrogate",
              "courts": "2 outdoor courts", "access": "David Lloyd members, booked in the club app",
              "url": "https://www.davidlloyd.co.uk/clubs/harrogate/", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "stoke-on-trent", "name": "Stoke-on-Trent", "region": "Staffordshire",
+        "intro": "Stoke-on-Trent has built up a good spread of padel quickly: an indoor club in the north of the "
+                 "city, roofed courts at Fenton Manor and Trentham Lakes, and outdoor courts at Milton. Several of "
+                 "the sites are run in partnership with the city council.",
+        "near": ["manchester", "derby", "birmingham"],
+        "venues": [
+            {"name": "Ace Padel Stoke", "where": "Elder Road, ST6 2JF",
+             "courts": "4 indoor courts: 3 doubles and 1 singles", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/ace-padel-stoke", "link": "Book on Playtomic"},
+            {"name": "Ace Padel Fenton", "where": "Fenton Manor Sports Complex, City Road, Fenton, ST4 2RR",
+             "courts": "4 roofed outdoor courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/ace-padel-fenton", "link": "Book on Playtomic"},
+            {"name": "Powerleague Stoke Trentham Lakes", "where": "Dennis Violet Avenue, Trentham Lakes, ST4 4TN",
+             "courts": "4 covered courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/powerleague-stoke-trentham-lakes", "link": "Book on Playtomic"},
+            {"name": "Ace Padel Milton", "where": "Hardman Centre, Millrise Road, Milton, ST2 7DW",
+             "courts": "3 outdoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/ace-padel-milton", "link": "Book on Playtomic"},
+            {"name": "M Club Spa and Fitness", "open": False, "where": "Parklands, Newcastle Road, ST4 6NW",
+             "courts": "5 covered courts planned", "access": "Check with the club",
+             "url": "https://playtomic.com/clubs/m-club-spa-and-fitness", "link": "Playtomic listing",
+             "note": "Listed as coming soon when we checked. Confirm before travelling."},
+        ],
+    },
+    {
+        "slug": "preston", "name": "Preston", "region": "Lancashire",
+        "intro": "Preston has indoor clubs in Fulwood and the city centre, outdoor pay-and-play courts at a "
+                 "leisure centre in Ribbleton and a club at Broughton, just north of the city.",
+        "near": ["manchester", "liverpool", "bradford"],
+        "venues": [
+            {"name": "Performance Padel", "where": "1 Belgrave Court, Caxton Road, Fulwood, PR2 9ZB",
+             "courts": "4 indoor courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/performance-padel", "link": "Book on Playtomic"},
+            {"name": "Just Padel Preston", "where": "Corporation Street, PR1 2UQ",
+             "courts": "2 indoor courts", "access": "Pay and play, memberships available",
+             "url": "https://playtomic.com/clubs/just-padel-preston", "link": "Book on Playtomic"},
+            {"name": "Fr Padel", "where": "Unit 2, Parker Street, PR2 2AH",
+             "courts": "Courts listed on Playtomic", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/fr-padel", "link": "Book on Playtomic"},
+            {"name": "Game4Padel at West View Leisure Centre", "where": "Ribbleton Lane, PR1 5EP",
+             "courts": "2 outdoor courts", "access": "Open to all, with member discounts",
+             "url": "https://matchi.se/facilities/game4padelwestviewleisure", "link": "Book on Matchi"},
+            {"name": "Broughton Padel", "where": "26 Whittingham Lane, Broughton, PR3 5DA",
+             "courts": "Floodlit courts", "access": "Open to members and non-members",
+             "url": "https://clubspark.lta.org.uk/BroughtonPadel/Index/a4d6433b-02c0-4808-adc2-7008f33cff19", "link": "Club page"},
         ],
     },
 ]
@@ -559,6 +611,36 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "padel-americano-mexicano-explained", "date": "2026-11-30",
+        "title": "Padel Americano and Mexicano explained: how they work and how to score",
+        "desc": "What happens at a padel Americano or Mexicano night: how partners rotate, how the points are counted and what to expect at your first one.",
+        "body": """
+<p>Look at the events list for almost any padel club and you will see the word Americano. It is a social format, and an easy way to get a game if you do not have three friends who play. Here is how it works, so you know what you are signing up for.</p>
+<h2>What an Americano is</h2>
+<p>An Americano is a short tournament where you enter on your own. Each round you are given a different partner and different opponents, and the points you win are added up across the rounds, as <a href="https://helpmanager.playtomic.com/hc/en-gb/articles/44129657203985-New-Tournament-Tools-King-of-the-Court-Americano-and-Mexicano" rel="noopener">Playtomic's guide for club organisers</a> describes it. The idea is to play with and against as many people as possible.</p>
+<h2>How the scoring works</h2>
+<p>You do not play games and sets. Each round is played to a fixed number of points in total, usually 16, 24 or 32, and every rally is worth one point, according to the <a href="https://intercom.help/padelos/en/articles/11018524-americano" rel="noopener">PadelOS help centre</a>. In a 24-point round the result might be 14 to 10.</p>
+<p>Both players in a pair take their pair's score into their own running total. In that example the winners add 14 each and the other two add 10 each. This is why no round is a write-off: every point you win counts towards your final total, even in a round you lose.</p>
+<p>The serve passes between the pairs every few points. The organiser will tell you the exact pattern on the night.</p>
+<p>At the end, the leaderboard is normally ranked by total points. Playtomic notes that organisers can choose to rank by rounds won instead, so check which is being used.</p>
+<h2>How Mexicano is different</h2>
+<p>In an Americano the pairings are mixed. In a Mexicano the draw for each round follows the current standings, so the games become more even as the session goes on. <a href="https://matchi.zendesk.com/hc/en-gb/articles/14932348148509-Padelboard-Q-A" rel="noopener">Matchi's tournament guide</a> describes both as individually scored, and also lists team versions of each, where you keep the same partner all the way through.</p>
+<p>Playtomic's guide suggests Americano for social events where everyone mixes and Mexicano when the organiser wants closer matches. PadelOS also points to Mexicano as the alternative when the gap in levels across the group is large.</p>
+<h2>How it differs from open play</h2>
+<p>Some clubs also run open play sessions. These rotate players in a similar way, but there is no score, no leaderboard and no winner, as <a href="https://playtomic.com/blog/what-is-open-play-in-padel" rel="noopener">Playtomic explains</a>. If you want the mixing without the competition, look for those instead.</p>
+<h2>What to expect at your first one</h2>
+<ul>
+<li><strong>Numbers:</strong> PadelOS gives the ideal as one court for every four players, so an eight-player Americano uses two courts.</li>
+<li><strong>Time:</strong> allow about two hours. A 24-point round takes around ten minutes, by the same guide.</li>
+<li><strong>Level:</strong> most clubs label each event with a level range. Pick a beginner one for your first go.</li>
+<li><strong>Booking:</strong> you book a single place, not a court. Turn up ten minutes early, because the first round starts on time.</li>
+<li><strong>Etiquette:</strong> call the score out loud after every point, and swap ends or courts promptly between rounds.</li>
+</ul>
+<h2>Where to find one</h2>
+<p>Americanos are listed in each club's booking app or on its website, usually under events, activities or tournaments. Our <a href="/padel-courts/">court pages</a> link to the booking page for every venue we list, including clubs in <a href="/padel-courts/sheffield/">Sheffield</a>, <a href="/padel-courts/leeds/">Leeds</a>, <a href="/padel-courts/manchester/">Manchester</a> and <a href="/padel-courts/birmingham/">Birmingham</a>.</p>
+<p>New to the sport? Read the <a href="/guides/padel-rules/">rules and scoring guide</a> first, then <a href="/guides/how-to-book-a-padel-court/">how booking works</a>.</p>
+"""},
     {
         "slug": "indoor-padel-south-yorkshire-winter", "date": "2026-11-28",
         "title": "Where to play indoor padel in South Yorkshire this winter",
