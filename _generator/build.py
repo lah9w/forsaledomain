@@ -94,14 +94,18 @@ TOWNS = [
     },
     {
         "slug": "dronfield", "name": "Dronfield", "region": "Derbyshire",
-        "intro": "Dronfield sits between Sheffield and Chesterfield and has its own indoor club, which makes it a "
-                 "handy option for players in south Sheffield and north Derbyshire.",
+        "intro": "Dronfield sits between Sheffield and Chesterfield and has two venues on Callywhite Lane: an "
+                 "indoor club and outdoor courts at a football centre. It is a handy option for players in south "
+                 "Sheffield and north Derbyshire.",
         "near": ["sheffield", "chesterfield"],
         "venues": [
             {"name": "Padel 18", "where": "Units 5C and 5D, Callywhite Lane, S18 2NS",
              "courts": "4 indoor doubles courts and 1 indoor singles court", "access": "Pay and play, booked through Playtomic",
              "url": "https://www.whitehouse-clinic.co.uk/articles-and-advice/where-to-play-padel-in-sheffield-derbyshire-and-nottinghamshire", "link": "Venue write-up",
              "note": "Listed as open 06:00 to 23:00 daily."},
+            {"name": "This is Padel Dronfield", "where": "The Akademy Football Centre, Callywhite Lane, S18 2XR",
+             "courts": "3 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/this-is-padel-dronfield", "link": "Book on Playtomic"},
         ],
     },
     {
