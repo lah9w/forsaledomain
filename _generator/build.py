@@ -13,8 +13,8 @@ from pathlib import Path
 DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
-CHECKED = "November 2026"
-CHECKED_ISO = "2026-11-30"
+CHECKED = "December 2026"
+CHECKED_ISO = "2026-12-03"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -106,16 +106,16 @@ TOWNS = [
     },
     {
         "slug": "chesterfield", "name": "Chesterfield", "region": "Derbyshire",
-        "intro": "Chesterfield was one of the largest UK towns without a padel club until 2026. It now has a club "
-                 "in Queen's Park and a second venue a few miles south at Clay Cross.",
+        "intro": "Chesterfield was one of the largest UK towns without a padel club until 2026. It now has outdoor "
+                 "courts in Queen's Park and an indoor club a few miles south at Clay Cross.",
         "near": ["dronfield", "sheffield", "mansfield", "derby"],
         "venues": [
-            {"name": "Atmos Padel Chesterfield", "where": "Queen's Park, Park Road / Boythorpe Avenue, S40 2JX",
-             "courts": "4 courts", "access": "Pay and play",
+            {"name": "Atmos Padel Chesterfield", "where": "Queen's Park, Park Road / Boythorpe Avenue, S40 2LE",
+             "courts": "4 outdoor panoramic doubles courts", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/atmos-padel-chesterfield", "link": "Book on Playtomic",
              "note": "Opened in August 2026."},
             {"name": "Cross Padel", "where": "Unit 1, Oak Leaf Close, Clay Cross, S45 9UZ",
-             "courts": "5 panoramic courts", "access": "Pay and play",
+             "courts": "5 indoor panoramic doubles courts", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/cross-padel", "link": "Book on Playtomic"},
         ],
     },
@@ -157,10 +157,10 @@ TOWNS = [
             {"name": "Castle Padel Club", "where": "Sandal Rugby Club, Standbridge Lane, WF2 7DY",
              "courts": "4 outdoor panoramic courts", "access": "Pay and play, memberships available",
              "url": "https://playtomic.com/clubs/castle-padel-club", "link": "Book on Playtomic"},
-            {"name": "Vida Del Padel Wakefield", "open": False, "where": "Unit 1, Navigation Yard",
+            {"name": "Vida Del Padel Wakefield", "open": False, "where": "Unit 1, Navigation Yard, WF1 5PQ",
              "courts": "5 courts planned: 4 doubles and 1 singles", "access": "Pay and play",
              "url": "https://www.wakefieldfirst.com/news/new-padel-and-reformer-pilates-club-coming-to-wakefield-this-november/", "link": "Opening announcement",
-             "note": "Announced to open in November 2026. Check it is open before travelling."},
+             "note": "Announced for November 2026. The club's own page still said opening soon in early December 2026, so check before travelling."},
         ],
     },
     {
@@ -348,7 +348,7 @@ TOWNS = [
         "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
                  "Moseley, a venue under the railway arches in Digbeth, outdoor courts in Kings Norton and courts at "
                  "long-established tennis clubs.",
-        "near": ["stoke-on-trent", "derby", "nottingham"],
+        "near": ["coventry", "stoke-on-trent", "derby", "nottingham"],
         "venues": [
             {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
              "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play",
@@ -459,6 +459,24 @@ TOWNS = [
             {"name": "Broughton Padel", "where": "26 Whittingham Lane, Broughton, PR3 5DA",
              "courts": "Floodlit courts", "access": "Open to members and non-members",
              "url": "https://clubspark.lta.org.uk/BroughtonPadel/Index/a4d6433b-02c0-4808-adc2-7008f33cff19", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "coventry", "name": "Coventry", "region": "West Midlands",
+        "intro": "Coventry has an indoor padel centre on the northern edge of the city and a pay-and-play court "
+                 "at a long-established sports club on Binley Road. More courts have been proposed at a health club.",
+        "near": ["birmingham"],
+        "venues": [
+            {"name": "Padel Studios Coventry", "where": "Unit B6, Paragon Way, CV7 9QS",
+             "courts": "3 indoor panoramic courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-studios-coventry", "link": "Book on Playtomic"},
+            {"name": "Coventry and North Warwickshire Sports Club", "where": "Binley Road, CV3 1HB",
+             "courts": "1 court", "access": "Open to members and non-members",
+             "url": "https://cnwsc.co.uk/padel", "link": "Club page"},
+            {"name": "David Lloyd Coventry (planned)", "open": False, "where": "Abbey Road, Coventry",
+             "courts": "5 floodlit courts proposed, 2 of them covered", "access": "David Lloyd members",
+             "url": "https://www.placemidlands.co.uk/coventry-fitness-club-lodges-padel-court-plan/", "link": "Read about the plans",
+             "note": "Planning application reported in January 2026. Not confirmed as open."},
         ],
     },
 ]
@@ -611,6 +629,42 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "indoor-padel-west-yorkshire", "date": "2026-12-03",
+        "title": "Indoor padel in West Yorkshire: where to play under a roof",
+        "desc": "The indoor, covered and outdoor padel courts in Leeds, Bradford, Wakefield and Huddersfield, sorted by how much shelter you get.",
+        "body": """
+<p>We list padel venues in four West Yorkshire towns and cities, but not all of them are much use on a wet December evening. This round-up sorts the venues on our pages by what is over your head, so you can pick one that suits the weather.</p>
+<p>A quick note on the words. Indoor courts are inside a building. Covered courts have a roof but open sides, so they keep the rain off without keeping the cold out. Outdoor courts have neither, though most are floodlit.</p>
+<h2>Leeds: the two big indoor centres</h2>
+<p>Leeds has the most indoor courts in the county, in two large venues east of the city centre.</p>
+<ul>
+<li><strong>Slazenger Padel Club Leeds North:</strong> 12 indoor courts at Plateworks on Coal Road, LS14. It is the largest venue we list anywhere in Yorkshire.</li>
+<li><strong>Optimum Padel:</strong> 8 indoor courts at Cross Green Vale, LS9.</li>
+</ul>
+<p>With 20 indoor courts between them, these two are the best bet for a peak-time booking at short notice.</p>
+<h2>Bradford: two indoor clubs</h2>
+<p>Both of the Bradford venues we list are indoors.</p>
+<ul>
+<li><strong>Strike Padel:</strong> 5 indoor panoramic courts at Beckside Business Park, BD7. Its <a href="https://playtomic.com/clubs/strike-padel" rel="noopener">Playtomic page</a> lists opening hours of 7am to midnight every day.</li>
+<li><strong>Salus Padel at Bene Bradford:</strong> 4 indoor courts at Wardley House, BD5, in the city centre. Its <a href="https://playtomic.com/clubs/salus-padel" rel="noopener">Playtomic page</a> lists hours of 7am to 1am, which makes it one of the latest-closing venues on our pages.</li>
+</ul>
+<p>Opening hours change, so check the booking page before you plan a late game.</p>
+<h2>Huddersfield: covered courts</h2>
+<p>Game4Padel at Huddersfield Lawn Tennis and Squash Club has 2 covered, floodlit courts on Cemetery Road. They are open to non-members. You will stay dry, but bring a layer for the first few games.</p>
+<h2>Wakefield: outdoor for now</h2>
+<p>Wakefield's two open clubs are both outdoors: Wakefield Sports and Padel Club on Eastmoor Road and Castle Padel Club at Sandal Rugby Club, with 4 courts each.</p>
+<p>That should change soon. Vida Del Padel has announced a club at Navigation Yard with four doubles courts and one singles court, which it describes as all under one roof. When we checked in early December 2026, the <a href="https://vidadelpadel.com/pages/wakefield" rel="noopener">club's own page</a> was still marked as opening soon, so we list it as not yet confirmed open. Check before you travel.</p>
+<h2>Outdoor courts in Leeds</h2>
+<p>If the forecast is dry, Leeds also has outdoor courts at Pukka Padel on Pontefract Lane (4 courts), at Rawdon Golf, Lawn Tennis and Padel Club (2 courts) and at David Lloyd Leeds (3 courts, for David Lloyd members). Pure Padel North Leeds has 4 courts at Moor Allerton Golf Club. We have not confirmed whether those are covered, so ask the venue.</p>
+<h2>Tips for booking in winter</h2>
+<ul>
+<li>Indoor courts on weekday evenings go first. Book as far ahead as the venue allows.</li>
+<li>Weekday daytimes and early mornings are much easier to get.</li>
+<li>If you only need one place, look for a social session. Our post on <a href="/blog/padel-americano-mexicano-explained/">Americano and Mexicano nights</a> explains how they work.</li>
+</ul>
+<p>Addresses, access details and booking links are on our <a href="/padel-courts/leeds/">Leeds</a>, <a href="/padel-courts/bradford/">Bradford</a>, <a href="/padel-courts/wakefield/">Wakefield</a> and <a href="/padel-courts/huddersfield/">Huddersfield</a> pages, or see every listing in <a href="/padel-courts/west-yorkshire/">West Yorkshire</a>. If you are further south, we have a matching round-up of <a href="/blog/indoor-padel-south-yorkshire-winter/">indoor padel in South Yorkshire</a>. New to booking? Read <a href="/guides/how-to-book-a-padel-court/">how to book a padel court</a>.</p>
+"""},
     {
         "slug": "padel-americano-mexicano-explained", "date": "2026-11-30",
         "title": "Padel Americano and Mexicano explained: how they work and how to score",
