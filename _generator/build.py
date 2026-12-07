@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-03"
+CHECKED_ISO = "2026-12-07"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -208,15 +208,16 @@ TOWNS = [
                  "second big indoor venue in the city centre.",
         "near": ["nottingham", "chesterfield", "mansfield"],
         "venues": [
-            {"name": "We Are Padel Derby", "where": "Derwent Parade, Pride Park, DE24 8BW",
+            {"name": "Just Padel Derby", "where": "Derwent Parade, Pride Park, DE24 8BW",
              "courts": "11 indoor courts", "access": "Pay and play",
-             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
-            {"name": "S3 Padel Derby", "where": "Derbion, Derby city centre",
-             "courts": "10 indoor doubles courts", "access": "Pay and play",
-             "url": "https://clubspark.lta.org.uk/DerbyshireLTA/PlayTennis/Padel", "link": "Derbyshire LTA listing"},
-            {"name": "Derbyshire Tennis Centre", "where": "Derby, DE23 8BF",
-             "courts": "1 court", "access": "Members and non-members",
-             "url": "https://www.derbyshiretenniscentre.co.uk/", "link": "Venue website"},
+             "url": "https://playtomic.com/clubs/we-are-padel-derby", "link": "Book on Playtomic",
+             "note": "Previously listed as We Are Padel Derby. Playtomic now shows the club as Just Padel."},
+            {"name": "S3 Padel Derby", "where": "London Road, next to Derbion, DE1 2PL",
+             "courts": "10 indoor panoramic doubles courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/s3-padel-derby", "link": "Book on Playtomic"},
+            {"name": "Derbyshire Tennis Centre", "where": "Ashe Place, DE23 8BF",
+             "courts": "1 outdoor court", "access": "Open to members and non-members",
+             "url": "https://playtomic.com/clubs/derbyshire-tennis-centre", "link": "Book on Playtomic"},
         ],
     },
     {
@@ -277,7 +278,7 @@ TOWNS = [
         "intro": "Greater Manchester has one of the biggest padel scenes outside London, from an 11-court indoor "
                  "centre at Trafford to city-centre outdoor courts. It was also the first UK city to agree a local "
                  "padel plan with the LTA.",
-        "near": ["liverpool", "huddersfield", "leeds"],
+        "near": ["warrington", "liverpool", "huddersfield", "leeds"],
         "venues": [
             {"name": "Trafford City Padel", "where": "15 Trafford Way, M41 7JA",
              "courts": "11 indoor courts", "access": "Pay and play",
@@ -309,7 +310,7 @@ TOWNS = [
         "slug": "liverpool", "name": "Liverpool", "region": "Merseyside",
         "intro": "Liverpool has grown quickly from a single set of courts at the cricket club to indoor and outdoor "
                  "clubs across the city, including courts floating on Princes Dock.",
-        "near": ["manchester", "preston"],
+        "near": ["warrington", "manchester", "preston"],
         "venues": [
             {"name": "Ignite Padel Speke", "where": "14 Stirling Road, Speke, L24 1AG",
              "courts": "10 indoor courts", "access": "Pay and play",
@@ -473,14 +474,34 @@ TOWNS = [
         "venues": [
             {"name": "Padel Studios Coventry", "where": "Unit B6, Paragon Way, CV7 9QS",
              "courts": "3 indoor panoramic courts", "access": "Pay and play, booked through Playtomic",
-             "url": "https://playtomic.com/clubs/padel-studios-coventry", "link": "Book on Playtomic"},
+             "url": "https://playtomic.com/clubs/padel-studios-coventry", "link": "Book on Playtomic",
+             "note": "Shown on Playtomic as Padel Haus Studios - Coventry when we checked in December 2026."},
             {"name": "Coventry and North Warwickshire Sports Club", "where": "Binley Road, CV3 1HB",
              "courts": "1 court", "access": "Open to members and non-members",
              "url": "https://cnwsc.co.uk/padel", "link": "Club page"},
             {"name": "David Lloyd Coventry (planned)", "open": False, "where": "Abbey Road, Coventry",
              "courts": "5 floodlit courts proposed, 2 of them covered", "access": "David Lloyd members",
              "url": "https://www.placemidlands.co.uk/coventry-fitness-club-lodges-padel-court-plan/", "link": "Read about the plans",
-             "note": "Planning application reported in January 2026. Not confirmed as open."},
+             "note": "Planning application reported in January 2026. The club's own facilities page did not mention padel in December 2026, so this is not confirmed as open."},
+        ],
+    },
+    {
+        "slug": "warrington", "name": "Warrington", "region": "Cheshire",
+        "intro": "Warrington sits between Liverpool and Manchester and has courts on both sides of the town: at "
+                 "a golf and sports village on Widnes Road to the west and at a tennis club in Grappenhall to the "
+                 "south. Covered courts in Birchwood were due to open in mid-December 2026.",
+        "near": ["liverpool", "manchester", "stoke-on-trent"],
+        "venues": [
+            {"name": "On Padel at T1 Golf Sports Village", "where": "1 Widnes Road, WA5 2UW",
+             "courts": "2 courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/on-padel-t1-golf-sports-village", "link": "Book on Playtomic"},
+            {"name": "Game4Padel at Grappenhall Village LTC", "where": "Stockton Lane, Grappenhall, WA4 3HQ",
+             "courts": "2 outdoor courts", "access": "Open to members and non-members",
+             "url": "https://www.matchi.se/facilities/game4padelgrappenhall", "link": "Book on Matchi"},
+            {"name": "Soul Padel Birchwood", "open": False, "where": "Birchwood Community Hub, Benson Road, WA3 7PQ",
+             "courts": "3 covered doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/soul-padel-warrington", "link": "Playtomic listing",
+             "note": "Listed as opening on 14 December 2026 when we checked. Confirm before travelling."},
         ],
     },
 ]
@@ -633,6 +654,41 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "padel-levels-explained", "date": "2026-12-07",
+        "title": "Padel levels explained: what the numbers mean and how to find yours",
+        "desc": "How padel levels work on Playtomic, Matchi and the LTA scale, what a beginner should pick and how your level changes as you play.",
+        "body": """
+<p>Book a social session or join an open match at almost any padel club and you will be asked for a level. It is only a number that helps the club put you on court with people of a similar standard, but there is more than one scale in use, and that is where most of the confusion comes from. Here is how the three you are most likely to meet in the UK work.</p>
+<h2>Playtomic: 0 to 7</h2>
+<p>Most of the venues on our pages take bookings through Playtomic, so this is the number you will see most often. <a href="https://playtomic.com/blog/padel-levels" rel="noopener">Playtomic's own guide</a> describes a scale from 0 to 7, with 7 the highest, that moves up and down with your match results.</p>
+<p>You get your first level by answering a short set of questions about your experience when you set up your profile. According to <a href="https://playerhelp.playtomic.com/hc/en-gb/articles/43310980754193-How-the-Playtomic-level-system-works" rel="noopener">Playtomic's player help centre</a>, you can only take that assessment once, so answer it honestly.</p>
+<p>After that, the same help page explains, your level changes only when you play competitive matches. Matches marked as casual do not count. How far it moves depends on the result, the levels of your partner and your opponents, and something Playtomic calls reliability.</p>
+<h2>What reliability means</h2>
+<p>Reliability is how confident the system is in your number. New players start with low reliability, so their level swings more after each match. As you log more competitive matches it settles down and the changes get smaller. This is also why you and your partner can see different changes after the same match. Playtomic says reliability is set automatically and cannot be adjusted by hand.</p>
+<p>The score has to be a valid set for the match to count. Playtomic gives 6-4 and 7-6 as valid and 6-5 as not valid. A level also stays put if a player rejects the result.</p>
+<h2>Matchi: 1 to 10</h2>
+<p>Some clubs use Matchi instead, including two Game4Padel venues on our pages, in <a href="/padel-courts/preston/">Preston</a> and <a href="/padel-courts/warrington/">Warrington</a>. <a href="https://www.matchi.se/levels" rel="noopener">Matchi's scale</a> runs from 1 to 10 and gives each step a name. Level 1 is a newcomer who is still learning to make contact with the ball, levels 4 to 6 are the intermediate bands and 10 is a professional.</p>
+<p>The two scales do not line up, so a 3 on one app is not a 3 on the other. Check which system a session is using before you sign up.</p>
+<h2>The LTA's descriptions: 1.0 to 7.0</h2>
+<p>If you are not sure how to judge yourself, the <a href="https://www.lta.org.uk/advantage-home/my-game/what-is-my-padel-rating/" rel="noopener">LTA's padel rating guide</a> is the most useful read, because it describes each step in plain words. A few examples from it:</p>
+<ul>
+<li><strong>1.0:</strong> you are still working on getting the ball in play.</li>
+<li><strong>2.5:</strong> you can rally with basic shots but lack technique.</li>
+<li><strong>3.0:</strong> you are fairly consistent and starting to use tactics such as playing off the wall.</li>
+<li><strong>3.5:</strong> where competent tennis and squash players who are new to padel usually sit.</li>
+<li><strong>5.0:</strong> an experienced tournament player.</li>
+</ul>
+<h2>What to pick if you are new</h2>
+<ul>
+<li>Be honest in the first questionnaire. A level that is too high puts you in matches you will not enjoy, and nor will your partner.</li>
+<li>If you are between two answers, choose the lower one. A few competitive wins will move you up quickly while your reliability is low.</li>
+<li>Look for sessions labelled beginner or introduction for your first few games. Clubs list these in their booking app or on their website.</li>
+<li>Use casual matches when you just want a game, and competitive ones when you want your level to move.</li>
+</ul>
+<p>A level is a matchmaking tool, not a grade. It will be rough at first and become more accurate the more competitive matches you play.</p>
+<p>To get started, <a href="/padel-courts/">find a court near you</a> and read <a href="/guides/how-to-book-a-padel-court/">how court booking works</a>. If you would like a sociable first event, our post on <a href="/blog/padel-americano-mexicano-explained/">Americano and Mexicano nights</a> explains the format, and the <a href="/guides/padel-rules/">rules and scoring guide</a> covers the basics.</p>
+"""},
     {
         "slug": "indoor-padel-west-yorkshire", "date": "2026-12-03",
         "title": "Indoor padel in West Yorkshire: where to play under a roof",
