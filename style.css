@@ -82,6 +82,10 @@ h3{font-size:1.5rem;line-height:1}
 .faq h3{font-style:normal;text-transform:none;font-weight:700;font-size:1.15rem;line-height:1.25;letter-spacing:0;margin-bottom:10px}
 .faq p{margin:0;color:var(--soft)}
 td a,th a{font-weight:600}
+figure.pic{margin:30px 0;max-width:720px}
+figure.pic img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--rule)}
+figure.pic figcaption{font-size:.9rem;color:var(--mute);margin-top:8px}
+figure.pic.logo{max-width:220px}
 
 article{max-width:70ch;color:var(--soft)}
 article p,article li{font-size:1.08rem}

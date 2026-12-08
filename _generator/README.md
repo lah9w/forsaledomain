@@ -5,6 +5,7 @@ The site in the repository root is generated. Do not edit the HTML files by hand
 - Venue data (`TOWNS`), guides (`GUIDES`), blog posts (`POSTS`), templates and CSS all live in `build.py`.
 - Rebuild from the repository root with: `python3 _generator/build.py .`
 - Run `python3 _generator/check.py` after every build. Publish only if it prints `OK`.
+- Images (logo, a card for each town and blog post, and the guide diagrams) are drawn by `images.py` into `/img/`. `build.py` draws any that are missing, so a new town or post gets its image on the next build. It needs Python Playwright; without it the build still works and the page simply has no image. To redraw everything: `python3 _generator/images.py . --force`. Only use images made this way. Do not add photos or logos from venues or other websites.
 - GitHub Pages does not serve this folder, because its name starts with an underscore.
 
 ## Rules

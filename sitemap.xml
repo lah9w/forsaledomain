@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://go2padel.co.uk/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/about.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/blog-how-padel-took-off-in-sheffield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/blog-indoor-padel-south-yorkshire-winter.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/blog-indoor-padel-west-yorkshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/blog-padel-americano-mexicano-explained.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/blog-padel-levels-explained.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/about.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/logo.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/blog-how-padel-took-off-in-sheffield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/blog-how-padel-took-off-in-sheffield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/blog-indoor-padel-south-yorkshire-winter.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/blog-indoor-padel-south-yorkshire-winter.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/blog-indoor-padel-west-yorkshire.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/blog-indoor-padel-west-yorkshire.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/blog-padel-americano-mexicano-explained.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/blog-padel-americano-mexicano-explained.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/blog-padel-levels-explained.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/blog-padel-levels-explained.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/blog.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://go2padel.co.uk/domain.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://go2padel.co.uk/guide-first-padel-game-what-to-bring.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://go2padel.co.uk/guide-how-to-book-a-padel-court.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/guide-how-to-choose-a-padel-racket.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/guide-how-to-choose-a-padel-racket.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-racket-shapes.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/guide-padel-rules.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/guide-padel-vs-tennis.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/guide-what-is-padel.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/guide-padel-vs-tennis.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-court-dimensions.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/guide-what-is-padel.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-court-dimensions.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/guides.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-barnsley.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-birmingham.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-bradford.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-chesterfield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-coventry.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-derby.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-barnsley.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-barnsley.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-birmingham.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-birmingham.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-bradford.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-bradford.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-chesterfield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-chesterfield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-coventry.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-coventry.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-derby.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-derby.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts-derbyshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-doncaster.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-dronfield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-harrogate.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-huddersfield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-hull.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-leeds.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-lincoln.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-liverpool.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-manchester.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-mansfield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-newcastle.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-doncaster.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-doncaster.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-dronfield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-dronfield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-harrogate.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-harrogate.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-huddersfield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-huddersfield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-hull.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-hull.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-leeds.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-leeds.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-lincoln.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-lincoln.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-liverpool.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-liverpool.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-manchester.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-manchester.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-mansfield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-mansfield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-newcastle.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-newcastle.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts-north-yorkshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-nottingham.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-nottingham.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-nottingham.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts-nottinghamshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-preston.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-rotherham.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-sheffield.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-preston.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-preston.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-rotherham.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-rotherham.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-sheffield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-sheffield.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts-south-yorkshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-stoke-on-trent.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-wakefield.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-warrington.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-stoke-on-trent.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-stoke-on-trent.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-wakefield.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-wakefield.png</image:loc></image:image></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-warrington.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-warrington.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts-west-midlands.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://go2padel.co.uk/padel-courts-west-yorkshire.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://go2padel.co.uk/padel-courts-york.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://go2padel.co.uk/padel-courts-york.html</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://go2padel.co.uk/img/padel-courts-york.png</image:loc></image:image></url>
   <url><loc>https://go2padel.co.uk/padel-courts.html</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

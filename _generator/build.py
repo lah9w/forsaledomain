@@ -896,6 +896,10 @@ h3{font-size:1.5rem;line-height:1}
 .faq h3{font-style:normal;text-transform:none;font-weight:700;font-size:1.15rem;line-height:1.25;letter-spacing:0;margin-bottom:10px}
 .faq p{margin:0;color:var(--soft)}
 td a,th a{font-weight:600}
+figure.pic{margin:30px 0;max-width:720px}
+figure.pic img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--rule)}
+figure.pic figcaption{font-size:.9rem;color:var(--mute);margin-top:8px}
+figure.pic.logo{max-width:220px}
 
 article{max-width:70ch;color:var(--soft)}
 article p,article li{font-size:1.08rem}
@@ -1026,6 +1030,21 @@ document.addEventListener('click',function(e){
 def e(s):
     return html.escape(s, quote=True)
 
+# Images are drawn by images.py into <site>/img/. A page only uses an image that exists on disk.
+IMG_DIR = None
+
+def has_img(name):
+    return bool(IMG_DIR) and (IMG_DIR / name).is_file()
+
+def pic(name, alt, caption, w=1200, h=630, cls=""):
+    if not has_img(name):
+        return ""
+    return (f'<figure class="pic{" " + cls if cls else ""}"><img src="/img/{name}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f"<figcaption>{e(caption)}</figcaption></figure>")
+
+def og(name):
+    return f"/img/{name}" if has_img(name) else "/og.png"
+
 def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
@@ -1105,7 +1124,7 @@ def county_towns():
     return {r: sorted(ts, key=lambda t: t["name"]) for r, ts in groups.items() if len(ts) >= 2}
 
 
-def page(path, title, desc, body, schema=None, top="", nav="", raw=False):
+def page(path, title, desc, body, schema=None, top="", nav="", raw=False, image="/og.png"):
     canonical = DOMAIN + path
     ld = ""
     if schema:
@@ -1126,7 +1145,7 @@ def page(path, title, desc, body, schema=None, top="", nav="", raw=False):
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:image" content="{DOMAIN}/og.png">
+<meta property="og:image" content="{DOMAIN}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1115">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1196,6 +1215,9 @@ def town_page(t, by_slug):
 <dl><div><dt>Where</dt><dd>{e(v['where'])}</dd></div><div><dt>Courts</dt><dd>{e(v['courts'])}</dd></div><div><dt>Access</dt><dd>{e(v['access'])}</dd></div></dl>
 {note}</section>""")
     b.append(f'<p class="checked">Details last checked: {CHECKED}. Know a court we have missed? <a href="mailto:{CONTACT}">Tell us</a>.</p>')
+    timg = f"padel-courts-{t['slug']}.png"
+    b.append(pic(timg, f"Padel courts in {t['name']}, {t['region']}: go2padel.co.uk court finder",
+                 f"Padel courts in {t['name']}: {plural(n, 'venue')} listed on go2padel.co.uk."))
     if qa:
         b.append(f"<h2>Questions about padel in {e(t['name'])}</h2>")
         b.append('<div class="faq">' + "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in qa) + "</div>")
@@ -1214,19 +1236,40 @@ def town_page(t, by_slug):
         schema["@graph"].append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     top = band(items, t.get("h1") or "Padel courts in " + t["name"], e(t["intro"]))
-    return path, page(path, title, desc, "\n".join(b), schema, top, "courts")
+    return path, page(path, title, desc, "\n".join(b), schema, top, "courts", image=og(timg))
+
+# guide slug: (insert after the first of this tag, image file, alt text, caption)
+GUIDE_PICS = {
+    "what-is-padel": ("</p>", "padel-court-dimensions.png",
+        "Padel court dimensions diagram: 20 m long and 10 m wide, with the net, service lines, glass walls and mesh sides",
+        "A padel court is 20 m long and 10 m wide, with glass at the back and mesh along the sides."),
+    "padel-vs-tennis": ("</table>", "padel-court-dimensions.png",
+        "Diagram of a padel court, 20 m by 10 m, enclosed by glass walls and metal mesh",
+        "The padel court: 20 m by 10 m and enclosed, so the walls stay in play."),
+    "how-to-choose-a-padel-racket": ("</ul>", "padel-racket-shapes.png",
+        "Padel racket shapes compared: round, teardrop and diamond, showing where the sweet spot sits on each",
+        "The three padel racket shapes and roughly where the sweet spot sits on each."),
+}
 
 def guide_page(g):
     path = f"/guides/{g['slug']}/"
     items = [("Home", "/"), ("Guides", "/guides/"), (g["title"], path)]
-    body = g["body"].strip().replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    body = g["body"].strip()
+    gimg = None
+    if g["slug"] in GUIDE_PICS:
+        tag, name, alt, cap = GUIDE_PICS[g["slug"]]
+        f = pic(name, alt, cap, 1200, 800)
+        if f and tag in body:
+            body = body.replace(tag, tag + "\n" + f, 1)
+            gimg = f"/img/{name}"
+    body = body.replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
     schema = {"@context": "https://schema.org", "@graph": [
         crumb_schema(items),
         {"@type": "Article", "headline": g["title"], "description": g["desc"],
-         "dateModified": CHECKED_ISO, "datePublished": CHECKED_ISO,
+         "dateModified": CHECKED_ISO, "datePublished": CHECKED_ISO, "image": DOMAIN + (gimg or "/og.png"),
          "mainEntityOfPage": DOMAIN + path, "publisher": {"@type": "Organization", "name": SITE}}]}
     return path, page(path, f"{g['title']} | {SITE}", g["desc"], f"<article>\n{body}\n</article>\n<h2>Find a court near you</h2>\n" + town_rows(sorted(TOWNS, key=lambda t: -len(t["venues"]))[:8]), schema,
-                      band(items, g["title"], e(g["desc"])), "guides")
+                      band(items, g["title"], e(g["desc"])), "guides", image=gimg or "/og.png")
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -1243,19 +1286,29 @@ def post_page(p):
     path = f"/blog/{p['slug']}/"
     items = [("Home", "/"), ("Blog", "/blog/"), (p["title"], path)]
     body = p["body"].strip().replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    pimg = f"blog-{p['slug']}.png"
+    lead = pic(pimg, f"{p['title']}: go2padel.co.uk padel blog", p["desc"])
     schema = {"@context": "https://schema.org", "@graph": [
         crumb_schema(items),
         {"@type": "Article", "headline": p["title"], "description": p["desc"],
-         "datePublished": p["date"], "dateModified": p["date"], "image": DOMAIN + "/og.png",
+         "datePublished": p["date"], "dateModified": p["date"], "image": DOMAIN + og(pimg),
          "mainEntityOfPage": DOMAIN + path, "publisher": {"@type": "Organization", "name": SITE}}]}
     others = [o for o in POSTS if o is not p][:4]
     more = ("\n<h2>More from the blog</h2>\n" + post_rows(others)) if others else ""
     return path, page(path, f"{p['title']} | {SITE}", p["desc"],
-                      f'<article>\n<p class="checked" style="margin-top:0">Published {nice_date(p["date"])}</p>\n{body}\n</article>{more}', schema,
-                      band(items, p["title"], e(p["desc"])), "guides")
+                      f'<article>\n<p class="checked" style="margin-top:0">Published {nice_date(p["date"])}</p>\n{lead}\n{body}\n</article>{more}', schema,
+                      band(items, p["title"], e(p["desc"])), "guides", image=og(pimg))
 
 def build(out):
     out = Path(out)
+    global IMG_DIR
+    IMG_DIR = out / "img"
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import images
+        images.render(out, TOWNS, POSTS)
+    except Exception as ex:  # images are optional: never fail the build over them
+        print(f"images: skipped ({ex})")
     by_slug = {t["slug"]: t for t in TOWNS}
     for t in TOWNS:
         for s in t["near"]:
@@ -1276,7 +1329,11 @@ def build(out):
             '<p class="checked"><a href="/blog/">All blog posts</a></p></div></section>')
     pages["/"] = page("/", f"Padel Courts Near You: UK Court Finder and Guides | {SITE}",
                       "Find padel courts and clubs in Sheffield, Leeds, Manchester, Birmingham and across the North and the Midlands, with booking links and beginner guides.",
-                      body, {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}, hero, "", True)
+                      body, {"@context": "https://schema.org", "@graph": [
+                          {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
+                          {"@type": "Organization", "name": SITE, "url": DOMAIN + "/",
+                           "logo": DOMAIN + ("/img/logo.png" if has_img("logo.png") else "/og.png"),
+                           "description": "An independent guide to padel courts and clubs in the UK."}]}, hero, "", True)
 
     counties = county_towns()
     county_list = '<ul class="rows">' + "".join(
@@ -1316,6 +1373,7 @@ def build(out):
         f"""<article>
 <p>We list places to play, town by town, and publish short guides for people who are new to the sport.</p>
 <p>We do not run any courts or take bookings. Every venue is operated by its own club or company, and each listing links to that venue's booking or information page.</p>
+{pic("logo.png", "go2padel.co.uk logo: a padel ball above the go2padel wordmark", "The go2padel.co.uk logo.", 800, 800, "logo")}
 <h2>How we check listings</h2>
 <p>Listings are compiled from venue websites, booking platforms, the LTA and local news. Each page shows when it was last checked. Padel is growing quickly, so courts open and details change. Please confirm prices and opening times with the venue.</p>
 <h2>Get in touch</h2>
@@ -1404,10 +1462,13 @@ def build(out):
     (out / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     (out / "CNAME").write_text("go2padel.co.uk\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p in sorted(pages):
         if p != "/404.html":
-            sm.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{CHECKED_ISO}</lastmod></url>")
+            imgs = "".join(f"<image:image><image:loc>{DOMAIN}{i}</image:loc></image:image>"
+                           for i in dict.fromkeys(re.findall(r'<img src="(/img/[^"]+)"', pages[p])))
+            sm.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{CHECKED_ISO}</lastmod>{imgs}</url>")
     sm.append("</urlset>")
     (out / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     print(f"Built {len(pages)} pages, {len(TOWNS)} towns, {total} venues -> {out}")
