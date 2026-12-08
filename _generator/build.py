@@ -1331,8 +1331,8 @@ def build(out):
     pages["/"] = page("/", f"Padel Courts Near You: UK Court Finder and Guides | {SITE}",
                       "Find padel courts and clubs in Sheffield, Leeds, Manchester, Birmingham and across the North and the Midlands, with booking links and beginner guides.",
                       body, {"@context": "https://schema.org", "@graph": [
-                          {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
-                          {"@type": "Organization", "name": SITE, "url": DOMAIN + "/",
+                          {"@type": "WebSite", "name": SITE, "alternateName": ["go2padel", "Go2Padel UK court finder"], "url": DOMAIN + "/"},
+                          {"@type": "Organization", "name": SITE, "alternateName": "go2padel", "url": DOMAIN + "/",
                            "logo": DOMAIN + ("/img/logo.png" if has_img("logo.png") else "/og.png"),
                            "description": "An independent guide to padel courts and clubs in the UK."}]}, hero, "", True)
 
