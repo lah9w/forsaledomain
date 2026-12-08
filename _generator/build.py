@@ -1216,8 +1216,9 @@ def town_page(t, by_slug):
 {note}</section>""")
     b.append(f'<p class="checked">Details last checked: {CHECKED}. Know a court we have missed? <a href="mailto:{CONTACT}">Tell us</a>.</p>')
     timg = f"padel-courts-{t['slug']}.png"
-    b.append(pic(timg, f"Padel courts in {t['name']}, {t['region']}: go2padel.co.uk court finder",
-                 f"Padel courts in {t['name']}: {plural(n, 'venue')} listed on go2padel.co.uk."))
+    head = t.get("h1") or "Padel courts in " + t["name"]
+    b.append(pic(timg, f"{head}, {t['region']}: go2padel.co.uk court finder",
+                 f"{head}: {plural(n, 'venue')} listed on go2padel.co.uk."))
     if qa:
         b.append(f"<h2>Questions about padel in {e(t['name'])}</h2>")
         b.append('<div class="faq">' + "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in qa) + "</div>")

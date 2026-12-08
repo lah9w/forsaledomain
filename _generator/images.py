@@ -43,19 +43,17 @@ def card(kicker, headline, foot, size):
 <div style="position:absolute;left:72px;top:64px" class="brand caps"><span class="dot"></span>go2padel.co.uk</div>
 <div style="position:absolute;left:72px;top:150px;width:700px">
 <p style="font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:{VOLT};margin-bottom:18px">{e(kicker)}</p>
-<h1 class="caps" style="font-size:{size}px;overflow-wrap:break-word">{headline}</h1></div>
+<h1 id="fit" class="caps" style="font-size:{size}px;text-wrap:balance">{headline}</h1></div>
 <p style="position:absolute;left:72px;bottom:60px;font-size:27px;color:{SOFT};width:680px">{e(foot)}</p></body>"""
 
 def town_card(t):
-    n = len(t["name"])
-    size = 104 if n <= 9 else 88 if n <= 12 else 72
-    return card(t["region"], f'Padel courts in<br><span style="color:{VOLT}">{e(t["name"])}</span>',
-                "Where to play, who can book and booking links", size)
+    # Same wording as the page heading ("in" or "near"). The size is shrunk to fit by FIT at render time.
+    lead = "Padel<br>courts near" if "near" in t.get("h1", "").lower() else "Padel<br>courts in"
+    return card(t["region"], f'{lead}<br><span style="color:{VOLT};white-space:nowrap">{e(t["name"])}</span>',
+                "Where to play, who can book and booking links", 104)
 
 def post_card(p):
-    n = len(p["title"])
-    size = 68 if n <= 50 else 58 if n <= 70 else 50
-    return card("Padel blog", e(p["title"]), "", size)
+    return card("Padel blog", e(p["title"]), "", 68)
 
 def logo():
     return BASE + f"""<body style="width:800px;height:800px;display:grid;place-items:center">
@@ -121,6 +119,17 @@ def racket_diagram():
 <g font-size="22" fill="{SOFT}"><circle cx="452" cy="752" r="13" fill="none" stroke="{VOLT}" stroke-width="4" stroke-dasharray="5 5"/><text x="476" y="760">Dotted circle: roughly where the sweet spot sits</text></g>
 </svg></body>"""
 
+# Shrinks a card headline until no word overflows the text column and it clears the footer line.
+# Returns [font size, fits]. A card that still does not fit at the smallest size is reported, not saved.
+FIT = """() => {
+  const h = document.getElementById('fit');
+  if (!h) return [0, true];
+  const ok = () => h.scrollWidth <= h.clientWidth && h.getBoundingClientRect().bottom <= 500;
+  let s = parseFloat(h.style.fontSize);
+  while (!ok() && s > 34) { s -= 2; h.style.fontSize = s + 'px'; }
+  return [s, ok()];
+}"""
+
 def jobs(towns, posts):
     out = {"logo.png": (logo(), 800, 800),
            "padel-court-dimensions.png": (court_diagram(), 1200, 800),
@@ -145,18 +154,31 @@ def render(site, towns, posts, force=False):
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
+            report, failed = [], []
             for name, (doc, w, h) in todo.items():
                 pg = b.new_page(viewport={"width": w, "height": h})
                 pg.set_content(doc)
                 pg.evaluate("document.fonts.ready")
-                pg.screenshot(path=str(d / name))
+                size, fits = pg.evaluate(FIT)
+                # every element must sit inside the canvas too
+                inside = pg.evaluate("() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight")
+                if fits and inside:
+                    pg.screenshot(path=str(d / name))
+                    report.append((name, size))
+                else:
+                    failed.append(name)
                 pg.close()
             b.close()
     except Exception as ex:  # no browser available: the build carries on without the new images
         print(f"images: could not render ({ex.__class__.__name__}), skipped")
         return 0
-    print(f"images: rendered {len(todo)}")
-    return len(todo)
+    for name in failed:
+        print(f"images: {name} does not fit and was NOT saved")
+    print(f"images: rendered {len(report)}" + (f", {len(failed)} failed" if failed else ""))
+    if "-v" in sys.argv:
+        for name, size in report:
+            print(f"  {name}: headline {size}px")
+    return len(report)
 
 if __name__ == "__main__":
     sys.path.insert(0, str(HERE))
