@@ -884,6 +884,7 @@ h3{font-size:1.5rem;line-height:1}
 .light .rows a:hover strong{color:var(--court)}
 
 .venue{background:var(--panel);border-radius:18px;padding:28px 30px 30px;margin:0 0 18px}
+.venue h3 a{text-decoration-thickness:2px}
 .venue .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .venue dl{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:6px 30px;margin:0}
 .venue dl div{border-top:1px solid var(--rule);padding-top:12px}
@@ -1072,6 +1073,99 @@ def names(vs):
 def region_slug(r):
     return r.lower().replace(" ", "-")
 
+def plain_name(v):
+    return re.sub(r"\s*\(planned\)$", "", v["name"])
+
+def venue_slug(v):
+    return re.sub(r"[^a-z0-9]+", "-", v["name"].lower().replace("'", "")).strip("-")
+
+def venue_path(t, v):
+    return f"/padel-courts/{t['slug']}/{venue_slug(v)}/"
+
+def venue_card(v, heading):
+    note = f'<p class="note">{e(v["note"])}</p>' if v.get("note") else ""
+    return f"""<section class="venue">
+<div class="top">{heading}<a class="btn" href="{e(v['url'])}" rel="noopener">{e(v['link'])}</a></div>
+<dl><div><dt>Where</dt><dd>{e(v['where'])}</dd></div><div><dt>Courts</dt><dd>{e(v['courts'])}</dd></div><div><dt>Access</dt><dd>{e(v['access'])}</dd></div></dl>
+{note}</section>"""
+
+def venue_faqs(t, v):
+    """Questions answered only from what the listing states."""
+    N, T = plain_name(v), t["name"]
+    out = [(f"Where is {N}?", f"We list the location as {v['where']}. It is on our {T} page, in {t['region']}.")]
+    if not is_open(v):
+        out.append((f"Is {N} open?", (v.get("note") or "It was not confirmed as open when we last checked.") +
+                    f" We last checked in {CHECKED}."))
+        return out
+    k = kind(v)
+    out.append((f"Are the courts at {N} indoor?", {
+        "indoor": f"Yes. Our listing shows indoor courts: {v['courts']}.",
+        "covered": f"They are covered, not fully indoor. Our listing shows: {v['courts']}. Covered courts keep the rain off but usually have open sides.",
+        "outdoor": f"No. Our listing shows outdoor courts: {v['courts']}. Check the forecast before you book.",
+        "unknown": f"We could not confirm whether the courts are indoor, covered or outdoor. Our listing shows: {v['courts']}. Check with the venue.",
+    }[k]))
+    if members_only(v):
+        a = f"The courts are for members. We list access as: {v['access']}. Ask the club about guest or trial options."
+    elif v["access"].lower().startswith("check"):
+        a = "We could not confirm who can book. Check with the venue before you travel."
+    else:
+        a = f"No. We list access as: {v['access']}."
+    out.append((f"Do I need to be a member to play at {N}?", a))
+    a = f"Use the \"{v['link']}\" link on this page, which goes to the venue's booking or information page."
+    if "playtomic" in (v["link"] + v["access"] + v["url"]).lower():
+        a += " Bookings are taken through Playtomic."
+    a += " We do not take bookings ourselves. Courts are usually booked for 60 or 90 minutes, and the cost is split between four players."
+    out.append((f"How do I book a court at {N}?", a))
+    return out
+
+def venue_page(t, v, by_slug):
+    path = venue_path(t, v)
+    N, T = plain_name(v), t["name"]
+    tpath = f"/padel-courts/{t['slug']}/"
+    items = [("Home", "/"), ("Padel courts", "/padel-courts/")]
+    if t["region"] in county_towns():
+        items.append((t["region"], f"/padel-courts/{region_slug(t['region'])}/"))
+    items += [(T, tpath), (v["name"], path)]
+    k = kind(v)
+    if not is_open(v):
+        status = f"{N} was not confirmed as open when we last checked, so treat the details above as provisional."
+    else:
+        status = {"indoor": "It has indoor courts, so play goes ahead in any weather.",
+                  "covered": "Its courts are covered, which keeps the rain off.",
+                  "outdoor": "Its courts are outdoors.",
+                  "unknown": "Check with the venue whether the courts are indoor, covered or outdoor."}[k]
+    b = [f"<h2>Court details</h2>", venue_card(v, f"<h3>{e(N)}</h3>"),
+         f'<p class="checked">Details last checked: {CHECKED}. Something changed? <a href="mailto:{CONTACT}">Tell us</a>.</p>',
+         f'<article><p>{e(N)} is {"the only padel venue" if len(t["venues"]) == 1 else "one of " + plural(len(t["venues"]), "padel venue")} on our <a href="{tpath}">{e(T)} page</a>. {e(status)}</p>'
+         f"<p>{SITE} is an independent guide. We do not run {e(N)} and we do not take bookings for it. " +
+         ("To book, or to check prices and opening times, use the venue's own page through the link above.</p></article>" if is_open(v)
+          else "For the latest on whether it has opened, use the link above.</p></article>")]
+    qa = venue_faqs(t, v)
+    b.append(f"<h2>Questions about {e(N)}</h2>")
+    b.append('<div class="faq">' + "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in qa) + "</div>")
+    others = [o for o in t["venues"] if o is not v]
+    if others:
+        b.append(f"<h2>Other padel venues in {e(T)}</h2>")
+        b.append('<ul class="rows guides">' + "".join(
+            f'<li><a href="{venue_path(t, o)}"><strong>{e(o["name"])}</strong><small>{e(o["courts"])}</small></a></li>' for o in others) + "</ul>")
+    b.append("<h2>New to padel?</h2>")
+    b.append('<article><p>Most venues hire rackets, so you only need trainers and sports kit. Read <a href="/guides/first-padel-game-what-to-bring/">what to wear and bring</a>, the <a href="/guides/padel-rules/">rules and scoring</a>, and <a href="/guides/how-to-book-a-padel-court/">how court booking works</a>.</p></article>')
+    b.append("<h2>Padel courts nearby</h2>")
+    b.append(town_rows([t] + [by_slug[x] for x in t["near"]]))
+    schema = {"@context": "https://schema.org", "@graph": [
+        crumb_schema(items),
+        {"@type": "SportsActivityLocation", "name": N, "address": v["where"], "sport": "Padel", "sameAs": v["url"]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
+    if is_open(v):
+        title = f"{N}: Padel Courts, Access and Booking in {T} | {SITE}"
+        desc = f"{N}, {T}: {v['courts']}. {v['access']}. Location, court details and a link to the venue, from an independent guide."
+    else:
+        title = f"{N}, {T}: Padel Courts Not Yet Confirmed Open | {SITE}"
+        desc = f"{N}, {T}: {v['courts']}. Not confirmed as open when we last checked. What we know, from an independent guide."
+    top = band(items, v["name"], e(f"Padel in {T}, {t['region']}: court details, who can play and where to book."))
+    return path, page(path, title, desc, "\n".join(b), schema, top, "courts", image=og(f"padel-courts-{t['slug']}.png"))
+
 def faqs(t):
     """Questions answered only from what the listings state."""
     vs = [v for v in t["venues"] if is_open(v)]
@@ -1209,11 +1303,7 @@ def town_page(t, by_slug):
     qa = faqs(t)
     b = [f"<h2>Where to play padel in {e(t['name'])}</h2>"]
     for v in t["venues"]:
-        note = f'<p class="note">{e(v["note"])}</p>' if v.get("note") else ""
-        b.append(f"""<section class="venue">
-<div class="top"><h3>{e(v['name'])}</h3><a class="btn" href="{e(v['url'])}" rel="noopener">{e(v['link'])}</a></div>
-<dl><div><dt>Where</dt><dd>{e(v['where'])}</dd></div><div><dt>Courts</dt><dd>{e(v['courts'])}</dd></div><div><dt>Access</dt><dd>{e(v['access'])}</dd></div></dl>
-{note}</section>""")
+        b.append(venue_card(v, f'<h3><a href="{venue_path(t, v)}">{e(v["name"])}</a></h3>'))
     b.append(f'<p class="checked">Details last checked: {CHECKED}. Know a court we have missed? <a href="mailto:{CONTACT}">Tell us</a>.</p>')
     timg = f"padel-courts-{t['slug']}.png"
     head = t.get("h1") or "Padel courts in " + t["name"]
@@ -1344,7 +1434,7 @@ def build(out):
         cpath = f"/padel-courts/{region_slug(r)}/"
         citems = [("Home", "/"), ("Padel courts", "/padel-courts/"), (r, cpath)]
         nv = sum(len(t["venues"]) for t in ts)
-        rows = "".join(f'<tr><th><a href="/padel-courts/{t["slug"]}/">{e(v["name"])}</a></th><td>{e(t["name"])}</td><td>{e(v["courts"])}</td></tr>'
+        rows = "".join(f'<tr><th><a href="{venue_path(t, v)}">{e(v["name"])}</a></th><td>{e(t["name"])}</td><td>{e(v["courts"])}</td></tr>'
                        for t in ts for v in t["venues"])
         cbody = (f"<h2>Towns in {e(r)}</h2>" + town_rows(ts, False) +
                  f"<h2>All padel venues in {e(r)}</h2>"
@@ -1419,6 +1509,10 @@ def build(out):
     for t in TOWNS:
         p, h = town_page(t, by_slug)
         pages[p] = h
+        for v in t["venues"]:
+            p, h = venue_page(t, v, by_slug)
+            assert p not in pages, f"duplicate page {p}"
+            pages[p] = h
     for g in GUIDES:
         p, h = guide_page(g)
         pages[p] = h

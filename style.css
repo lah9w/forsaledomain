@@ -70,6 +70,7 @@ h3{font-size:1.5rem;line-height:1}
 .light .rows a:hover strong{color:var(--court)}
 
 .venue{background:var(--panel);border-radius:18px;padding:28px 30px 30px;margin:0 0 18px}
+.venue h3 a{text-decoration-thickness:2px}
 .venue .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .venue dl{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:6px 30px;margin:0}
 .venue dl div{border-top:1px solid var(--rule);padding-top:12px}
