@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-07"
+CHECKED_ISO = "2026-12-10"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -69,16 +69,17 @@ TOWNS = [
     },
     {
         "slug": "doncaster", "name": "Doncaster", "region": "South Yorkshire",
-        "intro": "Doncaster has a dedicated pay-and-play club on York Road and courts at a members' lakeside "
-                 "resort. The council itself runs no padel courts, so everything here is privately operated.",
+        "intro": "Doncaster has a large indoor pay-and-play club on York Road and two roofed courts at a "
+                 "lakeside resort near Auckley. The council itself runs no padel courts, so everything here is "
+                 "privately operated.",
         "near": ["rotherham", "barnsley", "wakefield"],
         "venues": [
             {"name": "Padel Master Doncaster", "where": "York Road, DN5 9TP",
-             "courts": "Singles and doubles courts, with coaching and regular socials", "access": "Pay and play",
+             "courts": "8 indoor courts: 6 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/en/clubs/padel-master-doncaster", "link": "Book on Playtomic"},
-            {"name": "Lake Y", "where": "Doncaster",
-             "courts": "Roofed outdoor courts at a health and lifestyle resort", "access": "Members' resort, check guest options",
-             "url": "https://thepadelpaper.com/lake-y-doncaster-padel/", "link": "Read about the venue"},
+            {"name": "Lake Y", "where": "Hayfield Lane, Auckley, DN9 3NP",
+             "courts": "2 roofed outdoor doubles courts at a health and lifestyle resort", "access": "Booked through Playtomic. Check guest options with the resort",
+             "url": "https://playtomic.com/en/clubs/lake-y", "link": "Playtomic listing"},
         ],
     },
     {
@@ -182,7 +183,7 @@ TOWNS = [
         "slug": "nottingham", "name": "Nottingham", "region": "Nottinghamshire",
         "intro": "Nottingham has a large indoor club near the city centre, outdoor pay-and-play courts and covered "
                  "courts at the city's tennis centre, with a further indoor venue listed as opening.",
-        "near": ["derby", "mansfield", "lincoln"],
+        "near": ["derby", "mansfield", "leicester", "lincoln"],
         "venues": [
             {"name": "Pure Padel Nottingham", "where": "1 Iremonger Road, NG2",
              "courts": "7 indoor courts", "access": "Pay and play",
@@ -278,7 +279,7 @@ TOWNS = [
         "intro": "Greater Manchester has one of the biggest padel scenes outside London, from an 11-court indoor "
                  "centre at Trafford to city-centre outdoor courts. It was also the first UK city to agree a local "
                  "padel plan with the LTA.",
-        "near": ["warrington", "liverpool", "huddersfield", "leeds"],
+        "near": ["bolton", "warrington", "liverpool", "huddersfield", "leeds"],
         "venues": [
             {"name": "Trafford City Padel", "where": "15 Trafford Way, M41 7JA",
              "courts": "11 indoor courts", "access": "Pay and play",
@@ -310,7 +311,7 @@ TOWNS = [
         "slug": "liverpool", "name": "Liverpool", "region": "Merseyside",
         "intro": "Liverpool has grown quickly from a single set of courts at the cricket club to indoor and outdoor "
                  "clubs across the city, including courts floating on Princes Dock.",
-        "near": ["warrington", "manchester", "preston"],
+        "near": ["warrington", "chester", "manchester", "preston"],
         "venues": [
             {"name": "Ignite Padel Speke", "where": "14 Stirling Road, Speke, L24 1AG",
              "courts": "10 indoor courts", "access": "Pay and play",
@@ -334,7 +335,7 @@ TOWNS = [
         "slug": "newcastle", "name": "Newcastle", "region": "Tyne and Wear",
         "intro": "Tyneside's padel started with an indoor club in Benton and now includes covered courts across the "
                  "river in Gateshead, with more venues announced.",
-        "near": ["york", "harrogate"],
+        "near": ["middlesbrough", "york", "harrogate"],
         "venues": [
             {"name": "Project Padel Newcastle", "where": "Unit 40, 33 Bellingham Drive, Benton, NE12 9SZ",
              "courts": "3 indoor courts, with a cafe and changing rooms", "access": "Pay and play",
@@ -353,7 +354,7 @@ TOWNS = [
         "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
                  "Moseley, a venue under the railway arches in Digbeth, outdoor courts in Kings Norton and courts at "
                  "long-established tennis clubs.",
-        "near": ["coventry", "stoke-on-trent", "derby", "nottingham"],
+        "near": ["wolverhampton", "coventry", "stoke-on-trent", "derby", "nottingham"],
         "venues": [
             {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
              "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play",
@@ -447,7 +448,7 @@ TOWNS = [
         "slug": "preston", "name": "Preston", "region": "Lancashire",
         "intro": "Preston has indoor clubs in Fulwood and the city centre, outdoor pay-and-play courts at a "
                  "leisure centre in Ribbleton and a club at Broughton, just north of the city.",
-        "near": ["manchester", "liverpool", "bradford"],
+        "near": ["bolton", "manchester", "liverpool", "bradford"],
         "venues": [
             {"name": "Performance Padel", "where": "1 Belgrave Court, Caxton Road, Fulwood, PR2 9ZB",
              "courts": "4 indoor courts", "access": "Pay and play",
@@ -470,7 +471,7 @@ TOWNS = [
         "slug": "coventry", "name": "Coventry", "region": "West Midlands",
         "intro": "Coventry has an indoor padel centre on the northern edge of the city and a pay-and-play court "
                  "at a long-established sports club on Binley Road. More courts have been proposed at a health club.",
-        "near": ["birmingham"],
+        "near": ["birmingham", "leicester", "wolverhampton"],
         "venues": [
             {"name": "Padel Studios Coventry", "where": "Unit B6, Paragon Way, CV7 9QS",
              "courts": "3 indoor panoramic courts", "access": "Pay and play, booked through Playtomic",
@@ -490,7 +491,7 @@ TOWNS = [
         "intro": "Warrington sits between Liverpool and Manchester and has courts on both sides of the town: at "
                  "a golf and sports village on Widnes Road to the west and at a tennis club in Grappenhall to the "
                  "south. Covered courts in Birchwood were due to open in mid-December 2026.",
-        "near": ["liverpool", "manchester", "stoke-on-trent"],
+        "near": ["liverpool", "manchester", "chester", "bolton"],
         "venues": [
             {"name": "On Padel at T1 Golf Sports Village", "where": "1 Widnes Road, WA5 2UW",
              "courts": "2 courts", "access": "Pay and play, booked through Playtomic",
@@ -502,6 +503,93 @@ TOWNS = [
              "courts": "3 covered doubles courts", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/clubs/soul-padel-warrington", "link": "Playtomic listing",
              "note": "Listed as opening on 14 December 2026 when we checked. Confirm before travelling."},
+        ],
+    },
+    {
+        "slug": "bolton", "name": "Bolton", "region": "Greater Manchester",
+        "intro": "Bolton has three sizeable venues close to the town centre: two indoor clubs on business parks "
+                 "and covered courts at a five-a-side centre in Leverhulme Park. All three take bookings from "
+                 "non-members through Playtomic.",
+        "near": ["manchester", "preston", "warrington"],
+        "venues": [
+            {"name": "Just Padel Bolton", "where": "Bolton Central Business Park, Nelson Street, BL3 2JW",
+             "courts": "8 indoor courts: 7 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/just-padel-bolton", "link": "Book on Playtomic"},
+            {"name": "Volt Padel Club", "where": "28 Hulme Street (off Lark Street), BL1 2UA",
+             "courts": "6 indoor courts: 4 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/volt-padel-club", "link": "Book on Playtomic"},
+            {"name": "Powerleague Bolton", "where": "Long Lane, Leverhulme Park, BL2 6BZ",
+             "courts": "4 covered doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/powerleague-bolton", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "chester", "name": "Chester", "region": "Cheshire",
+        "intro": "Chester's padel is on the western side of the city. Two indoor clubs sit on the business "
+                 "parks off Sealand Road, and there are outdoor courts at a golf academy on Chester Road, just "
+                 "over the Welsh border at Bretton.",
+        "near": ["warrington", "liverpool", "stoke-on-trent"],
+        "venues": [
+            {"name": "The Padel Club Chester", "where": "Minerva House, Minerva Avenue, CH1 4QL",
+             "courts": "8 indoor courts: 7 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/the-padel-club-chester", "link": "Book on Playtomic"},
+            {"name": "Padel Sheds Chester", "where": "1 Matrix Court, CH1 4QX",
+             "courts": "4 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-sheds-chester", "link": "Book on Playtomic"},
+            {"name": "Padel at CNW Golf Academy", "where": "Chester Road, Bretton, CH4 0DF",
+             "courts": "2 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-at-cnw-golf-academy", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "wolverhampton", "name": "Wolverhampton", "region": "West Midlands",
+        "intro": "Wolverhampton has an indoor club on an industrial park in the south of the city. The two "
+                 "outdoor venues we list are just over the boundary in South Staffordshire, at Perton to the "
+                 "west and Wombourne to the south-west.",
+        "near": ["birmingham", "stoke-on-trent", "coventry"],
+        "venues": [
+            {"name": "Padel Warehouse 52", "where": "Unit 11, G5 Industrial Park, Spring Road, WV4 6JT",
+             "courts": "3 indoor courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-warehouse-52", "link": "Book on Playtomic"},
+            {"name": "Bradshaws Padel", "where": "Wrottesley Park Road, Perton, WV6 7HL",
+             "courts": "4 outdoor courts: 3 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/bradshaws-padel", "link": "Book on Playtomic"},
+            {"name": "Wombourne Padel", "where": "Smestow Bridge Industrial Estate, Bridgnorth Road, Wombourne, WV5 8AY",
+             "courts": "4 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/wombourne-padel", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "leicester", "name": "Leicester", "region": "Leicestershire",
+        "intro": "The Leicester venues we have confirmed so far are small indoor clubs in villages outside the "
+                 "city: one at Beeby to the north-east and one at Tur Langton, about 12 miles to the south-east "
+                 "near Kibworth. Both are booked through Playtomic.",
+        "h1": "Padel courts near Leicester",
+        "title": "Padel Courts Near Leicester: 2 Places to Play",
+        "desc": "Where to play padel near Leicester: indoor courts at Beeby and Tur Langton in Leicestershire, with court details and booking links.",
+        "near": ["nottingham", "derby", "coventry"],
+        "venues": [
+            {"name": "The Rally Hub", "where": "Unit 1, Beeby Fields, Barkby Road, Beeby, LE7 3BQ",
+             "courts": "1 indoor doubles court, at a centre that also has other racket sports", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/the-rally-hub", "link": "Book on Playtomic"},
+            {"name": "Manor Padel Club", "where": "Manor Farm Rural Business Park, Main Street, Tur Langton, LE8 0PJ",
+             "courts": "2 indoor doubles courts in converted barns", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/manor-padel-club", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "middlesbrough", "name": "Middlesbrough", "region": "Teesside",
+        "intro": "Middlesbrough's padel courts are at the Tennis World centre off Marton Road, which is open to "
+                 "non-members. The largest club on Teesside is a short drive away at Preston Farm in "
+                 "Stockton-on-Tees, with eight indoor courts.",
+        "near": ["york", "newcastle", "harrogate"],
+        "venues": [
+            {"name": "Tennis World Middlesbrough", "where": "Alan Peacock Way, off Marton Road, TS4 3SA",
+             "courts": "3 doubles courts: 1 indoor and 2 roofed outdoor", "access": "Open to members and non-members, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/tennis-world-middlesbrough", "link": "Book on Playtomic"},
+            {"name": "Padel Up Teesside", "where": "1B Opus Park, Lockheed Close, Preston Farm, Stockton-on-Tees, TS18 3BP",
+             "courts": "8 indoor courts: 6 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-up-teesside", "link": "Book on Playtomic"},
         ],
     },
 ]
@@ -553,7 +641,7 @@ GUIDES = [
 <li>You or your racket touch the net while the ball is in play.</li>
 <li>The ball hits you or your partner.</li>
 </ul>
-<p>That covers everything you need for a social game. Next: <a href="/guides/padel-vs-tennis/">how padel compares with tennis</a>.</p>
+<p>That covers everything you need for a social game. For more detail on the serve, read <a href="/blog/padel-serve-rules/">padel serve rules explained</a>. Next: <a href="/guides/padel-vs-tennis/">how padel compares with tennis</a>.</p>
 """},
     {
         "slug": "padel-vs-tennis", "title": "Padel vs tennis: the main differences",
@@ -654,6 +742,46 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "padel-serve-rules", "date": "2026-12-10",
+        "title": "Padel serve rules: how to serve legally and the faults to avoid",
+        "desc": "The padel serve rules in plain English: where to stand, the bounce, waist height, the fence and glass rule, lets, and tips for a serve that works.",
+        "body": """
+<p>The serve is the first thing new padel players get wrong, usually because they bring habits from tennis. It is underarm, it has to bounce first, and the walls and fence change what counts as in. This guide goes through the serve rules one at a time, using the <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf" rel="noopener">International Padel Federation's Rules of Padel</a> (the edition applied from 1 January 2026) and the <a href="https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules/" rel="noopener">LTA's summary of the rules</a>.</p>
+<h2>Where to stand</h2>
+<p>Stand behind the service line, between the centre line and the side wall. Under rule 6 of the FIP rules your feet must not touch the service line or cross the imaginary extension of the centre line, and at least one foot must be on the ground when you hit the ball.</p>
+<p>The first point of every game is served from the right-hand side, diagonally into the box on the receiver's left. After that you swap sides for each point, as in tennis.</p>
+<h2>The bounce and the waist rule</h2>
+<p>You do not throw the ball up. You drop it so it bounces on the ground behind the service line, on your own side of the centre line, and then hit it. The FIP rules say the ball must be at or below waist level when you strike it.</p>
+<p>The rules count a serve from the moment you hit the ball or try to, so a swing and a miss is a fault.</p>
+<h2>Where the serve has to land</h2>
+<p>The ball must cross the net and bounce in the service box diagonally opposite. The lines count as in. What happens after that bounce is where padel differs from tennis:</p>
+<ul>
+<li><strong>It hits the glass:</strong> the serve is good and the receiver has to play it, as the LTA's summary confirms.</li>
+<li><strong>It hits the metal fence before bouncing a second time:</strong> fault. This is rule 7.1 in the FIP rules, and it is the one beginners most often miss.</li>
+<li><strong>It bounces outside the box, or hits the net and drops short:</strong> fault.</li>
+<li><strong>It hits your own partner:</strong> fault.</li>
+</ul>
+<p>You get two serves. Miss both and the other pair win the point.</p>
+<h2>Lets</h2>
+<p>If the serve touches the net and still lands in the correct box, it is a let and you take that serve again, provided it does not then hit the fence before its second bounce. A let on a first serve gives you two serves again. A let on a second serve gives you one.</p>
+<p>The serve is also replayed if the receiver was not ready.</p>
+<h2>Returning serve</h2>
+<p>The receiver must let the serve bounce. You cannot volley a return. If the serve hits the receiver or their racket before it bounces, the server wins the point (FIP rule 8).</p>
+<h2>Who serves when</h2>
+<p>One player serves for a whole game. The serve then passes to the other pair, and partners take turns, so each player serves one game in four. Each pair chooses its order at the start of a set and keeps it until the set ends.</p>
+<h2>Tips for a serve that works</h2>
+<p>The <a href="https://ltapadel.org.uk/play/padel-tips-and-techniques/serve/" rel="noopener">LTA's coaching advice on the serve</a> is a useful corrective for anyone trying to hit aces:</p>
+<ul>
+<li>Aim deep in the box. A serve that lands near the back is harder to return than a fast one that lands short.</li>
+<li>Use the side glass. A serve that bounces and then runs into the side glass is awkward at every level.</li>
+<li>Vary the speed and direction so the receiver cannot settle.</li>
+<li>Follow your serve to the net. The coaches treat the serve as a way to get forward, because pairs at the net win more points.</li>
+</ul>
+<p>A slower serve that goes in is worth more than a hard one that clips the fence.</p>
+<h2>Try it on court</h2>
+<p>For the rest of the game, read our <a href="/guides/padel-rules/">rules and scoring guide</a> and <a href="/guides/padel-vs-tennis/">how padel differs from tennis</a>. Then <a href="/padel-courts/">find a court near you</a>: this week we added pages for <a href="/padel-courts/bolton/">Bolton</a>, <a href="/padel-courts/chester/">Chester</a>, <a href="/padel-courts/wolverhampton/">Wolverhampton</a>, <a href="/padel-courts/leicester/">Leicester</a> and <a href="/padel-courts/middlesbrough/">Middlesbrough</a>. If you are booking for the first time, <a href="/guides/how-to-book-a-padel-court/">this guide explains how</a>, and our post on <a href="/blog/padel-levels-explained/">padel levels</a> will help you pick the right session.</p>
+"""},
     {
         "slug": "padel-levels-explained", "date": "2026-12-07",
         "title": "Padel levels explained: what the numbers mean and how to find yours",
