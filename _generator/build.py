@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-10"
+CHECKED_ISO = "2026-12-14"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -170,13 +170,18 @@ TOWNS = [
     },
     {
         "slug": "huddersfield", "name": "Huddersfield", "region": "West Yorkshire",
-        "intro": "Huddersfield's courts are at the town's lawn tennis and squash club, run with a national padel "
-                 "operator and open to non-members all year.",
+        "intro": "Huddersfield has two covered courts at the town's lawn tennis and squash club, open to "
+                 "non-members all year, and a nine-court club in a former indoor football centre at Waterloo, "
+                 "east of the town centre.",
         "near": ["bradford", "wakefield", "leeds", "manchester"],
         "venues": [
             {"name": "Game4Padel at Huddersfield LTSC", "where": "Cemetery Road, HD1 5NF",
              "courts": "2 covered, floodlit courts", "access": "Open to all, with member discounts",
              "url": "https://www.game4padel.com/england-venues/huddersfield-ltsc", "link": "Venue page"},
+            {"name": "Padel Shed Huddersfield", "where": "Tandem Industrial Estate, Waterloo, Huddersfield",
+             "courts": "9 courts", "access": "Memberships and pay and play, booked in the club's own app",
+             "url": "https://thepadelpaper.com/padel-shed-huddersfield-data-on-the-court/", "link": "Read about the venue",
+             "note": "Opened in October 2025, according to The Padel Paper. We could not open the club's own site when we checked in December 2026, so confirm times with the club."},
         ],
     },
     {
@@ -448,7 +453,7 @@ TOWNS = [
         "slug": "preston", "name": "Preston", "region": "Lancashire",
         "intro": "Preston has indoor clubs in Fulwood and the city centre, outdoor pay-and-play courts at a "
                  "leisure centre in Ribbleton and a club at Broughton, just north of the city.",
-        "near": ["bolton", "manchester", "liverpool", "bradford"],
+        "near": ["blackpool", "blackburn", "bolton", "manchester", "liverpool"],
         "venues": [
             {"name": "Performance Padel", "where": "1 Belgrave Court, Caxton Road, Fulwood, PR2 9ZB",
              "courts": "4 indoor courts", "access": "Pay and play",
@@ -471,7 +476,7 @@ TOWNS = [
         "slug": "coventry", "name": "Coventry", "region": "West Midlands",
         "intro": "Coventry has an indoor padel centre on the northern edge of the city and a pay-and-play court "
                  "at a long-established sports club on Binley Road. More courts have been proposed at a health club.",
-        "near": ["birmingham", "leicester", "wolverhampton"],
+        "near": ["birmingham", "leicester", "northampton", "wolverhampton"],
         "venues": [
             {"name": "Padel Studios Coventry", "where": "Unit B6, Paragon Way, CV7 9QS",
              "courts": "3 indoor panoramic courts", "access": "Pay and play, booked through Playtomic",
@@ -491,7 +496,7 @@ TOWNS = [
         "intro": "Warrington sits between Liverpool and Manchester and has courts on both sides of the town: at "
                  "a golf and sports village on Widnes Road to the west and at a tennis club in Grappenhall to the "
                  "south. Covered courts in Birchwood were due to open in mid-December 2026.",
-        "near": ["liverpool", "manchester", "chester", "bolton"],
+        "near": ["liverpool", "manchester", "wigan", "chester", "bolton"],
         "venues": [
             {"name": "On Padel at T1 Golf Sports Village", "where": "1 Widnes Road, WA5 2UW",
              "courts": "2 courts", "access": "Pay and play, booked through Playtomic",
@@ -510,7 +515,7 @@ TOWNS = [
         "intro": "Bolton has three sizeable venues close to the town centre: two indoor clubs on business parks "
                  "and covered courts at a five-a-side centre in Leverhulme Park. All three take bookings from "
                  "non-members through Playtomic.",
-        "near": ["manchester", "preston", "warrington"],
+        "near": ["manchester", "wigan", "blackburn", "preston", "warrington"],
         "venues": [
             {"name": "Just Padel Bolton", "where": "Bolton Central Business Park, Nelson Street, BL3 2JW",
              "courts": "8 indoor courts: 7 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
@@ -546,7 +551,7 @@ TOWNS = [
         "intro": "Wolverhampton has an indoor club on an industrial park in the south of the city. The two "
                  "outdoor venues we list are just over the boundary in South Staffordshire, at Perton to the "
                  "west and Wombourne to the south-west.",
-        "near": ["birmingham", "stoke-on-trent", "coventry"],
+        "near": ["birmingham", "telford", "stoke-on-trent", "coventry"],
         "venues": [
             {"name": "Padel Warehouse 52", "where": "Unit 11, G5 Industrial Park, Spring Road, WV4 6JT",
              "courts": "3 indoor courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
@@ -567,7 +572,7 @@ TOWNS = [
         "h1": "Padel courts near Leicester",
         "title": "Padel Courts Near Leicester: 2 Places to Play",
         "desc": "Where to play padel near Leicester: indoor courts at Beeby and Tur Langton in Leicestershire, with court details and booking links.",
-        "near": ["nottingham", "derby", "coventry"],
+        "near": ["nottingham", "derby", "coventry", "northampton"],
         "venues": [
             {"name": "The Rally Hub", "where": "Unit 1, Beeby Fields, Barkby Road, Beeby, LE7 3BQ",
              "courts": "1 indoor doubles court, at a centre that also has other racket sports", "access": "Pay and play, booked through Playtomic",
@@ -590,6 +595,97 @@ TOWNS = [
             {"name": "Padel Up Teesside", "where": "1B Opus Park, Lockheed Close, Preston Farm, Stockton-on-Tees, TS18 3BP",
              "courts": "8 indoor courts: 6 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/clubs/padel-up-teesside", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "wigan", "name": "Wigan", "region": "Greater Manchester",
+        "intro": "Wigan has one of the largest indoor padel clubs in the North West on an industrial estate "
+                 "south-west of the town centre, a smaller club at the Cotton Works and courts at the town's "
+                 "long-established sports club on Parsons Walk. The council has also announced covered courts "
+                 "at Robin Park.",
+        "near": ["bolton", "warrington", "preston", "manchester", "liverpool"],
+        "venues": [
+            {"name": "Velocity Padel Wigan", "where": "Caxton Close, Wheatlea Industrial Estate, WN3 6XU",
+             "courts": "12 indoor courts: 9 doubles and 3 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/velocity-padel-wigan", "link": "Book on Playtomic"},
+            {"name": "Padel Parx Wigan", "where": "The Cotton Works, Pottery Terrace Lane, WN3 5AW",
+             "courts": "3 courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/cfe5ef98-cecc-4e19-9ac2-c6bf26744634", "link": "Book on Playtomic"},
+            {"name": "Wigan Sports Club", "where": "Parsons Walk, WN1 1RU",
+             "courts": "3 doubles courts, described by the club as covered", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/wigan-sports-club", "link": "Book on Playtomic",
+             "note": "Shown on Playtomic with a soft launch offer when we checked in December 2026."},
+            {"name": "Soul Padel at Robin Park (planned)", "open": False, "where": "Robin Park Leisure Centre, Wigan",
+             "courts": "6 covered courts planned", "access": "Check with the operator",
+             "url": "https://www.wigan.gov.uk/News/Articles/2026/March/What-a-racket-New-padel-and-tennis-courts-coming-to-Wigan.aspx", "link": "Council announcement",
+             "note": "Announced by Wigan Council in March 2026, with opening expected in the autumn. We could not confirm it had opened in December 2026."},
+        ],
+    },
+    {
+        "slug": "blackburn", "name": "Blackburn", "region": "Lancashire",
+        "intro": "Blackburn has two large indoor clubs, both on the eastern side of the town close to the M65: "
+                 "nine courts on Haslingden Road and six at the Peel Centre retail park at Whitebirk.",
+        "near": ["preston", "bolton", "blackpool"],
+        "venues": [
+            {"name": "Slazenger Padel Clubs Blackburn", "where": "Haslingden Road, BB1 2EE",
+             "courts": "9 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/slazenger-padel-clubs-blackburn", "link": "Book on Playtomic"},
+            {"name": "ClubHouse Blackburn", "where": "Unit 1, Peel Centre, Whitebirk Drive, BB1 3HT",
+             "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/clubhouse-blackburn", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "blackpool", "name": "Blackpool", "region": "Lancashire",
+        "intro": "Padel on the Fylde coast is split between Blackpool and Lytham St Annes. There is an indoor "
+                 "club at Squires Gate in the south of Blackpool, another indoor club on the Queensway estate "
+                 "in St Annes, and floodlit outdoor courts in Lowther Gardens on the Lytham seafront.",
+        "title": "Padel Courts in Blackpool and Lytham St Annes: 3 Places to Play",
+        "desc": "Where to play padel in Blackpool and Lytham St Annes: indoor clubs at Squires Gate and Queensway and outdoor courts at Lowther Gardens, with booking links.",
+        "near": ["preston", "blackburn", "bolton"],
+        "venues": [
+            {"name": "Just Padel Blackpool", "where": "Unit 1C, Squires Gate Business Park, FY4 3RN",
+             "courts": "6 indoor doubles courts listed on Playtomic", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/just-padel-blackpool", "link": "Book on Playtomic"},
+            {"name": "Ace Padel Lytham St Annes", "where": "Queensway Industrial Estate, Scafell Road, Lytham St Annes, FY8 3HE",
+             "courts": "5 indoor courts: 4 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/ace-padel-lytham-st-annes", "link": "Book on Playtomic"},
+            {"name": "Atmos Padel Lowther Gardens", "where": "Lowther Gardens, West Beach, Lytham, FY8 5QQ",
+             "courts": "4 outdoor floodlit courts: 3 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/atmos-padel-lowther-gardens", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "telford", "name": "Telford", "region": "Shropshire",
+        "intro": "Telford has a six-court indoor club on the Halesfield industrial estate in the south of the "
+                 "town and two canopy-covered courts on Church Street in the north-east. Both take bookings "
+                 "through Playtomic.",
+        "near": ["wolverhampton", "stoke-on-trent", "birmingham"],
+        "venues": [
+            {"name": "Padel + Play Telford", "where": "Halesfield Point, Halesfield 20, TF7 4QU",
+             "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-play-telford", "link": "Book on Playtomic"},
+            {"name": "CPadel Telford and Wrekin", "where": "Church Street, TF2 9LU",
+             "courts": "2 roofed outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/cpadel-telford-wrekin", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "northampton", "name": "Northampton", "region": "Northamptonshire",
+        "intro": "Northampton has a nine-court indoor club on a business park west of the town centre, a "
+                 "court at the county lawn tennis club and roofed courts at a golf club in Church Brampton, "
+                 "a few miles to the north-west.",
+        "near": ["leicester", "coventry"],
+        "venues": [
+            {"name": "Padel Power", "where": "Unit 1, Kingsfield Business Park, Gladstone Road, NN5 7PP",
+             "courts": "9 indoor courts: 7 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padelpower", "link": "Book on Playtomic"},
+            {"name": "Brampton Heath Golf and Padel", "where": "Sandy Lane, Church Brampton, NN6 8AX",
+             "courts": "4 roofed outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/en/clubs/brampton-heath-golf-and-padel", "link": "Book on Playtomic"},
+            {"name": "Northampton County Lawn Tennis and Padel Club", "where": "54b Church Way, NN3 3BX",
+             "courts": "1 outdoor doubles court", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/northampton-county-lawn-tennis-club/bcb8346f-c37a-41da-a024-c2cb8fa9e6a9", "link": "Book on Playtomic"},
         ],
     },
 ]
@@ -619,7 +715,7 @@ GUIDES = [
         "body": """
 <p>If you can score a tennis match, you can score padel. The differences are the underarm serve and the walls.</p>
 <h2>Scoring</h2>
-<p>Points run 15, 30, 40, game. Six games win a set, with a tie-break at six games all, and matches are best of three sets. At deuce, many clubs and competitions play a "golden point": one deciding point, with the receiving pair choosing which side to receive on.</p>
+<p>Points run 15, 30, 40, game. Six games win a set, with a tie-break at six games all, and matches are best of three sets. At deuce, many clubs and competitions play a "golden point": one deciding point, with the receiving pair choosing which side to receive on. Our post on <a href="/blog/padel-golden-point-star-point/">golden point and star point</a> explains the options.</p>
 <h2>Serving</h2>
 <ul>
 <li>Stand behind the service line, bounce the ball and hit it underarm, at or below waist height.</li>
@@ -742,6 +838,40 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "padel-golden-point-star-point", "date": "2026-12-14",
+        "title": "Golden point and star point in padel: what happens at deuce",
+        "desc": "What to do at 40-40 in padel: advantage, golden point and the new star point explained, who chooses the receiving side and which to use in a club game.",
+        "body": """
+<p>Padel is scored like tennis until a game reaches 40-40. From there, there are now three ways to finish it, and the pair across the net may not have the same one in mind as you. The <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf" rel="noopener">International Padel Federation's Rules of Padel</a> list all three as options under rule 1. This is how each one works, and how to choose between them.</p>
+<h2>Advantage</h2>
+<p>This is the method tennis players already know, and the one the <a href="https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules" rel="noopener">LTA's summary of the rules</a> describes. At three points each the score is deuce. The pair that wins the next point has the advantage. If they win the point after that, they win the game. If they lose it, the score goes back to deuce, and this repeats for as long as it takes.</p>
+<h2>Golden point</h2>
+<p>The FIP rules call this "no advantage" scoring. At deuce you play one deciding point, the golden point, and whoever wins it wins the game.</p>
+<p>The receiving pair chooses whether the serve comes to the right or the left side of the court. They cannot swap positions for the point, so in practice they are choosing which of them returns.</p>
+<h2>Star point</h2>
+<p>Star point is the newest of the three. The federation's general assembly approved it on 28 November 2025 and it came in on the professional circuits in 2026, starting in January and reaching Premier Padel at the Riyadh P1 in February, according to the <a href="https://www.padelfip.com/2025/12/between-innovation-and-tradition-introducing-the-star-point-the-scoring-system-that-appeals-to-everyone/" rel="noopener">FIP's announcement</a>. It sits halfway between the other two:</p>
+<ul>
+<li><strong>First deuce:</strong> play an advantage as normal. If the pair with the advantage lose the next point, it is deuce again.</li>
+<li><strong>Second deuce:</strong> play a second advantage in the same way.</li>
+<li><strong>Third deuce:</strong> one deciding point, the star point. As with a golden point, the receiving pair chooses the side and cannot change positions.</li>
+</ul>
+<p>The federation's stated aim is to put a limit on how long a game can last without dropping advantage play altogether. Count it through and a game can run for no more than five points after the first deuce.</p>
+<h2>Which one to use</h2>
+<ul>
+<li><strong>A friendly game:</strong> agree it before the first serve. All three are in the rules, so none of them is wrong. Golden point keeps games short, which helps when the court is booked for a fixed slot.</li>
+<li><strong>Leagues and tournaments:</strong> the organiser decides, so read the entry details. Shortened formats are common. The <a href="https://www.lta.org.uk/support-centre/competing/competing-in-padel/what-are-the-draw-and-scoring-formats-for-lta-sanctioned-padel-tournaments" rel="noopener">LTA's guide to tournament formats</a>, for example, lists short sets to four games as the minimum at its regional and county grades and a single set at local grade.</li>
+<li><strong>Americano and Mexicano nights:</strong> the question never comes up, because every rally is worth one point. Our post on <a href="/blog/padel-americano-mexicano-explained/">how those formats work</a> explains the scoring.</li>
+</ul>
+<h2>Playing the deciding point</h2>
+<ul>
+<li>If you are receiving, decide quickly and without fuss who takes the return. Most pairs give it to the steadier returner.</li>
+<li>If you are serving, get the first serve in. Our guide to the <a href="/blog/padel-serve-rules/">serve rules</a> covers the faults to avoid.</li>
+<li>Say the score and the method out loud before the point, so nobody is surprised when the game ends.</li>
+</ul>
+<h2>Try it on court</h2>
+<p>For everything else, read the <a href="/guides/padel-rules/">rules and scoring guide</a>, and our post on <a href="/blog/padel-levels-explained/">padel levels</a> if you are joining an open match. Then <a href="/padel-courts/">find a court near you</a>. This week we added pages for <a href="/padel-courts/wigan/">Wigan</a>, <a href="/padel-courts/blackburn/">Blackburn</a>, <a href="/padel-courts/blackpool/">Blackpool</a>, <a href="/padel-courts/telford/">Telford</a> and <a href="/padel-courts/northampton/">Northampton</a>, and there is now a county page for <a href="/padel-courts/lancashire/">Lancashire</a>.</p>
+"""},
     {
         "slug": "padel-serve-rules", "date": "2026-12-10",
         "title": "Padel serve rules: how to serve legally and the faults to avoid",
