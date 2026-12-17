@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-14"
+CHECKED_ISO = "2026-12-17"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -127,7 +127,8 @@ TOWNS = [
     {
         "slug": "leeds", "name": "Leeds", "region": "West Yorkshire",
         "intro": "Leeds has the biggest choice of padel in Yorkshire, including one of the largest clubs in the "
-                 "country. Venues are split between large indoor centres and outdoor courts at sports clubs.",
+                 "country. Venues are split between large indoor centres, smaller indoor clubs and outdoor courts at "
+                 "sports clubs.",
         "near": ["bradford", "wakefield", "harrogate", "york"],
         "venues": [
             {"name": "Slazenger Padel Club Leeds North", "where": "Plateworks, Coal Road, LS14",
@@ -140,7 +141,7 @@ TOWNS = [
              "courts": "4 outdoor doubles courts", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/pukka-padel-leeds", "link": "Book on Playtomic"},
             {"name": "Pure Padel North Leeds", "where": "Moor Allerton Golf Club, Coal Road, LS17 9NH",
-             "courts": "4 courts with a clubhouse", "access": "Pay and play",
+             "courts": "4 outdoor doubles courts with a clubhouse", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/pure-padel-north-leeds", "link": "Book on Playtomic"},
             {"name": "Rawdon Golf, Lawn Tennis and Padel Club", "where": "Buckstone Drive, Rawdon, LS19 6BB",
              "courts": "2 outdoor courts", "access": "Check with the club",
@@ -148,6 +149,15 @@ TOWNS = [
             {"name": "David Lloyd Leeds", "where": "Leeds",
              "courts": "3 outdoor courts", "access": "David Lloyd members, booked in the club app",
              "url": "https://www.davidlloyd.co.uk/clubs/leeds/club-facilities/padel/", "link": "Club page"},
+            {"name": "Midfield Padel and Wellness Centre", "where": "Common Lane, East Ardsley, WF3 2EF",
+             "courts": "3 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/midfield-padel-wellness-centre", "link": "Book on Playtomic"},
+            {"name": "Chapel Allerton Lawn Tennis and Squash Club", "where": "Wensley Avenue, LS7 3QX",
+             "courts": "2 outdoor courts", "access": "Check with the club",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-leeds/", "link": "LTA Padel listing"},
+            {"name": "Last Sun Dance Padel Club", "where": "22 Felnex Close, LS9 0TN",
+             "courts": "1 indoor court", "access": "Check with the club",
+             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-leeds/", "link": "LTA Padel listing"},
         ],
     },
     {
@@ -212,7 +222,7 @@ TOWNS = [
         "slug": "derby", "name": "Derby", "region": "Derbyshire",
         "intro": "Derby was an early adopter, with a large indoor centre on Pride Park since 2022, and now has a "
                  "second big indoor venue in the city centre.",
-        "near": ["nottingham", "chesterfield", "mansfield"],
+        "near": ["nottingham", "burton-upon-trent", "chesterfield", "mansfield"],
         "venues": [
             {"name": "Just Padel Derby", "where": "Derwent Parade, Pride Park, DE24 8BW",
              "courts": "11 indoor courts", "access": "Pay and play",
@@ -267,16 +277,21 @@ TOWNS = [
     {
         "slug": "hull", "name": "Hull", "region": "East Yorkshire",
         "intro": "Hull's two main clubs are both off National Avenue, and there are several smaller venues across "
-                 "East Yorkshire within a short drive.",
+                 "East Yorkshire within a short drive. The University of Hull has also said it is exploring "
+                 "plans for padel courts.",
         "near": ["york", "lincoln", "doncaster"],
         "venues": [
             {"name": "Court De Padel Hull", "where": "Unit 3, National Avenue, HU5 4HF",
              "courts": "6 doubles courts and 2 singles courts, plus 2 pickleball courts", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/court-de-padel-hull", "link": "Book on Playtomic"},
             {"name": "East Coast Padel Hull", "where": "Active+, Harpings Road, National Avenue, HU5 4JF",
-             "courts": "3 courts (2 doubles, 1 singles), covered and outdoor", "access": "Pay and play, memberships available",
+             "courts": "3 courts: 2 roofed doubles courts and 1 outdoor singles court", "access": "Pay and play, memberships available",
              "url": "https://playtomic.com/clubs/east-coast-padel", "link": "Book on Playtomic",
              "note": "Listed as open 06:00 to 23:00."},
+            {"name": "University of Hull (planned)", "open": False, "where": "University of Hull campus",
+             "courts": "Number of courts not announced", "access": "Not announced",
+             "url": "https://sport.hull.ac.uk/facilities/padel/", "link": "University page",
+             "note": "The university said it was exploring plans for padel courts when we checked in December 2026. Nothing is open yet."},
         ],
     },
     {
@@ -284,7 +299,7 @@ TOWNS = [
         "intro": "Greater Manchester has one of the biggest padel scenes outside London, from an 11-court indoor "
                  "centre at Trafford to city-centre outdoor courts. It was also the first UK city to agree a local "
                  "padel plan with the LTA.",
-        "near": ["bolton", "warrington", "liverpool", "huddersfield", "leeds"],
+        "near": ["bolton", "rochdale", "warrington", "liverpool", "huddersfield", "leeds"],
         "venues": [
             {"name": "Trafford City Padel", "where": "15 Trafford Way, M41 7JA",
              "courts": "11 indoor courts", "access": "Pay and play",
@@ -359,7 +374,7 @@ TOWNS = [
         "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
                  "Moseley, a venue under the railway arches in Digbeth, outdoor courts in Kings Norton and courts at "
                  "long-established tennis clubs.",
-        "near": ["wolverhampton", "coventry", "stoke-on-trent", "derby", "nottingham"],
+        "near": ["solihull", "wolverhampton", "coventry", "stoke-on-trent", "derby", "nottingham"],
         "venues": [
             {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
              "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play",
@@ -515,7 +530,7 @@ TOWNS = [
         "intro": "Bolton has three sizeable venues close to the town centre: two indoor clubs on business parks "
                  "and covered courts at a five-a-side centre in Leverhulme Park. All three take bookings from "
                  "non-members through Playtomic.",
-        "near": ["manchester", "wigan", "blackburn", "preston", "warrington"],
+        "near": ["manchester", "wigan", "rochdale", "blackburn", "preston", "warrington"],
         "venues": [
             {"name": "Just Padel Bolton", "where": "Bolton Central Business Park, Nelson Street, BL3 2JW",
              "courts": "8 indoor courts: 7 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
@@ -587,7 +602,7 @@ TOWNS = [
         "intro": "Middlesbrough's padel courts are at the Tennis World centre off Marton Road, which is open to "
                  "non-members. The largest club on Teesside is a short drive away at Preston Farm in "
                  "Stockton-on-Tees, with eight indoor courts.",
-        "near": ["york", "newcastle", "harrogate"],
+        "near": ["darlington", "york", "newcastle", "harrogate"],
         "venues": [
             {"name": "Tennis World Middlesbrough", "where": "Alan Peacock Way, off Marton Road, TS4 3SA",
              "courts": "3 doubles courts: 1 indoor and 2 roofed outdoor", "access": "Open to members and non-members, booked through Playtomic",
@@ -625,7 +640,7 @@ TOWNS = [
         "slug": "blackburn", "name": "Blackburn", "region": "Lancashire",
         "intro": "Blackburn has two large indoor clubs, both on the eastern side of the town close to the M65: "
                  "nine courts on Haslingden Road and six at the Peel Centre retail park at Whitebirk.",
-        "near": ["preston", "bolton", "blackpool"],
+        "near": ["preston", "burnley", "bolton", "blackpool"],
         "venues": [
             {"name": "Slazenger Padel Clubs Blackburn", "where": "Haslingden Road, BB1 2EE",
              "courts": "9 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
@@ -686,6 +701,85 @@ TOWNS = [
             {"name": "Northampton County Lawn Tennis and Padel Club", "where": "54b Church Way, NN3 3BX",
              "courts": "1 outdoor doubles court", "access": "Booked through Playtomic",
              "url": "https://playtomic.com/northampton-county-lawn-tennis-club/bcb8346f-c37a-41da-a024-c2cb8fa9e6a9", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "burnley", "name": "Burnley", "region": "Lancashire",
+        "intro": "Burnley and neighbouring Pendle have two large indoor clubs a few miles apart: ten courts "
+                 "on Widow Hill Road on the north-east side of Burnley and six at Brierfield, between Burnley "
+                 "and Nelson. Burnley Council has also proposed covered courts in Towneley Park.",
+        "near": ["blackburn", "preston", "rochdale", "bradford"],
+        "venues": [
+            {"name": "Burnley Padel Club", "where": "Unit 1, Widow Hill Road, BB10 2TJ",
+             "courts": "10 indoor courts: 9 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/burnley-padel-club", "link": "Book on Playtomic"},
+            {"name": "Pendle Padel Club", "where": "1 Lindred Road, Brierfield, BB9 5SR",
+             "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/en/clubs/pendle-padel-club", "link": "Book on Playtomic"},
+            {"name": "Towneley Park (planned)", "open": False, "where": "Causeway End, Towneley Park, Burnley",
+             "courts": "3 covered courts proposed", "access": "Check with the council",
+             "url": "https://www.central.radio/news/east-lancashire-news/padel-courts-planned-for-burnley-park/", "link": "Read about the plans",
+             "note": "Proposed by Burnley Council in March 2026 and subject to planning permission. Not confirmed as open."},
+        ],
+    },
+    {
+        "slug": "rochdale", "name": "Rochdale", "region": "Greater Manchester",
+        "intro": "Rochdale has a ten-court indoor club at Belfield, east of the town centre, and a smaller "
+                 "club at Caldershaw Business Park on Rooley Moor Road to the north-west. Both take "
+                 "bookings through Playtomic.",
+        "near": ["manchester", "bolton", "burnley", "huddersfield"],
+        "venues": [
+            {"name": "Carbon Padel Club Rochdale", "where": "Unit 1, Belfield Hall Farm, Albert Royds Street, OL16 5AA",
+             "courts": "10 indoor courts: 8 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/carbon-padel-club-rochdale", "link": "Book on Playtomic"},
+            {"name": "The Padel Spot", "where": "Unit 1, Ormerod House, Caldershaw Business Park, Rooley Moor Road, OL12 7LQ",
+             "courts": "3 indoor doubles courts and 1 outdoor singles court", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/the-padel-spot", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "darlington", "name": "Darlington", "region": "County Durham",
+        "intro": "Darlington has a seven-court indoor club on Blackett Road, off Haughton Road, and four "
+                 "floodlit outdoor courts at Darlington Rugby Club's Blackwell Meadows ground on the "
+                 "south side of the town.",
+        "near": ["middlesbrough", "newcastle", "york", "harrogate"],
+        "venues": [
+            {"name": "Pure Padel Darlington", "where": "Blackett Road, off Haughton Road, DL1 2BJ",
+             "courts": "7 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/pure-padel-darlington", "link": "Book on Playtomic"},
+            {"name": "Atmos Padel Darlington", "where": "Darlington RFC, Blackwell Meadows, Grange Road, DL1 5NR",
+             "courts": "4 outdoor floodlit courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/atmos-padel-darlington", "link": "Book on Playtomic",
+             "note": "Darlington Council's sports directory lists these courts as Padel Project Darlington."},
+        ],
+    },
+    {
+        "slug": "burton-upon-trent", "name": "Burton upon Trent", "region": "Staffordshire",
+        "intro": "Burton has padel courts at the council-owned Shobnall Leisure Complex, west of the town "
+                 "centre, and outdoor courts at a golf and country club in Branston to the south-west.",
+        "near": ["derby", "stoke-on-trent", "leicester", "birmingham"],
+        "venues": [
+            {"name": "Shobnall Leisure Complex", "where": "Shobnall Road, DE14 2BB",
+             "courts": "3 courts, built in place of three of the centre's tennis courts", "access": "Pay and play",
+             "url": "https://playtomic.com/clubs/shobnall-leisure-complex", "link": "Book on Playtomic",
+             "note": "Opened in March 2026. The centre is run by Everyone Active."},
+            {"name": "Branston Golf and Country Club", "where": "Burton Road, Branston, DE14 3DP",
+             "courts": "3 outdoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/80f9247d-9f59-4d81-9f5e-c7c15b06ed24", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "solihull", "name": "Solihull", "region": "West Midlands",
+        "intro": "Solihull has roofed courts at a cricket club on Streetsbrook Road in Shirley and floodlit "
+                 "courts at a long-established racket sports club on Sharmans Cross Road. Both offer pay and play.",
+        "near": ["birmingham", "coventry", "wolverhampton"],
+        "venues": [
+            {"name": "Pure Padel Solihull", "where": "Moseley Cricket Club, Streetsbrook Road, Shirley, B90 3PE",
+             "courts": "4 doubles courts: 3 roofed and 1 open-air", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/pure-padel-solihull", "link": "Book on Playtomic"},
+            {"name": "Solihull Arden Club", "where": "Sharmans Cross Road, B91 1RG",
+             "courts": "3 floodlit courts", "access": "Pay and play and club members",
+             "url": "https://solihullarden.co.uk/padel/", "link": "Club page"},
         ],
     },
 ]
@@ -839,6 +933,50 @@ GUIDES = [
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
     {
+        "slug": "indoor-padel-lancashire", "date": "2026-12-17",
+        "title": "Indoor padel in Lancashire: where to play this winter",
+        "desc": "The indoor padel clubs in Preston, Blackburn, Burnley, Pendle and the Fylde coast, with court numbers, late opening hours and tips for booking in winter.",
+        "body": """
+<p>Lancashire is well served for a county where it rains this much. Across the four areas we cover there are eight indoor clubs with 48 indoor courts between them. This round-up goes through the venues on our pages from east to west, and ends with the outdoor courts for a dry day.</p>
+<h2>Burnley and Pendle</h2>
+<p>East Lancashire has two of the biggest clubs in the county.</p>
+<ul>
+<li><strong>Burnley Padel Club:</strong> 10 indoor courts (9 doubles and 1 singles) on Widow Hill Road, BB10. Its <a href="https://playtomic.com/clubs/burnley-padel-club" rel="noopener">Playtomic page</a> lists opening hours of 6am to 11pm every day.</li>
+<li><strong>Pendle Padel Club:</strong> 6 indoor courts (5 doubles and 1 singles) on Lindred Road in Brierfield, BB9. Its <a href="https://playtomic.com/en/clubs/pendle-padel-club" rel="noopener">Playtomic page</a> lists hours of 6am to midnight.</li>
+</ul>
+<p>Pendle came first, opening in August 2025 according to <a href="https://www.lancashirebusinessview.co.uk/latest-news-and-features/plans-submitted-for-burnleys-first-indoor-padel-club-at-former-boohoo-site-408" rel="noopener">Lancashire Business View</a>, which also reported in April 2026 that its owners had applied to open an indoor club in Burnley. Burnley Council has separately proposed three covered courts in Towneley Park, <a href="https://www.central.radio/news/east-lancashire-news/padel-courts-planned-for-burnley-park/" rel="noopener">Central Radio reported</a> in March 2026. Those are not confirmed as open, so we list them as planned on our <a href="/padel-courts/burnley/">Burnley page</a>.</p>
+<h2>Blackburn</h2>
+<p>Both Blackburn clubs are indoors, and both are on the eastern side of the town.</p>
+<ul>
+<li><strong>Slazenger Padel Clubs Blackburn:</strong> 9 indoor doubles courts on Haslingden Road, BB1.</li>
+<li><strong>ClubHouse Blackburn:</strong> 6 indoor courts (5 doubles and 1 singles) at the Peel Centre, Whitebirk.</li>
+</ul>
+<p>Details and booking links are on our <a href="/padel-courts/blackburn/">Blackburn page</a>.</p>
+<h2>Preston</h2>
+<p>Preston's indoor courts are split between Fulwood and the city centre.</p>
+<ul>
+<li><strong>Performance Padel:</strong> 4 indoor courts on Caxton Road, Fulwood.</li>
+<li><strong>Just Padel Preston:</strong> 2 indoor courts on Corporation Street in the city centre.</li>
+</ul>
+<p>Fr Padel on Parker Street also takes bookings through Playtomic. We have not confirmed its court details, so check its booking page. All of them are on our <a href="/padel-courts/preston/">Preston page</a>.</p>
+<h2>Blackpool and Lytham St Annes</h2>
+<ul>
+<li><strong>Just Padel Blackpool:</strong> 6 indoor doubles courts at Squires Gate Business Park, FY4.</li>
+<li><strong>Ace Padel Lytham St Annes:</strong> 5 indoor courts (4 doubles and 1 singles) on the Queensway Industrial Estate, FY8.</li>
+</ul>
+<p>See our <a href="/padel-courts/blackpool/">Blackpool page</a> for both.</p>
+<h2>Outdoor courts for a dry day</h2>
+<p>Outdoor courts are usually easier to book in winter. We list three in the county: Atmos Padel at Lowther Gardens in Lytham (4 floodlit courts), Game4Padel at West View Leisure Centre in Preston (2 courts) and Broughton Padel, north of Preston, which has floodlit courts. Glass and artificial grass are slippery when wet, so take it steady in the first few games.</p>
+<h2>Tips for booking in winter</h2>
+<ul>
+<li>Indoor courts on weekday evenings go first. Book as far ahead as the club allows.</li>
+<li>If you can play before work or late at night, the long hours at Burnley and Pendle help. Opening hours change, so check the booking page first.</li>
+<li>Singles courts are worth a look when you cannot find four players. Burnley, Pendle, ClubHouse Blackburn and Ace Padel Lytham St Annes each have one.</li>
+<li>Indoor halls can still be cold in December. Bring a layer for the warm-up, and read <a href="/guides/first-padel-game-what-to-bring/">what to wear and bring</a> if it is your first game.</li>
+</ul>
+<p>Every listing in the county is on our <a href="/padel-courts/lancashire/">Lancashire page</a>. Just over the county boundary, we have also added <a href="/padel-courts/rochdale/">Rochdale</a> this week, along with <a href="/padel-courts/darlington/">Darlington</a>, <a href="/padel-courts/burton-upon-trent/">Burton upon Trent</a> and <a href="/padel-courts/solihull/">Solihull</a>. For Yorkshire, see our round-ups of <a href="/blog/indoor-padel-west-yorkshire/">indoor padel in West Yorkshire</a> and <a href="/blog/indoor-padel-south-yorkshire-winter/">South Yorkshire</a>. New to booking? Read <a href="/guides/how-to-book-a-padel-court/">how to book a padel court</a>.</p>
+"""},
+    {
         "slug": "padel-golden-point-star-point", "date": "2026-12-14",
         "title": "Golden point and star point in padel: what happens at deuce",
         "desc": "What to do at 40-40 in padel: advantage, golden point and the new star point explained, who chooses the receiving side and which to use in a club game.",
@@ -974,7 +1112,7 @@ POSTS = [
 <p>Wakefield's two open clubs are both outdoors: Wakefield Sports and Padel Club on Eastmoor Road and Castle Padel Club at Sandal Rugby Club, with 4 courts each.</p>
 <p>That should change soon. Vida Del Padel has announced a club at Navigation Yard with four doubles courts and one singles court, which it describes as all under one roof. When we checked in early December 2026, the <a href="https://vidadelpadel.com/pages/wakefield" rel="noopener">club's own page</a> was still marked as opening soon, so we list it as not yet confirmed open. Check before you travel.</p>
 <h2>Outdoor courts in Leeds</h2>
-<p>If the forecast is dry, Leeds also has outdoor courts at Pukka Padel on Pontefract Lane (4 courts), at Rawdon Golf, Lawn Tennis and Padel Club (2 courts) and at David Lloyd Leeds (3 courts, for David Lloyd members). Pure Padel North Leeds has 4 courts at Moor Allerton Golf Club. We have not confirmed whether those are covered, so ask the venue.</p>
+<p>If the forecast is dry, Leeds also has outdoor courts at Pukka Padel on Pontefract Lane (4 courts), at Rawdon Golf, Lawn Tennis and Padel Club (2 courts), at Pure Padel North Leeds at Moor Allerton Golf Club (4 courts) and at David Lloyd Leeds (3 courts, for David Lloyd members).</p>
 <h2>Tips for booking in winter</h2>
 <ul>
 <li>Indoor courts on weekday evenings go first. Book as far ahead as the venue allows.</li>
