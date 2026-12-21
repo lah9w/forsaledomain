@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-17"
+CHECKED_ISO = "2026-12-21"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -249,12 +249,20 @@ TOWNS = [
     },
     {
         "slug": "lincoln", "name": "Lincoln", "region": "Lincolnshire",
-        "intro": "Lincoln has an indoor club on a trade park close to the city centre.",
-        "near": ["nottingham", "hull", "doncaster"],
+        "intro": "Lincoln has three small indoor clubs: one on Bishops Trade Park north-east of the city "
+                 "centre, one on Great Northern Terrace just south of it, and a single-court venue at "
+                 "North Hykeham. All three take bookings through Playtomic.",
+        "near": ["nottingham", "hull", "doncaster", "mansfield"],
         "venues": [
-            {"name": "Vida Del Padel Lincoln", "where": "Bishops Trade Park, Bishops Road, Lincoln",
-             "courts": "3 indoor courts", "access": "Pay and play",
-             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
+            {"name": "Vida Del Padel Lincoln", "where": "Unit C4, Bishops Trade Park, LN2 4ZS",
+             "courts": "3 indoor courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://vidadelpadel.com/pages/lincoln", "link": "Club page"},
+            {"name": "Got Padel Club", "where": "14-18 Venture Park, Great Northern Terrace, LN5 8FE",
+             "courts": "2 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/gotpadelclub", "link": "Book on Playtomic"},
+            {"name": "Eat Sleep Padel", "where": "Unit 2, Discovery Park, Whisby Road, North Hykeham, LN6 3AN",
+             "courts": "1 indoor doubles court", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/eat-sleep-padel-lincoln", "link": "Book on Playtomic"},
         ],
     },
     {
@@ -299,7 +307,7 @@ TOWNS = [
         "intro": "Greater Manchester has one of the biggest padel scenes outside London, from an 11-court indoor "
                  "centre at Trafford to city-centre outdoor courts. It was also the first UK city to agree a local "
                  "padel plan with the LTA.",
-        "near": ["bolton", "rochdale", "warrington", "liverpool", "huddersfield", "leeds"],
+        "near": ["bolton", "rochdale", "oldham", "warrington", "liverpool", "huddersfield", "leeds"],
         "venues": [
             {"name": "Trafford City Padel", "where": "15 Trafford Way, M41 7JA",
              "courts": "11 indoor courts", "access": "Pay and play",
@@ -511,7 +519,7 @@ TOWNS = [
         "intro": "Warrington sits between Liverpool and Manchester and has courts on both sides of the town: at "
                  "a golf and sports village on Widnes Road to the west and at a tennis club in Grappenhall to the "
                  "south. Covered courts in Birchwood were due to open in mid-December 2026.",
-        "near": ["liverpool", "manchester", "wigan", "chester", "bolton"],
+        "near": ["liverpool", "manchester", "st-helens", "wigan", "chester", "bolton"],
         "venues": [
             {"name": "On Padel at T1 Golf Sports Village", "where": "1 Widnes Road, WA5 2UW",
              "courts": "2 courts", "access": "Pay and play, booked through Playtomic",
@@ -583,7 +591,8 @@ TOWNS = [
         "slug": "leicester", "name": "Leicester", "region": "Leicestershire",
         "intro": "The Leicester venues we have confirmed so far are small indoor clubs in villages outside the "
                  "city: one at Beeby to the north-east and one at Tur Langton, about 12 miles to the south-east "
-                 "near Kibworth. Both are booked through Playtomic.",
+                 "near Kibworth. Both are booked through Playtomic. A four-court covered venue is also planned "
+                 "at Kirby Muxloe, west of the city.",
         "h1": "Padel courts near Leicester",
         "title": "Padel Courts Near Leicester: 2 Places to Play",
         "desc": "Where to play padel near Leicester: indoor courts at Beeby and Tur Langton in Leicestershire, with court details and booking links.",
@@ -595,6 +604,10 @@ TOWNS = [
             {"name": "Manor Padel Club", "where": "Manor Farm Rural Business Park, Main Street, Tur Langton, LE8 0PJ",
              "courts": "2 indoor doubles courts in converted barns", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/clubs/manor-padel-club", "link": "Book on Playtomic"},
+            {"name": "Pulse Padel Leicester (planned)", "open": False, "where": "Alexandra Stone Works, Desford Lane, Kirby Muxloe, LE9 2BR",
+             "courts": "4 covered courts planned", "access": "Check with the operator",
+             "url": "https://pulsepadel.co.uk/venue/leicester/", "link": "Operator's page",
+             "note": "Marked as coming soon on the operator's own page when we checked in December 2026, with opening expected in 2027. Not open yet."},
         ],
     },
     {
@@ -618,7 +631,7 @@ TOWNS = [
                  "south-west of the town centre, a smaller club at the Cotton Works and courts at the town's "
                  "long-established sports club on Parsons Walk. The council has also announced covered courts "
                  "at Robin Park.",
-        "near": ["bolton", "warrington", "preston", "manchester", "liverpool"],
+        "near": ["bolton", "st-helens", "warrington", "preston", "manchester", "liverpool"],
         "venues": [
             {"name": "Velocity Padel Wigan", "where": "Caxton Close, Wheatlea Industrial Estate, WN3 6XU",
              "courts": "12 indoor courts: 9 doubles and 3 singles", "access": "Pay and play, booked through Playtomic",
@@ -727,7 +740,7 @@ TOWNS = [
         "intro": "Rochdale has a ten-court indoor club at Belfield, east of the town centre, and a smaller "
                  "club at Caldershaw Business Park on Rooley Moor Road to the north-west. Both take "
                  "bookings through Playtomic.",
-        "near": ["manchester", "bolton", "burnley", "huddersfield"],
+        "near": ["manchester", "oldham", "bolton", "burnley", "huddersfield"],
         "venues": [
             {"name": "Carbon Padel Club Rochdale", "where": "Unit 1, Belfield Hall Farm, Albert Royds Street, OL16 5AA",
              "courts": "10 indoor courts: 8 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
@@ -742,7 +755,7 @@ TOWNS = [
         "intro": "Darlington has a seven-court indoor club on Blackett Road, off Haughton Road, and four "
                  "floodlit outdoor courts at Darlington Rugby Club's Blackwell Meadows ground on the "
                  "south side of the town.",
-        "near": ["middlesbrough", "newcastle", "york", "harrogate"],
+        "near": ["durham", "middlesbrough", "newcastle", "york", "harrogate"],
         "venues": [
             {"name": "Pure Padel Darlington", "where": "Blackett Road, off Haughton Road, DL1 2BJ",
              "courts": "7 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
@@ -780,6 +793,88 @@ TOWNS = [
             {"name": "Solihull Arden Club", "where": "Sharmans Cross Road, B91 1RG",
              "courts": "3 floodlit courts", "access": "Pay and play and club members",
              "url": "https://solihullarden.co.uk/padel/", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "oldham", "name": "Oldham", "region": "Greater Manchester",
+        "intro": "Oldham has two small indoor venues about a mile apart on the south side of the town "
+                 "centre: a multi-sport club on Park Road and a single-court venue at Belgrave Mill. "
+                 "Both take bookings through Playtomic.",
+        "near": ["manchester", "rochdale", "huddersfield", "bolton"],
+        "venues": [
+            {"name": "Park Padel Sports Club", "where": "36 Park Road, OL8 1DB",
+             "courts": "3 indoor courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/park-padel-sports-club", "link": "Book on Playtomic",
+             "note": "A multi-sport venue that also lists badminton, table tennis and cricket."},
+            {"name": "Padel Inn Oldham", "where": "Unit 6, Belgrave Mill, Honeywell Lane, OL8 2JP",
+             "courts": "1 indoor doubles court", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-inn-oldham", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "st-helens", "name": "St Helens", "region": "Merseyside",
+        "intro": "St Helens has roofed courts at Queens Park, a five-court venue at Ruskin Drive Sports "
+                 "Village in Dentons Green, and courts with retractable canopies at Newton-le-Willows on "
+                 "the eastern edge of the borough. All three take bookings through Playtomic.",
+        "near": ["liverpool", "warrington", "wigan"],
+        "venues": [
+            {"name": "Soul Padel St Helens", "where": "Queens Park, Boundary Road, WA10 2LT",
+             "courts": "4 covered doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/st-helens", "link": "Book on Playtomic"},
+            {"name": "Centre Court Padel", "where": "Ruskin Drive Sports Village, Dentons Green, WA10 6RP",
+             "courts": "5 doubles courts: 2 covered and 3 outdoor", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/centre-court-padel", "link": "Book on Playtomic"},
+            {"name": "VIP Padel Newton-le-Willows", "where": "Crow Lane East, Newton-le-Willows, WA12 9XE",
+             "courts": "3 outdoor doubles courts, each with a retractable canopy", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/vip-padel-newton-le-willows", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "macclesfield", "name": "Macclesfield", "region": "Cheshire",
+        "intro": "Macclesfield's padel courts are outdoors and north of the town: three at a golf and "
+                 "health club in Tytherington and four at a golf centre in Adlington, towards Poynton. "
+                 "Both are booked through Playtomic.",
+        "near": ["manchester", "stoke-on-trent", "nantwich", "warrington"],
+        "venues": [
+            {"name": "The Tytherington Club", "where": "Dorchester Way, Tytherington, SK10 2JP",
+             "courts": "3 outdoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/the-tytherington-club", "link": "Book on Playtomic"},
+            {"name": "Adlington Padel", "where": "Adlington Golf Centre, Adlington, SK10 4NG",
+             "courts": "4 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/adlington-padel", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "nantwich", "name": "Nantwich", "region": "Cheshire",
+        "intro": "Nantwich has two outdoor venues that also serve Crewe, a few miles away: four courts "
+                 "at Barony Park on the north side of the town and three at Crewe Vagrants Sports Club "
+                 "on Newcastle Road to the south-east. Both are booked through Playtomic.",
+        "h1": "Padel courts in Nantwich and Crewe",
+        "title": "Padel Courts in Nantwich and Crewe: 2 Places to Play",
+        "desc": "Where to play padel in Nantwich and near Crewe: outdoor courts at the Barony and at Crewe Vagrants Sports Club, with court details and booking links.",
+        "near": ["chester", "stoke-on-trent", "macclesfield", "telford"],
+        "venues": [
+            {"name": "Everybody Padel at The Barony", "where": "Barony Road, CW5 5QY",
+             "courts": "4 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/everybody-padel-the-barony", "link": "Book on Playtomic"},
+            {"name": "Cheshire Padel at Crewe Vagrants Sports Club", "where": "Newcastle Road, CW5 7EP",
+             "courts": "3 outdoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/cheshire-padel-crewe-vagrants-sports-club", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "durham", "name": "Durham", "region": "County Durham",
+        "intro": "Durham has a nine-court indoor club on the Belmont Industrial Estate, on the east side "
+                 "of the city near the A1(M), and a two-court indoor club at Thinford Park, about five "
+                 "miles to the south near Spennymoor. Both take bookings through Playtomic.",
+        "near": ["newcastle", "darlington", "middlesbrough"],
+        "venues": [
+            {"name": "True Padel Durham", "where": "New Ferens Park, Belmont Industrial Estate, DH1 1HP",
+             "courts": "9 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/true-padel-durham", "link": "Book on Playtomic"},
+            {"name": "DHM Padel", "where": "Unit 16, Thinford Park, Thinford, DH6 5JQ",
+             "courts": "2 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/dhm-padel", "link": "Book on Playtomic"},
         ],
     },
 ]
@@ -932,6 +1027,54 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "indoor-padel-greater-manchester", "date": "2026-12-21",
+        "title": "Indoor padel in Greater Manchester: where to play under a roof",
+        "desc": "The indoor and covered padel courts in Manchester, Trafford, Bolton, Wigan, Rochdale, Oldham and Stockport, sorted by how much shelter you get.",
+        "body": """
+<p>Greater Manchester has more padel courts under a roof than any other county we cover. Across the five boroughs on our pages there are nine fully indoor clubs with 60 indoor courts between them, plus five venues with covered courts. This round-up sorts them by area, so you can find the nearest dry game.</p>
+<p>A quick note on the words. Indoor courts are inside a building. Covered courts have a roof but open sides, so they keep the rain off without keeping the cold out.</p>
+<h2>Manchester and Trafford</h2>
+<ul>
+<li><strong>Trafford City Padel:</strong> 11 indoor courts on Trafford Way, M41. It is the largest indoor venue on our <a href="/padel-courts/manchester/">Manchester page</a>.</li>
+<li><strong>Pure Padel Manchester:</strong> 6 indoor courts on Dutton Street, Cheetham Hill, a short walk north of the city centre.</li>
+</ul>
+<p>If those are full, three venues have covered courts: Powerleague Manchester Nicholls in Ardwick (6 covered courts), Soul Padel Stockport on George's Road (6) and Manchester Padel Club at Heald Green (4 covered courts and 3 outdoor).</p>
+<h2>Bolton</h2>
+<ul>
+<li><strong>Just Padel Bolton:</strong> 8 indoor courts (7 doubles and 1 singles) at Bolton Central Business Park, BL3.</li>
+<li><strong>Volt Padel Club:</strong> 6 indoor courts (4 doubles and 2 singles) on Hulme Street, BL1.</li>
+</ul>
+<p>Powerleague Bolton in Leverhulme Park adds 4 covered doubles courts. All three are on our <a href="/padel-courts/bolton/">Bolton page</a>.</p>
+<h2>Wigan</h2>
+<ul>
+<li><strong>Velocity Padel Wigan:</strong> 12 indoor courts (9 doubles and 3 singles) on the Wheatlea Industrial Estate, WN3. It is the biggest indoor club in the county on our pages.</li>
+</ul>
+<p>Wigan Sports Club on Parsons Walk has 3 doubles courts that the club describes as covered, and Padel Parx at the Cotton Works has 3 courts. See our <a href="/padel-courts/wigan/">Wigan page</a> for details, including the covered courts the council has announced for Robin Park, which we have not confirmed as open.</p>
+<h2>Rochdale</h2>
+<ul>
+<li><strong>Carbon Padel Club Rochdale:</strong> 10 indoor courts (8 doubles and 2 singles) at Belfield, OL16.</li>
+<li><strong>The Padel Spot:</strong> 3 indoor doubles courts, plus an outdoor singles court, at Caldershaw Business Park, OL12.</li>
+</ul>
+<p>Both are on our <a href="/padel-courts/rochdale/">Rochdale page</a>.</p>
+<h2>Oldham</h2>
+<p>Oldham is new to our pages this week. Its two venues are small, but both are indoors and both open late.</p>
+<ul>
+<li><strong>Park Padel Sports Club:</strong> 3 indoor courts (2 doubles and 1 singles) on Park Road, OL8. Its <a href="https://playtomic.com/clubs/park-padel-sports-club" rel="noopener">Playtomic page</a> lists opening hours of 9am to midnight every day.</li>
+<li><strong>Padel Inn Oldham:</strong> 1 indoor doubles court at Belgrave Mill on Honeywell Lane, OL8. Its <a href="https://playtomic.com/clubs/padel-inn-oldham" rel="noopener">Playtomic page</a> lists hours of 6am to 2am, the latest closing time of any venue we list in the county.</li>
+</ul>
+<p>Opening hours change, so check the booking page before you plan a late game. Addresses are on our <a href="/padel-courts/oldham/">Oldham page</a>.</p>
+<h2>Outdoor courts for a dry day</h2>
+<p>Outdoor courts are usually easier to book in winter. In Manchester we list Club de Padel on Owen Street (4 courts), The Northern in West Didsbury (2 courts) and David Lloyd Manchester Trafford City (3 courts, for David Lloyd members). Glass and artificial grass are slippery when wet, so take it steady in the first few games.</p>
+<h2>Tips for booking in winter</h2>
+<ul>
+<li>Indoor courts on weekday evenings go first. Book as far ahead as the club allows.</li>
+<li>The clubs with ten or more courts, at Trafford, Wigan and Rochdale, are the best bet at short notice.</li>
+<li>Singles courts help when you cannot find four players. Just Padel Bolton, Volt, Velocity, Carbon and Park Padel all have at least one.</li>
+<li>If you only need one place, look for a social session. Our post on <a href="/blog/padel-americano-mexicano-explained/">Americano and Mexicano nights</a> explains how they work.</li>
+</ul>
+<p>Every listing in the county is on our <a href="/padel-courts/greater-manchester/">Greater Manchester page</a>. Also new this week are <a href="/padel-courts/st-helens/">St Helens</a>, <a href="/padel-courts/macclesfield/">Macclesfield</a>, <a href="/padel-courts/nantwich/">Nantwich and Crewe</a> and <a href="/padel-courts/durham/">Durham</a>. For neighbouring counties, see our round-ups of <a href="/blog/indoor-padel-lancashire/">indoor padel in Lancashire</a> and <a href="/blog/indoor-padel-west-yorkshire/">West Yorkshire</a>. New to booking? Read <a href="/guides/how-to-book-a-padel-court/">how to book a padel court</a>.</p>
+"""},
     {
         "slug": "indoor-padel-lancashire", "date": "2026-12-17",
         "title": "Indoor padel in Lancashire: where to play this winter",
