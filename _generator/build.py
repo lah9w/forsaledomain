@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-24"
+CHECKED_ISO = "2026-12-28"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -238,13 +238,18 @@ TOWNS = [
     },
     {
         "slug": "mansfield", "name": "Mansfield", "region": "Nottinghamshire",
-        "intro": "Mansfield has covered courts in the town centre, which also serve players from north "
-                 "Nottinghamshire and the Derbyshire border.",
+        "intro": "Mansfield has two places to play: covered courts next to the football ground on Quarry Lane, "
+                 "and a large indoor club on the Crown Farm Industrial Estate at Forest Town. Both also serve "
+                 "players from north Nottinghamshire and the Derbyshire border.",
         "near": ["chesterfield", "nottingham", "derby"],
         "venues": [
-            {"name": "World Padel Academy Mansfield", "where": "Cromwell House, 68 West Gate, NG18 1RR",
-             "courts": "4 covered outdoor courts", "access": "Pay and play",
-             "url": "https://ltapadel.org.uk/play/padel-in-your-area/padel-in-nottingham-and-derby/", "link": "LTA Padel listing"},
+            {"name": "World Padel Academy Mansfield", "where": "Mansfield Town FC, Quarry Lane, NG18 5DA",
+             "courts": "4 covered courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/wpa-mansfield", "link": "Book on Playtomic"},
+            {"name": "Padel Up Mansfield", "where": "Windsor Court, Crown Farm Industrial Estate, NG19 0FN",
+             "courts": "9 indoor courts listed: 7 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-up-mansfield", "link": "Book on Playtomic",
+             "note": "A news report on 21 December 2026 said five courts were in use while the rest were being fitted out. Check the booking page for which courts are available."},
         ],
     },
     {
@@ -513,7 +518,7 @@ TOWNS = [
         "slug": "coventry", "name": "Coventry", "region": "West Midlands",
         "intro": "Coventry has an indoor padel centre on the northern edge of the city and a pay-and-play court "
                  "at a long-established sports club on Binley Road. More courts have been proposed at a health club.",
-        "near": ["birmingham", "leicester", "northampton", "wolverhampton"],
+        "near": ["birmingham", "warwick", "nuneaton", "leicester", "northampton"],
         "venues": [
             {"name": "Padel Studios Coventry", "where": "Unit B6, Paragon Way, CV7 9QS",
              "courts": "3 indoor panoramic courts", "access": "Pay and play, booked through Playtomic",
@@ -848,7 +853,7 @@ TOWNS = [
         "intro": "Macclesfield's padel courts are outdoors and north of the town: three at a golf and "
                  "health club in Tytherington and four at a golf centre in Adlington, towards Poynton. "
                  "Both are booked through Playtomic.",
-        "near": ["manchester", "stoke-on-trent", "nantwich", "warrington"],
+        "near": ["wilmslow", "manchester", "stoke-on-trent", "nantwich", "warrington"],
         "venues": [
             {"name": "The Tytherington Club", "where": "Dorchester Way, Tytherington, SK10 2JP",
              "courts": "3 outdoor doubles courts", "access": "Booked through Playtomic",
@@ -972,6 +977,81 @@ TOWNS = [
              "courts": "4 indoor doubles courts", "access": "Non-members welcome, booked through Playtomic",
              "url": "https://playtomic.com/clubs/d1-padel", "link": "Book on Playtomic",
              "note": "The courts are inside a gym, and court times for non-members can differ from gym hours. Check the booking page."},
+        ],
+    },
+    {
+        "slug": "altrincham", "name": "Altrincham", "region": "Greater Manchester",
+        "intro": "Altrincham's padel courts are at two country clubs on the edge of the town. Dunham Forest, "
+                 "to the west, takes bookings from visitors. Hale Country Club in Timperley is for members "
+                 "and their guests. All of the courts are outdoors.",
+        "near": ["manchester", "wilmslow", "warrington", "macclesfield", "bolton"],
+        "venues": [
+            {"name": "Padel at Dunham Forest Golf and Country Club", "where": "Oldfield Lane, WA14 4TY",
+             "courts": "3 outdoor doubles courts", "access": "Visitors welcome, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-at-dunham-forest-golf-country-club", "link": "Book on Playtomic"},
+            {"name": "Padel at Hale Country Club", "where": "Clay Lane, Timperley, WA15 7AF",
+             "courts": "2 outdoor doubles courts", "access": "Members and their guests, booked through Playtomic",
+             "url": "https://www.halecountryclub.co.uk/fitness/padel", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "wilmslow", "name": "Wilmslow", "region": "Cheshire",
+        "intro": "Wilmslow has four outdoor courts at a club beside the A34 Handforth bypass, and two more "
+                 "courts at the leisure centre on Rectory Fields, one of them covered. Both are booked "
+                 "through Playtomic.",
+        "near": ["macclesfield", "altrincham", "manchester", "nantwich"],
+        "venues": [
+            {"name": "The Padel Club Wilmslow", "where": "A34 Handforth Bypass, SK9 3PE",
+             "courts": "4 outdoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/the-padel-club-wilmslow", "link": "Book on Playtomic"},
+            {"name": "Everybody Padel Wilmslow", "where": "Wilmslow Leisure Centre, Rectory Fields, SK9 1BU",
+             "courts": "2 courts: 1 covered and 1 outdoor", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/everybody-padel-wilmslow", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "nuneaton", "name": "Nuneaton", "region": "Warwickshire",
+        "intro": "Nuneaton has two indoor clubs in industrial units, one on each side of the town: eight "
+                 "courts at Century Park to the west and four at Finch Way to the east. Both are booked "
+                 "through Playtomic.",
+        "near": ["coventry", "warwick", "leicester", "birmingham", "burton-upon-trent"],
+        "venues": [
+            {"name": "Core Padel Nuneaton", "where": "Units 1 to 5, Century Park, Ballin Road, CV10 9GA",
+             "courts": "8 indoor courts: 7 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/core-padel-nuneaton", "link": "Book on Playtomic"},
+            {"name": "Padel Haus Studios Nuneaton", "where": "Units 2 and 3, Finch Way, CV11 6TQ",
+             "courts": "4 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-haus-studios-nuneaton", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "warwick", "name": "Warwick", "region": "Warwickshire",
+        "intro": "Warwick has an indoor club with three courts on Welton Road, close to the A46, which "
+                 "also suits players from Leamington Spa. A golf and country club at Leek Wootton, north "
+                 "of the town, has three outdoor courts for its members and their guests.",
+        "near": ["coventry", "solihull", "nuneaton", "birmingham", "northampton"],
+        "venues": [
+            {"name": "Padel Squared", "where": "Unit B, Welton Road, CV34 5PZ",
+             "courts": "3 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-squared", "link": "Book on Playtomic"},
+            {"name": "The Warwickshire", "where": "Leek Wootton, CV35 7QT",
+             "courts": "3 outdoor floodlit courts", "access": "Members and their guests",
+             "url": "https://www.theclubcompany.com/the-warwickshire/racquets", "link": "Club page"},
+        ],
+    },
+    {
+        "slug": "peterborough", "name": "Peterborough", "region": "Cambridgeshire",
+        "intro": "Peterborough has a nine-court outdoor club at Lynch Wood, on the west side of the city, "
+                 "and four covered courts at the five-a-side centre in Farcet, just to the south. Both are "
+                 "booked through Playtomic.",
+        "near": ["northampton", "leicester", "lincoln"],
+        "venues": [
+            {"name": "Padel Tree Peterborough", "where": "Peterborough Business Park, West Point, Lynch Wood, PE2 6FZ",
+             "courts": "9 outdoor courts: 7 doubles and 2 singles", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/en/clubs/padel-tree-peterborough", "link": "Book on Playtomic"},
+            {"name": "Powerleague Peterborough", "where": "Peterborough Road, Farcet, PE7 3BW",
+             "courts": "4 covered doubles courts", "access": "Pay and play, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/powerleague-peterborough", "link": "Book on Playtomic"},
         ],
     },
 ]
@@ -1124,6 +1204,46 @@ GUIDES = [
 
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
+    {
+        "slug": "singles-padel-two-players", "date": "2026-12-28",
+        "title": "Can you play padel with two players? Singles padel explained",
+        "desc": "Yes, two people can play padel. How singles works, what a singles court is, how to play one against one on a doubles court, and where to find singles courts.",
+        "body": """
+<p>Padel is built around doubles, but two people can play. This post explains how singles padel works and where to find a court for it.</p>
+<h2>Is singles padel allowed?</h2>
+<p>Yes. The <a href="https://www.ltapadel.org.uk/play/padel-faqs" rel="noopener">LTA Padel FAQs</a> say two people can play singles either on a standard doubles court or on a purpose-built singles court, and that the main rules stay the same: you serve underarm, the ball may bounce once, and you can use the walls.</p>
+<p>It is a casual and training format rather than the official game, though. The <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf" rel="noopener">International Padel Federation's rules</a> are written for pairs throughout and describe one court, 10 metres wide and 20 metres long. They do not set out a singles version.</p>
+<h2>What is a singles court?</h2>
+<p>A singles court is the same length as a normal court but narrower. A <a href="https://www.padelbrowser.com/blog/padel-singles-rules-how-to-play" rel="noopener">guide to singles padel from Padel Browser</a> puts it at about 6 metres wide instead of 10. The walls are the same, so there is simply less width for one player to cover.</p>
+<p>Clubs mostly build them to fill an awkward space in a building, which is why many clubs have one or two and most have none.</p>
+<h2>Playing one against one on a doubles court</h2>
+<p>If your club has no singles court, you can still book a normal one. <a href="https://thepadelschool.com/post/learn-play-padel-with-two-players" rel="noopener">The Padel School's guide to two-player padel</a> describes two ways to do it:</p>
+<ul>
+<li><strong>Full width:</strong> use the whole court. This is very hard work, and the guide suggests it mainly for training.</li>
+<li><strong>Narrowed court:</strong> agree that only part of the width is in play. The guide recommends this for a proper game.</li>
+</ul>
+<p>Either way, agree the boundaries, where serves must land and how long you will play before you start. Check the club's booking page too, because some clubs sell a doubles court as a four-player booking.</p>
+<h2>How singles feels different</h2>
+<ul>
+<li>You cover every ball yourself, so it is more tiring than doubles. Shorter sets are a sensible choice.</li>
+<li>Getting back to the middle after each shot matters more than hitting hard.</li>
+<li>Deep shots and lobs buy you time. Risky winners cost more, because nobody is there to cover a miss.</li>
+</ul>
+<p>Scoring is the same as in doubles. Our <a href="/guides/padel-rules/">rules and scoring guide</a> covers it, and our post on <a href="/blog/padel-serve-rules/">serve rules</a> explains the serve.</p>
+<h2>Where to find singles courts</h2>
+<p>More than 30 venues on our pages have at least one singles court. These are some of the larger ones, by area.</p>
+<ul>
+<li><strong>South Yorkshire and north Derbyshire:</strong> Padel Master Doncaster (2), Play Padel Sheffield (1) and Padel 18 in Dronfield (1). See <a href="/padel-courts/doncaster/">Doncaster</a>, <a href="/padel-courts/sheffield/">Sheffield</a> and <a href="/padel-courts/dronfield/">Dronfield</a>.</li>
+<li><strong>West and East Yorkshire:</strong> Strike Padel in <a href="/padel-courts/bradford/">Bradford</a> (2) and Court De Padel in <a href="/padel-courts/hull/">Hull</a> (2).</li>
+<li><strong>Greater Manchester:</strong> Carbon Padel Club Manchester (5), Velocity Padel Wigan (3), Carbon Padel Club Rochdale (2) and Volt Padel Club in Bolton (2). All are on the <a href="/padel-courts/greater-manchester/">Greater Manchester page</a>.</li>
+<li><strong>Lancashire:</strong> Burnley Padel Club, Pendle Padel Club, ClubHouse Blackburn and Ace Padel Lytham St Annes have one each. See the <a href="/padel-courts/lancashire/">Lancashire page</a>.</li>
+<li><strong>Teesside:</strong> Padel Up Teesside in Stockton (2), on our <a href="/padel-courts/middlesbrough/">Middlesbrough page</a>.</li>
+<li><strong>The Midlands:</strong> Padel Power in <a href="/padel-courts/northampton/">Northampton</a> (2), Core Padel in <a href="/padel-courts/birmingham/">Birmingham</a> (1), Core Padel <a href="/padel-courts/nuneaton/">Nuneaton</a> (1) and Padel Up <a href="/padel-courts/mansfield/">Mansfield</a>, where the booking page lists 2.</li>
+<li><strong>Peterborough:</strong> Padel Tree (2, outdoor), on our new <a href="/padel-courts/peterborough/">Peterborough page</a>.</li>
+</ul>
+<p>On Playtomic, singles courts are labelled as single in the court list, so look for that label when you book.</p>
+<p>Also new on the site this week are <a href="/padel-courts/altrincham/">Altrincham</a>, <a href="/padel-courts/wilmslow/">Wilmslow</a> and <a href="/padel-courts/warwick/">Warwick</a>. New to booking? Read <a href="/guides/how-to-book-a-padel-court/">how to book a padel court</a>.</p>
+"""},
     {
         "slug": "indoor-padel-north-east", "date": "2026-12-24",
         "title": "Indoor padel in the North East: where to play under a roof",
