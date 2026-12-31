@@ -14,7 +14,7 @@ DOMAIN = "https://go2padel.co.uk"
 SITE = "go2padel.co.uk"
 TAGLINE = "The independent padel court finder"
 CHECKED = "December 2026"
-CHECKED_ISO = "2026-12-28"
+CHECKED_ISO = "2026-12-31"
 CONTACT = "hello@go2padel.co.uk"
 # Paste your Formspree form ID here (the part after formspree.io/f/). The enquiry form will not send until you do.
 FORMSPREE_ID = "xkgzkneg"
@@ -380,20 +380,24 @@ TOWNS = [
     },
     {
         "slug": "newcastle", "name": "Newcastle", "region": "Tyne and Wear",
-        "intro": "Tyneside's padel started with an indoor club in Benton and now includes covered courts across the "
-                 "river in Gateshead, with more venues announced.",
-        "near": ["middlesbrough", "york", "harrogate"],
+        "intro": "Tyneside's padel started with an indoor club in Benton. There is now a second club nearby at "
+                 "Quorum Business Park, with canopy-covered courts, plus covered courts and a small indoor club "
+                 "across the river in Gateshead.",
+        "near": ["durham", "hartlepool", "middlesbrough", "darlington"],
         "venues": [
             {"name": "Project Padel Newcastle", "where": "Unit 40, 33 Bellingham Drive, Benton, NE12 9SZ",
              "courts": "3 indoor courts, with a cafe and changing rooms", "access": "Pay and play",
              "url": "https://playtomic.com/clubs/project-padel-newcastle", "link": "Book on Playtomic"},
-            {"name": "Powerleague Gateshead", "where": "Powerleague Gateshead",
+            {"name": "Powerleague Gateshead", "where": "Ropery Road, Gateshead, NE8 2HD",
              "courts": "5 covered courts", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/clubs/powerleague-gateshead", "link": "Book on Playtomic"},
-            {"name": "Padel Court Club Newcastle", "where": "Quorum Business Park, NE12 8BU",
-             "courts": "Courts listed on Playtomic", "access": "Pay and play, memberships available", "open": False,
-             "url": "https://playtomic.com/clubs/padel-court-club-newcastle", "link": "Playtomic listing",
-             "note": "Listed as opening soon when we checked. Confirm before travelling."},
+            {"name": "Padel Court Club Newcastle", "where": "Quorum Business Park, Benton Lane, NE12 8BU",
+             "courts": "5 courts: 4 under a canopy (2 doubles and 2 singles) and 1 open-air doubles",
+             "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-court-club-newcastle", "link": "Book on Playtomic"},
+            {"name": "Padel Up Tyneside", "where": "Unit 1B, Metro Riverside Park, Gateshead, NE11 9DJ",
+             "courts": "3 indoor courts, 1 of them a singles court", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-up-tyneside", "link": "Book on Playtomic"},
         ],
     },
     {
@@ -401,7 +405,7 @@ TOWNS = [
         "intro": "Birmingham's padel is spread across the city: indoor courts in Tyseley, covered courts in Aston and "
                  "Moseley, a venue under the railway arches in Digbeth, outdoor courts in Kings Norton and courts at "
                  "long-established tennis clubs.",
-        "near": ["solihull", "wolverhampton", "coventry", "stoke-on-trent", "derby", "nottingham"],
+        "near": ["solihull", "dudley", "wolverhampton", "lichfield", "coventry", "stoke-on-trent", "derby", "nottingham"],
         "venues": [
             {"name": "Core Padel", "where": "Hay Hall Business Park, Redfern Road, Tyseley, B11 2BE",
              "courts": "6 indoor courts: 5 doubles and 1 singles", "access": "Pay and play",
@@ -471,7 +475,7 @@ TOWNS = [
         "intro": "Stoke-on-Trent has built up a good spread of padel quickly: an indoor club in the north of the "
                  "city, roofed courts at Fenton Manor and Trentham Lakes, and outdoor courts at Milton. Several of "
                  "the sites are run in partnership with the city council.",
-        "near": ["manchester", "derby", "birmingham"],
+        "near": ["stafford", "nantwich", "manchester", "derby", "birmingham"],
         "venues": [
             {"name": "Ace Padel Stoke", "where": "Elder Road, ST6 2JF",
              "courts": "4 indoor courts: 3 doubles and 1 singles", "access": "Pay and play",
@@ -593,7 +597,7 @@ TOWNS = [
         "intro": "Wolverhampton has an indoor club on an industrial park in the south of the city. The two "
                  "outdoor venues we list are just over the boundary in South Staffordshire, at Perton to the "
                  "west and Wombourne to the south-west.",
-        "near": ["birmingham", "telford", "stoke-on-trent", "coventry"],
+        "near": ["dudley", "birmingham", "stafford", "telford", "stoke-on-trent", "coventry"],
         "venues": [
             {"name": "Padel Warehouse 52", "where": "Unit 11, G5 Industrial Park, Spring Road, WV4 6JT",
              "courts": "3 indoor courts: 2 doubles and 1 singles", "access": "Pay and play, booked through Playtomic",
@@ -789,7 +793,7 @@ TOWNS = [
         "slug": "burton-upon-trent", "name": "Burton upon Trent", "region": "Staffordshire",
         "intro": "Burton has padel courts at the council-owned Shobnall Leisure Complex, west of the town "
                  "centre, and outdoor courts at a golf and country club in Branston to the south-west.",
-        "near": ["derby", "stoke-on-trent", "leicester", "birmingham"],
+        "near": ["lichfield", "derby", "stoke-on-trent", "stafford", "leicester", "birmingham"],
         "venues": [
             {"name": "Shobnall Leisure Complex", "where": "Shobnall Road, DE14 2BB",
              "courts": "3 courts, built in place of three of the centre's tennis courts", "access": "Pay and play",
@@ -968,7 +972,7 @@ TOWNS = [
         "intro": "Worcester has two indoor venues in St John's, on the west side of the river, a short "
                  "distance apart: a four-court club at Bromyard Business Park and four courts inside the "
                  "D1 gym on Bromyard Road. Both are booked through Playtomic.",
-        "near": ["birmingham", "solihull", "wolverhampton", "telford"],
+        "near": ["kidderminster", "stratford-upon-avon", "birmingham", "solihull", "wolverhampton", "telford"],
         "venues": [
             {"name": "Padel + Play Worcester", "where": "Unit 8, Bromyard Business Park, WR2 5XU",
              "courts": "4 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
@@ -1029,7 +1033,7 @@ TOWNS = [
         "intro": "Warwick has an indoor club with three courts on Welton Road, close to the A46, which "
                  "also suits players from Leamington Spa. A golf and country club at Leek Wootton, north "
                  "of the town, has three outdoor courts for its members and their guests.",
-        "near": ["coventry", "solihull", "nuneaton", "birmingham", "northampton"],
+        "near": ["stratford-upon-avon", "coventry", "solihull", "nuneaton", "birmingham", "northampton"],
         "venues": [
             {"name": "Padel Squared", "where": "Unit B, Welton Road, CV34 5PZ",
              "courts": "3 indoor doubles courts", "access": "Pay and play, booked through Playtomic",
@@ -1052,6 +1056,93 @@ TOWNS = [
             {"name": "Powerleague Peterborough", "where": "Peterborough Road, Farcet, PE7 3BW",
              "courts": "4 covered doubles courts", "access": "Pay and play, booked through Playtomic",
              "url": "https://playtomic.com/clubs/powerleague-peterborough", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "stratford-upon-avon", "name": "Stratford-upon-Avon", "region": "Warwickshire",
+        "intro": "Stratford-upon-Avon has a five-court indoor club off Alcester Road, on the west side of the "
+                 "town, and three outdoor courts at Stratford Leisure Centre near the town centre. Both are "
+                 "booked through Playtomic.",
+        "near": ["warwick", "solihull", "worcester", "coventry", "birmingham"],
+        "venues": [
+            {"name": "Padel + Play Stratford-upon-Avon", "where": "Drayton Manor Drive, Alcester Road, CV37 9RQ",
+             "courts": "5 indoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-play-stratford-upon-avon", "link": "Book on Playtomic"},
+            {"name": "PadelStars Stratford-upon-Avon", "where": "Stratford Leisure Centre, CV37 6YX",
+             "courts": "3 outdoor courts: 2 doubles and 1 singles", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padelstars-stratford-upon-avon", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "kidderminster", "name": "Kidderminster", "region": "Worcestershire",
+        "intro": "Kidderminster has a four-court indoor club at Greenhills Park on Birmingham Road, and there "
+                 "is a three-court indoor club in Stourport-on-Severn, a few miles to the south. Both are "
+                 "booked through Playtomic.",
+        "h1": "Padel courts in Kidderminster and Stourport",
+        "title": "Padel Courts in Kidderminster and Stourport: 2 Places to Play",
+        "desc": "Where to play padel in Kidderminster and Stourport-on-Severn: two indoor clubs, with court details and booking links.",
+        "near": ["worcester", "dudley", "wolverhampton", "birmingham", "telford"],
+        "venues": [
+            {"name": "Pukka Padel Kidderminster", "where": "Greenhills Park, Birmingham Road, DY10 2SH",
+             "courts": "4 indoor courts: 3 doubles and 1 singles", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/pukkaa-padel-kidderminster", "link": "Book on Playtomic"},
+            {"name": "Roscoes Padel Club", "where": "Cheapside, Stourport-on-Severn, DY13 9HT",
+             "courts": "3 indoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/roscoes", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "lichfield", "name": "Lichfield", "region": "Staffordshire",
+        "intro": "Lichfield's padel courts are in Beacon Park: three outdoor floodlit courts owned by the "
+                 "district council, which opened in July 2026. The nearest indoor club is at Fazeley, on the "
+                 "edge of Tamworth, with four courts. Both are booked through Playtomic.",
+        "h1": "Padel courts in Lichfield and Tamworth",
+        "title": "Padel Courts in Lichfield and Tamworth: 2 Places to Play",
+        "desc": "Where to play padel in Lichfield and Tamworth: outdoor floodlit courts in Beacon Park and an indoor club at Fazeley, with court details and booking links.",
+        "near": ["burton-upon-trent", "birmingham", "stafford", "nuneaton", "wolverhampton"],
+        "venues": [
+            {"name": "Padel in Beacon Park", "where": "Beacon Park, Greenhough Road, Lichfield, WS13 7AW",
+             "courts": "3 outdoor floodlit courts", "access": "Pay and play with no membership needed, booked through Playtomic",
+             "url": "https://playtomic.com/clubs/beacon-park-padel-courts", "link": "Book on Playtomic"},
+            {"name": "Padel Warehouse 52 Tamworth", "where": "Unit N, Riverside Industrial Park, Fazeley, B78 3SD",
+             "courts": "4 indoor courts: 3 doubles and 1 singles", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-warehouse-52-tamworth", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "dudley", "name": "Dudley", "region": "West Midlands",
+        "intro": "The Black Country's first padel courts opened at Tipton Sports Academy in 2025, three "
+                 "indoor courts run by Sandwell Leisure Trust. Dudley itself now has a four-court indoor "
+                 "club in a unit off Hall Street. Both are booked through Playtomic.",
+        "h1": "Padel courts in Dudley and Tipton",
+        "title": "Padel Courts in Dudley and Tipton: 2 Indoor Places to Play",
+        "desc": "Where to play padel in Dudley, Tipton and the Black Country: two indoor venues, with court details and booking links.",
+        "near": ["wolverhampton", "birmingham", "kidderminster", "solihull"],
+        "venues": [
+            {"name": "Padel 7", "where": "Unit 2, Layland Drive, off Hall Street, Dudley, DY2 7BT",
+             "courts": "4 indoor doubles courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/padel-7-club", "link": "Book on Playtomic"},
+            {"name": "Sandwell Padel", "where": "Tipton Sports Academy, Wednesbury Oak Road, Tipton, DY4 0BS",
+             "courts": "3 indoor courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/sandwell-padel", "link": "Book on Playtomic"},
+        ],
+    },
+    {
+        "slug": "stafford", "name": "Stafford", "region": "Staffordshire",
+        "intro": "Stafford's padel courts are at Stafford Cricket and Hockey Club on Riverway, where there "
+                 "are three floodlit courts. Seven miles north, Stone got its first padel club in December "
+                 "2026, with two covered courts at Little Stoke Cricket Club.",
+        "h1": "Padel courts in Stafford and Stone",
+        "title": "Padel Courts in Stafford and Stone: 2 Places to Play",
+        "desc": "Where to play padel in Stafford and Stone: floodlit courts at Stafford Cricket and Hockey Club and covered courts in Stone, with court details and booking links.",
+        "near": ["stoke-on-trent", "lichfield", "wolverhampton", "telford", "burton-upon-trent"],
+        "venues": [
+            {"name": "Stafford Padel Club", "where": "Stafford Cricket and Hockey Club, Riverway, ST16 3WB",
+             "courts": "3 floodlit courts", "access": "Booked through the Padel Mates app",
+             "url": "https://staffordpadel.com/", "link": "Venue website"},
+            {"name": "Serve Padel Club Stone", "where": "Little Stoke Cricket Club, Uttoxeter Road, Stone, ST15 8RA",
+             "courts": "2 covered courts", "access": "Booked through Playtomic",
+             "url": "https://playtomic.com/clubs/serve-padel-club-stone", "link": "Book on Playtomic"},
         ],
     },
 ]
@@ -1205,6 +1296,53 @@ GUIDES = [
 # Blog posts, newest first. date is ISO. Every factual claim needs a source link in the body.
 POSTS = [
     {
+        "slug": "indoor-padel-west-midlands", "date": "2026-12-31",
+        "title": "Indoor padel in the West Midlands: where to play under a roof",
+        "desc": "The indoor and covered padel courts in Birmingham, Solihull, Coventry, Wolverhampton, Dudley and Tipton, plus the indoor clubs just over the county boundary.",
+        "body": """
+<p>Most of the West Midlands' early padel courts were outdoors, at tennis and sports clubs. The newer venues are mainly in converted industrial units, which makes winter much easier. This round-up goes through the indoor and covered courts on our pages, town by town.</p>
+<p>A quick note on the words. Indoor courts are inside a building. Covered or roofed courts have a roof but open sides, so they keep the rain off without keeping the cold out.</p>
+<h2>Birmingham</h2>
+<ul>
+<li><strong>Core Padel:</strong> 6 indoor courts at Tyseley, B11, one of them a singles court. It is the largest indoor club in the city on our pages.</li>
+<li><strong>Neighbourhood Padel:</strong> 4 courts under the railway arches in Digbeth, B5, with a cafe bar.</li>
+<li><strong>David Lloyd Birmingham:</strong> 2 indoor courts at a members' club.</li>
+<li><strong>Connect Padel Birmingham:</strong> 4 covered courts at Birmingham Moseley Rugby Club, B13.</li>
+<li><strong>Powerleague Birmingham:</strong> 3 covered courts in Aston, B6.</li>
+</ul>
+<p>Addresses and booking links are on our <a href="/padel-courts/birmingham/">Birmingham page</a>.</p>
+<h2>Dudley and Tipton</h2>
+<p>The Black Country is new to our pages this week, and both of its venues are indoors.</p>
+<ul>
+<li><strong>Sandwell Padel:</strong> 3 indoor courts at Tipton Sports Academy, DY4. <a href="https://www.thebusinessdesk.com/westmidlands/?p=2096693" rel="noopener">The Business Desk reported in April 2025</a> that these were the first padel courts in the Black Country, run by Sandwell Leisure Trust for the council.</li>
+<li><strong>Padel 7:</strong> 4 indoor doubles courts in a unit off Hall Street in Dudley, DY2. Its <a href="https://playtomic.com/clubs/padel-7-club" rel="noopener">Playtomic page</a> lists opening hours of 6am to 1am.</li>
+</ul>
+<p>See our <a href="/padel-courts/dudley/">Dudley and Tipton page</a>.</p>
+<h2>Wolverhampton, Solihull and Coventry</h2>
+<ul>
+<li><strong>Padel Warehouse 52:</strong> 3 indoor courts (2 doubles and 1 singles) on Spring Road, WV4. The other venues on our <a href="/padel-courts/wolverhampton/">Wolverhampton page</a> are outdoors.</li>
+<li><strong>Pure Padel Solihull:</strong> 3 roofed courts and 1 open-air court at Moseley Cricket Club in Shirley, B90. See <a href="/padel-courts/solihull/">Solihull</a>.</li>
+<li><strong>Padel Studios Coventry:</strong> 3 indoor courts on Paragon Way, CV7, on the north side of the city. See <a href="/padel-courts/coventry/">Coventry</a>.</li>
+</ul>
+<h2>Just over the boundary</h2>
+<p>Several indoor clubs sit a short drive outside the county, and four of these towns are also new on the site this week.</p>
+<ul>
+<li><strong>Tamworth:</strong> Padel Warehouse 52 at Fazeley has 4 indoor courts. It is on our <a href="/padel-courts/lichfield/">Lichfield and Tamworth page</a>, with the outdoor floodlit courts in Beacon Park that <a href="https://www.lichfielddc.gov.uk/news/article/1225/lichfields-brand-new-padel-courts-open-in-beacon-park" rel="noopener">Lichfield District Council opened in July 2026</a>.</li>
+<li><strong>Kidderminster and Stourport:</strong> Pukka Padel (4 indoor courts) and Roscoes Padel Club (3 indoor courts). See <a href="/padel-courts/kidderminster/">Kidderminster</a>.</li>
+<li><strong>Stratford-upon-Avon:</strong> Padel + Play has 5 indoor doubles courts off Alcester Road. See <a href="/padel-courts/stratford-upon-avon/">Stratford-upon-Avon</a>.</li>
+<li><strong>Nuneaton:</strong> Core Padel Nuneaton (8 indoor courts) and Padel Haus Studios (4). See <a href="/padel-courts/nuneaton/">Nuneaton</a>.</li>
+<li><strong>Warwick and Worcester:</strong> Padel Squared in <a href="/padel-courts/warwick/">Warwick</a> has 3 indoor courts, and <a href="/padel-courts/worcester/">Worcester</a> has two indoor clubs with 4 courts each.</li>
+<li><strong>Stone:</strong> the town's first padel club, with two covered courts at Little Stoke Cricket Club, was due to open officially on 28 December 2026, according to <a href="https://alittlebitofstone.com/stones-first-padel-club-to-open-this-week-as-bookings-go-live/" rel="noopener">local news site A Little Bit of Stone</a>. It is on our new <a href="/padel-courts/stafford/">Stafford and Stone page</a>.</li>
+</ul>
+<h2>Tips for booking in winter</h2>
+<ul>
+<li>Weekday evenings fill first. Early mornings, lunchtimes and late slots are easier to get.</li>
+<li>Covered courts can still be cold and damp at the edges, so bring layers and shoes with good grip.</li>
+<li>If you cannot find three other players, look for social sessions or open matches on the booking app, where you book one place.</li>
+</ul>
+<p>Every listing in the county is on our <a href="/padel-courts/west-midlands/">West Midlands page</a>. New to booking? Read <a href="/guides/how-to-book-a-padel-court/">how to book a padel court</a>, and if it is your first game, <a href="/guides/first-padel-game-what-to-bring/">what to bring</a>.</p>
+"""},
+    {
         "slug": "singles-padel-two-players", "date": "2026-12-28",
         "title": "Can you play padel with two players? Singles padel explained",
         "desc": "Yes, two people can play padel. How singles works, what a singles court is, how to play one against one on a doubles court, and where to find singles courts.",
@@ -1256,7 +1394,7 @@ POSTS = [
 <li><strong>Project Padel Newcastle:</strong> 3 indoor courts at Benton, NE12, with a cafe and changing rooms.</li>
 <li><strong>Powerleague Gateshead:</strong> 5 covered courts, booked through Playtomic.</li>
 </ul>
-<p>Both are on our <a href="/padel-courts/newcastle/">Newcastle page</a>, along with a club at Quorum Business Park that we have not confirmed as open.</p>
+<p>Both are on our <a href="/padel-courts/newcastle/">Newcastle page</a>, along with Padel Court Club at Quorum Business Park, which has since opened with canopy-covered courts, and the indoor Padel Up Tyneside in Gateshead.</p>
 <h2>Sunderland</h2>
 <p>We do not have a Sunderland page yet, because we only add a town once we have confirmed two venues. The one club we know of is a big one: the <a href="https://playtomic.com/clubs/true-padel-sunderland" rel="noopener">Playtomic page for True Padel Sunderland</a> lists 11 indoor courts, 7 doubles and 4 singles, at Thomsen Retail Park on Wessington Way, SR5. The same operator runs the largest club in Durham.</p>
 <h2>Durham</h2>
